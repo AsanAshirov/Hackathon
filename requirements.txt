@@ -1,0 +1,11 @@
+# dashboard: backend (FastAPI) + pipeline/build_dashboard_data.py   (Python 3.12)
+# The ML pipeline has its own, heavier list: ml/requirements.txt (only needed to re-run ml/uhi).
+numpy
+shapely>=2
+pillow
+rasterio
+fastapi
+uvicorn[standard]
+# tests (python -m pytest tests)
+pytest
+httpx

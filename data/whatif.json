@@ -1,0 +1,480 @@
+{
+ "source": "LightGBM scenario re-prediction with matched response of the spectral features (ml/uhi/s08_scenarios.py)",
+ "lever": "canopy_pp",
+ "unit": "percentage points of tree canopy",
+ "steps": [
+  0,
+  5,
+  10,
+  20
+ ],
+ "label": "model-implied association for late-morning land surface temperature; not a forecast",
+ "districts": {
+  "Bektemir": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.435,
+    "lo": -0.516,
+    "hi": -0.393,
+    "trees": 32226,
+    "realised_canopy_gain_pp": 4.92
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -0.863,
+    "lo": -0.973,
+    "hi": -0.82,
+    "trees": 64308,
+    "realised_canopy_gain_pp": 9.81
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -1.896,
+    "lo": -1.997,
+    "hi": -1.821,
+    "trees": 127996,
+    "realised_canopy_gain_pp": 19.53
+   }
+  ],
+  "Chilonzor": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.626,
+    "lo": -0.673,
+    "hi": -0.62,
+    "trees": 28137,
+    "realised_canopy_gain_pp": 4.73
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.246,
+    "lo": -1.302,
+    "hi": -1.21,
+    "trees": 55499,
+    "realised_canopy_gain_pp": 9.33
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.297,
+    "lo": -2.333,
+    "hi": -2.182,
+    "trees": 107492,
+    "realised_canopy_gain_pp": 18.07
+   }
+  ],
+  "Mirobod": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.654,
+    "lo": -0.687,
+    "hi": -0.606,
+    "trees": 16384,
+    "realised_canopy_gain_pp": 4.89
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.311,
+    "lo": -1.375,
+    "hi": -1.232,
+    "trees": 32583,
+    "realised_canopy_gain_pp": 9.73
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.579,
+    "lo": -2.771,
+    "hi": -2.53,
+    "trees": 64164,
+    "realised_canopy_gain_pp": 19.16
+   }
+  ],
+  "Mirzo Ulug'bek": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.588,
+    "lo": -0.629,
+    "hi": -0.575,
+    "trees": 36424,
+    "realised_canopy_gain_pp": 4.77
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.127,
+    "lo": -1.224,
+    "hi": -1.102,
+    "trees": 71951,
+    "realised_canopy_gain_pp": 9.42
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.062,
+    "lo": -2.282,
+    "hi": -2.024,
+    "trees": 139513,
+    "realised_canopy_gain_pp": 18.27
+   }
+  ],
+  "Olmazor": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.712,
+    "lo": -0.756,
+    "hi": -0.696,
+    "trees": 32607,
+    "realised_canopy_gain_pp": 4.88
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.509,
+    "lo": -1.553,
+    "hi": -1.459,
+    "trees": 64837,
+    "realised_canopy_gain_pp": 9.71
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.984,
+    "lo": -3.052,
+    "hi": -2.882,
+    "trees": 127811,
+    "realised_canopy_gain_pp": 19.14
+   }
+  ],
+  "Sergeli": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.583,
+    "lo": -0.612,
+    "hi": -0.55,
+    "trees": 49763,
+    "realised_canopy_gain_pp": 4.88
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.121,
+    "lo": -1.143,
+    "hi": -1.054,
+    "trees": 99211,
+    "realised_canopy_gain_pp": 9.73
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.437,
+    "lo": -2.53,
+    "hi": -2.376,
+    "trees": 196921,
+    "realised_canopy_gain_pp": 19.32
+   }
+  ],
+  "Shayxontohur": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.667,
+    "lo": -0.724,
+    "hi": -0.607,
+    "trees": 25731,
+    "realised_canopy_gain_pp": 4.84
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.432,
+    "lo": -1.574,
+    "hi": -1.331,
+    "trees": 51192,
+    "realised_canopy_gain_pp": 9.62
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.885,
+    "lo": -3.055,
+    "hi": -2.801,
+    "trees": 100860,
+    "realised_canopy_gain_pp": 18.96
+   }
+  ],
+  "Uchtepa": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.677,
+    "lo": -0.724,
+    "hi": -0.686,
+    "trees": 26794,
+    "realised_canopy_gain_pp": 4.9
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.454,
+    "lo": -1.544,
+    "hi": -1.456,
+    "trees": 53217,
+    "realised_canopy_gain_pp": 9.73
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.965,
+    "lo": -3.122,
+    "hi": -2.84,
+    "trees": 104432,
+    "realised_canopy_gain_pp": 19.09
+   }
+  ],
+  "Yakkasaroy": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.614,
+    "lo": -0.683,
+    "hi": -0.559,
+    "trees": 13396,
+    "realised_canopy_gain_pp": 4.82
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.25,
+    "lo": -1.38,
+    "hi": -1.13,
+    "trees": 26557,
+    "realised_canopy_gain_pp": 9.55
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.343,
+    "lo": -2.705,
+    "hi": -2.323,
+    "trees": 51895,
+    "realised_canopy_gain_pp": 18.67
+   }
+  ],
+  "Yangihayot": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.434,
+    "lo": -0.482,
+    "hi": -0.385,
+    "trees": 38956,
+    "realised_canopy_gain_pp": 4.91
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -0.815,
+    "lo": -0.865,
+    "hi": -0.746,
+    "trees": 77661,
+    "realised_canopy_gain_pp": 9.78
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -1.762,
+    "lo": -1.864,
+    "hi": -1.683,
+    "trees": 154143,
+    "realised_canopy_gain_pp": 19.42
+   }
+  ],
+  "Yashnobod": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.628,
+    "lo": -0.665,
+    "hi": -0.604,
+    "trees": 75420,
+    "realised_canopy_gain_pp": 4.91
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.264,
+    "lo": -1.278,
+    "hi": -1.211,
+    "trees": 150353,
+    "realised_canopy_gain_pp": 9.78
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.44,
+    "lo": -2.511,
+    "hi": -2.389,
+    "trees": 298118,
+    "realised_canopy_gain_pp": 19.39
+   }
+  ],
+  "Yunusobod": [
+   {
+    "canopy_pp": 0,
+    "lst_delta_c": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "trees": 0
+   },
+   {
+    "canopy_pp": 5,
+    "lst_delta_c": -0.694,
+    "lo": -0.732,
+    "hi": -0.685,
+    "trees": 39211,
+    "realised_canopy_gain_pp": 4.89
+   },
+   {
+    "canopy_pp": 10,
+    "lst_delta_c": -1.428,
+    "lo": -1.48,
+    "hi": -1.37,
+    "trees": 77899,
+    "realised_canopy_gain_pp": 9.71
+   },
+   {
+    "canopy_pp": 20,
+    "lst_delta_c": -2.74,
+    "lo": -2.889,
+    "hi": -2.65,
+    "trees": 153028,
+    "realised_canopy_gain_pp": 19.07
+   }
+  ]
+ },
+ "city": [
+  {
+   "canopy_pp": 0,
+   "lst_delta_c": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "trees": 0
+  },
+  {
+   "canopy_pp": 5,
+   "lst_delta_c": -0.605,
+   "lo": -0.635,
+   "hi": -0.6,
+   "trees": 415055,
+   "realised_canopy_gain_pp": 4.87
+  },
+  {
+   "canopy_pp": 10,
+   "lst_delta_c": -1.219,
+   "lo": -1.24,
+   "hi": -1.204,
+   "trees": 825274,
+   "realised_canopy_gain_pp": 9.68
+  },
+  {
+   "canopy_pp": 20,
+   "lst_delta_c": -2.426,
+   "lo": -2.526,
+   "hi": -2.39,
+   "trees": 1626379,
+   "realised_canopy_gain_pp": 19.07
+  }
+ ],
+ "hotspots": [
+  {
+   "canopy_pp": 0,
+   "lst_delta_c": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "trees": 0
+  },
+  {
+   "canopy_pp": 5,
+   "lst_delta_c": -1.044,
+   "lo": -1.124,
+   "hi": -0.95,
+   "trees": 20030,
+   "realised_canopy_gain_pp": 4.65
+  },
+  {
+   "canopy_pp": 10,
+   "lst_delta_c": -1.824,
+   "lo": -1.874,
+   "hi": -1.667,
+   "trees": 39888,
+   "realised_canopy_gain_pp": 9.26
+  },
+  {
+   "canopy_pp": 20,
+   "lst_delta_c": -3.458,
+   "lo": -3.376,
+   "hi": -3.324,
+   "trees": 79066,
+   "realised_canopy_gain_pp": 18.36
+  }
+ ],
+ "within_block_slope_c_per_10pp": -0.99,
+ "crown_area_m2_per_tree": 50.0,
+ "literature_benchmark": "about -0.25 C daytime LST per +10 pp tree cover on average across 229 cities, weaker in arid zones (Yu et al. 2025, abstract level)",
+ "model_rmse_c": 1.15
+}

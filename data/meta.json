@@ -1,0 +1,263 @@
+{
+ "synthetic": false,
+ "title": "Tashkent Urban Heat - Land Surface Temperature",
+ "city": "Tashkent",
+ "crs": "EPSG:4326",
+ "bounds": [
+  69.121797,
+  41.163552,
+  69.477143,
+  41.422495
+ ],
+ "raster_bounds": [
+  [
+   69.099332,
+   41.451143
+  ],
+  [
+   69.502855,
+   41.451143
+  ],
+  [
+   69.502855,
+   41.148531
+  ],
+  [
+   69.099332,
+   41.148531
+  ]
+ ],
+ "raster_shape": [
+  1121,
+  1123
+ ],
+ "raster_crs": "EPSG:3857",
+ "pixel_m": 30,
+ "grid_cell_m": 300,
+ "lst_domain_c": [
+  30.0,
+  60.0
+ ],
+ "colormap": "ipcc_temp_seq",
+ "overpass_local_time": "~11:04 (UTC+5)",
+ "variable": "Land Surface Temperature (LST), Landsat 8/9 C2 L2 ST_B10 - NOT air temperature",
+ "scenes": [
+  {
+   "date": "2021-07-30",
+   "scene_id": "LC08_L2SP_154031_20210730_02_T1",
+   "product_id": "LC08_L2SP_154031_20210730_20210804_02_T1",
+   "role": "multi-year",
+   "png": "rasters/lst_2021-07-30.png",
+   "city_median_c": 43.47,
+   "city_p90_c": 46.81,
+   "clear_fraction": 0.9986,
+   "green_reference_c": 35.88,
+   "acquired_utc": "06:04:45",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 31.1
+  },
+  {
+   "date": "2022-07-01",
+   "scene_id": "LC08_L2SP_154031_20220701_02_T1",
+   "product_id": "LC08_L2SP_154031_20220701_20220708_02_T1",
+   "role": "multi-year",
+   "png": "rasters/lst_2022-07-01.png",
+   "city_median_c": 45.62,
+   "city_p90_c": 48.89,
+   "clear_fraction": 0.9983,
+   "green_reference_c": 37.53,
+   "acquired_utc": "06:04:57",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 32.9
+  },
+  {
+   "date": "2023-07-12",
+   "scene_id": "LC09_L2SP_154031_20230712_02_T1",
+   "product_id": "LC09_L2SP_154031_20230712_20230714_02_T1",
+   "role": "multi-year",
+   "png": "rasters/lst_2023-07-12.png",
+   "city_median_c": 49.51,
+   "city_p90_c": 52.59,
+   "clear_fraction": 1.0,
+   "green_reference_c": 41.11,
+   "acquired_utc": "06:04:18",
+   "platform": "landsat-9",
+   "air_temp_overpass_c": 38.0
+  },
+  {
+   "date": "2024-07-22",
+   "scene_id": "LC08_L2SP_154031_20240722_02_T1",
+   "product_id": "LC08_L2SP_154031_20240722_20240731_02_T1",
+   "role": "multi-year",
+   "png": "rasters/lst_2024-07-22.png",
+   "city_median_c": 47.87,
+   "city_p90_c": 51.02,
+   "clear_fraction": 1.0,
+   "green_reference_c": 39.54,
+   "acquired_utc": "06:04:18",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 35.0
+  },
+  {
+   "date": "2025-07-25",
+   "scene_id": "LC08_L2SP_154031_20250725_02_T1",
+   "product_id": "LC08_L2SP_154031_20250725_20250731_02_T1",
+   "role": "multi-year",
+   "png": "rasters/lst_2025-07-25.png",
+   "city_median_c": 49.88,
+   "city_p90_c": 52.89,
+   "clear_fraction": 1.0,
+   "green_reference_c": 41.02,
+   "acquired_utc": "06:04:35",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 37.0
+  },
+  {
+   "date": "2025-08-10",
+   "scene_id": "LC08_L2SP_154031_20250810_02_T1",
+   "product_id": "LC08_L2SP_154031_20250810_20250820_02_T1",
+   "role": "holdout",
+   "png": "rasters/lst_2025-08-10.png",
+   "city_median_c": 47.61,
+   "city_p90_c": 50.48,
+   "clear_fraction": 1.0,
+   "green_reference_c": 39.47,
+   "acquired_utc": "06:04:43",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 37.0
+  },
+  {
+   "date": "2026-07-20",
+   "scene_id": "LC09_L2SP_154031_20260720_02_T1",
+   "product_id": "LC09_L2SP_154031_20260720_20260721_02_T1",
+   "role": "core",
+   "png": "rasters/lst_2026-07-20.png",
+   "city_median_c": 47.75,
+   "city_p90_c": 50.57,
+   "clear_fraction": 1.0,
+   "green_reference_c": 39.37,
+   "acquired_utc": "06:04:22",
+   "platform": "landsat-9",
+   "air_temp_overpass_c": 35.8
+  },
+  {
+   "date": "2026-07-28",
+   "scene_id": "LC08_L2SP_154031_20260728_02_T1",
+   "product_id": "LC08_L2SP_154031_20260728_20260801_02_T1",
+   "role": "core",
+   "png": "rasters/lst_2026-07-28.png",
+   "city_median_c": 44.69,
+   "city_p90_c": 47.43,
+   "clear_fraction": 1.0,
+   "green_reference_c": 36.24,
+   "acquired_utc": "06:04:17",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 32.8
+  },
+  {
+   "date": "2026-08-13",
+   "scene_id": "LC08_L2SP_154031_20260813_02_T1",
+   "product_id": "LC08_L2SP_154031_20260813_20260817_02_T1",
+   "role": "core",
+   "png": "rasters/lst_2026-08-13.png",
+   "city_median_c": 44.86,
+   "city_p90_c": 47.55,
+   "clear_fraction": 1.0,
+   "green_reference_c": 37.5,
+   "acquired_utc": "06:04:23",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 34.8
+  },
+  {
+   "date": "2026-08-21",
+   "scene_id": "LC09_L2SP_154031_20260821_02_T1",
+   "product_id": "LC09_L2SP_154031_20260821_20260823_02_T1",
+   "role": "core",
+   "png": "rasters/lst_2026-08-21.png",
+   "city_median_c": 44.97,
+   "city_p90_c": 47.81,
+   "clear_fraction": 1.0,
+   "green_reference_c": 37.1,
+   "acquired_utc": "06:04:31",
+   "platform": "landsat-9",
+   "air_temp_overpass_c": 31.8
+  },
+  {
+   "date": "2026-08-29",
+   "scene_id": "LC08_L2SP_154031_20260829_02_T1",
+   "product_id": "LC08_L2SP_154031_20260829_20260910_02_T1",
+   "role": "holdout",
+   "png": "rasters/lst_2026-08-29.png",
+   "city_median_c": 42.81,
+   "city_p90_c": 45.43,
+   "clear_fraction": 0.9996,
+   "green_reference_c": 35.47,
+   "acquired_utc": "06:04:31",
+   "platform": "landsat-8",
+   "air_temp_overpass_c": 30.9
+  }
+ ],
+ "core_dates": [
+  "2026-07-20",
+  "2026-07-28",
+  "2026-08-13",
+  "2026-08-21"
+ ],
+ "build_dates": [
+  "2021-07-30",
+  "2022-07-01",
+  "2023-07-12",
+  "2024-07-22",
+  "2025-07-25",
+  "2026-07-20",
+  "2026-07-28",
+  "2026-08-13",
+  "2026-08-21"
+ ],
+ "holdout_date": "2026-08-29",
+ "holdout_dates": [
+  "2026-08-29",
+  "2025-08-10"
+ ],
+ "build_period": "2021-2026",
+ "city_stats": {
+  "area_km2": 437.7,
+  "lst_median_c": 45.55,
+  "lst_p90_c": 48.26,
+  "green_reference_c": 37.55,
+  "hotspot_area_km2": 22.13,
+  "hotspot_share": 0.0512,
+  "hotspot_patches": 233,
+  "hotspot_vs_city_c": 4.9,
+  "hotspot_vs_green_c": 13.04,
+  "population": 3112748,
+  "population_in_hotspots": 66091
+ },
+ "hotspot_rule": {
+  "anomaly": "dT = LST - median(LST over clear in-city land pixels), per scene",
+  "score": "robust z = dT / (1.4826 x MAD of the city), per scene",
+  "hot": "z >= 1 (very hot: z >= 2)",
+  "zone": "hot on >= 75% of clear scenes (at least 5 observations), connected patch >= 11 pixels (~1 ha)",
+  "grades": {
+   "persistent": ">= 75%",
+   "frequent": "50-75%",
+   "occasional": "25-50%"
+  }
+ },
+ "priority_formula": "Priority = 100 x cbrt(Heat x Exposure x Green gap) on 300 m cells, each percentile-ranked 0-1. Heat = mean rank of the LST anomaly and the hot frequency; Exposure = rank of population density; Green gap = mean rank of (1 - tree canopy) and distance to the nearest green space >= 1 ha. Act first / survey = top decile (483 cells), split by whether the recommended measure is greening; 121 cells stay in the top decile under 1000 random weightings.",
+ "caveat": "Satellite land surface temperature measures how hot the ground, roofs and roads are at about 11:04 local time. It is not the air temperature people feel, and it is not the afternoon maximum.",
+ "limitations": [
+  "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",
+  "The thermal band is acquired at 100 m and resampled to 30 m by USGS; objects smaller than ~1 ha are blended.",
+  "Published accuracy of the Landsat C2 L2 surface temperature is about 2-4 K RMSE; no validation exists for Central Asia. Conclusions rest on within-scene contrasts.",
+  "Emissivity comes from ASTER GED (2000-2008): metal roofs and recently changed surfaces can be reported too cold or too warm.",
+  "Driver contributions are associations from a predictive model; residuals remain spatially autocorrelated.",
+  "Population is modelled (official district totals spread over residential built volume), not a census grid."
+ ],
+ "attribution": [
+  "Landsat 8/9 Collection 2 Level-2 courtesy of the U.S. Geological Survey (via Microsoft Planetary Computer)",
+  "Districts, buildings, roads (c) OpenStreetMap contributors, ODbL",
+  "ESA WorldCover 2021, GHSL, Meta/WRI canopy height, Copernicus DEM"
+ ],
+ "source": "ml/outputs (ml/uhi pipeline), converted by pipeline/build_dashboard_data.py"
+}

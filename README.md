@@ -4,8 +4,8 @@ Uzspace Hackathon, Challenge 3 - Urban Heat Islands: an urban overheating map.
 
 Where does Tashkent overheat, is it the same place every summer, what is it made of, who lives
 there, and where would cooling help most people? The answer is built from open satellite data with
-a reproducible pipeline, checked on scenes the method has never seen, and delivered as an
-interactive map.
+a reproducible pipeline (`ml/`), checked on scenes the method has never seen, and delivered as an
+interactive map (`backend/` + `frontend/`, the "Tashkent Heat Atlas").
 
 ![LST, anomaly, persistent hotspots and priority](ml/outputs/figures/maps_overview.png)
 
@@ -41,15 +41,15 @@ interactive map.
 
 | # | Deliverable | Where |
 |---|---|---|
-| 1 | Interactive map | web application (see below), layers from `ml/outputs/web/manifest.json` |
-| 2 | LST map in deg C with a QA_PIXEL cloud mask | `ml/outputs/rasters/lst_c_<date>.tif`, 11 dates; [`s04_hotspots.py`](ml/uhi/s04_hotspots.py), [`scene.py`](ml/uhi/scene.py) |
-| 3 | Hotspot layer with a justified rule | `ml/outputs/vectors/hotspots.geojson`; rule and justification in [methodology, section 4](docs/methodology.md#4-hotspot-rule) |
-| 4 | District statistics | `ml/outputs/tables/district_stats.csv`, `ml/outputs/vectors/districts_stats.geojson` (12 districts) |
-| 5 | At least three urban factors against LST | 24 factors: `ml/outputs/tables/factor_correlations.csv` |
+| 1 | Interactive map | web application: `backend/` + `frontend/` (see [Run](#run)) |
+| 2 | LST map in deg C with a QA_PIXEL cloud mask | `ml/outputs/rasters/lst_c_<date>.tif`, 11 dates; [`s04_hotspots.py`](ml/uhi/s04_hotspots.py), [`scene.py`](ml/uhi/scene.py); in the map: "Surface temp." with the date bar |
+| 3 | Hotspot layer with a justified rule | `ml/outputs/vectors/hotspots.geojson`; rule and justification in [methodology, section 4](docs/methodology.md#4-hotspot-rule); in the map: black outlines, "Inspect hotspots" |
+| 4 | District statistics | `ml/outputs/tables/district_stats.csv`, `ml/outputs/vectors/districts_stats.geojson` (12 districts); in the map: "Districts" tab |
+| 5 | At least three urban factors against LST | 24 factors: `ml/outputs/tables/factor_correlations.csv`; in the map: "Drivers" tab |
 | 6 | Quantitative relationship analysis | correlation, OLS and LightGBM + SHAP under three validation schemes: `model_cv.csv`, `shap_group_contribution.csv` |
-| 7 | Priority ranking map | `ml/outputs/vectors/priority_grid.geojson`, `priority_ranked.csv` |
+| 7 | Priority ranking map | `ml/outputs/vectors/priority_grid.geojson`, `priority_ranked.csv`; in the map: "Priority" tab |
 | 8 | Reproducible code and methodology | [`ml/`](ml/README.md), [`docs/methodology.md`](docs/methodology.md) |
-| 9 | Hotspot stability across dates | hold-out scenes, leave-one-date-out, pairwise Jaccard: [validation report](ml/outputs/reports/validation_report.md) |
+| 9 | Hotspot stability across dates | hold-out scenes, leave-one-date-out, pairwise Jaccard: [validation report](ml/outputs/reports/validation_report.md); in the map: "Validation" tab |
 
 Beyond the brief: what-if scenarios for tree canopy, schools and hospitals ranked by heat, change
 since 2013 with emerging and faded hotspots, an uncertainty layer, and a one-command check of any
@@ -67,19 +67,53 @@ unseen scene.
 ## Repository
 
 ```
-ml/        data and ML pipeline, tests, and all results in ml/outputs/     -> ml/README.md
-docs/      methodology.md, data_contract.md (what each output file contains)
+ml/          data and ML pipeline, tests, and all results in ml/outputs/          -> ml/README.md
+pipeline/    build_dashboard_data.py: ml/outputs/ -> data/ (the only bridge between the two halves)
+data/        what the map reads (DATA_CONTRACT.md); generated, never edited by hand
+backend/     FastAPI: serves data/, pixel and polygon queries on the 30 m rasters, what-if
+frontend/    React 19 + Vite + Tailwind 4 + MapLibre 5 (react-map-gl 8) + Recharts 3
+tests/       checks that data/ and the API say what ml/outputs/ says
+docs/        methodology.md, data_contract.md (what each file of ml/outputs/ contains)
 ```
 
-<!-- TODO (web): add the application folder, its dependencies and how to start it -->
+How the two halves meet: the ML pipeline writes `ml/outputs/`; `pipeline/build_dashboard_data.py`
+reshapes those files into `data/` without computing anything new; the API and the frontend read
+only `data/`. No number shown in the map is typed in or modelled by the web application.
 
 ## Run
 
+Python 3.12 and Node 20+.
+
+```bash
+# one-time
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+#   (without uv: python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt;
+#    Windows: .venv\Scripts\python -m pip install -r requirements.txt)
+cd frontend && npm install && cd ..
+# frontend/public/data is a symlink to ../../data; on Windows recreate it or copy data/ there
+
+# data for the map, from the committed ML results (about 10 s; repeat whenever ml/outputs/ changes)
+.venv/bin/python pipeline/build_dashboard_data.py
+.venv/bin/python -m pytest tests -q
+
+# demo: one process serves the API and the built frontend
+cd frontend && npm run build && cd ..
+.venv/bin/uvicorn backend.app.main:app --port 8010          # http://localhost:8010
+
+# development: API + hot-reloading frontend
+.venv/bin/uvicorn backend.app.main:app --reload --port 8010
+cd frontend && npm run dev                                  # http://localhost:5173  (/api proxied to :8010)
+```
+
+If the API is down the frontend falls back to the static files in `data/` (footer shows "Static
+mode"): everything works except the 30 m pixel statistics of drawn areas. After rebuilding `data/`
+while the API runs: `curl -X POST localhost:8010/api/reload`.
+
+The ML pipeline itself (only needed to recompute the results, which are committed):
+
 ```bash
 cd ml
-python -m venv ../.venv && ../.venv/Scripts/activate      # Linux/macOS: source ../.venv/bin/activate
-pip install -r requirements.txt
-
+pip install -r requirements.txt       # its own, larger dependency list
 python -m pytest                      # checks formulas, masks, statistics and the delivered outputs
 python -m uhi.pipeline --to 9         # rebuild everything except the 2013-2026 archive (~25 min)
 python -m uhi.pipeline                # everything (~1.5 h, ~2.5 GB of downloads)
@@ -88,9 +122,29 @@ python -m uhi.score_scene --item LC09_L2SP_154031_20260805_02_T1   # temporal ch
 python -m uhi.query 69.2812 41.2579                                # everything known about a point
 ```
 
-No accounts or API keys are needed. Python 3.12; dependencies in
-[`ml/requirements.txt`](ml/requirements.txt). The results are committed, so the map and the tests
-work on a fresh clone without running the pipeline.
+No accounts or API keys are needed.
+
+## The map
+
+- **Views:** Surface temp. (300 m cells or the 30 m raster), Anomaly, Vegetation, Persistence, Priority, plus 3D
+  (cells extruded by LST). One fixed colour scale (IPCC AR6 `temp_seq`, 30-60 deg C) for all 11 dates.
+- **Date bar:** 11 scenes 2021-2026, grouped by year; the two hold-out scenes are marked.
+- **Swipe:** each side has its own basemap, layer and date. Presets: Imagery ⇆ Heat, Heat 2021 ⇆ 2026,
+  Imagery 2018 ⇆ 2025 (Sentinel-2 annual mosaics), Heat ⇆ Vegetation, Imagery ⇆ Persistence.
+- **Districts:** ranking, share of territory in hotspots, per-date profile, what-if for more tree canopy.
+- **Hotspot inspector:** the 233 patches in the pipeline's hazard order (area × excess over the city median),
+  people in the zone, surface type, recommended measure, `hotspots_review_queue.csv` export.
+- **Area comparison:** rectangle, polygon or district as area A and B: 30 m pixel statistics per date
+  (`POST /api/area`), factors, priority mix, before/after relative to the city, what-if, CSV export.
+- **What-if:** tree canopy +5 / +10 / +20 percentage points as re-predicted by the pipeline's model
+  (`ml/uhi/s08_scenarios.py`), interpolated in between; districts also show the spread of the five
+  spatial-fold models and the number of trees. Always labelled "model-implied association".
+- **Basemaps:** Light, Streets, Dark (OpenFreeMap), Satellite (Esri World Imagery), Sentinel-2 cloudless
+  (EOX, CC BY-NC-SA - fine for a non-commercial demo).
+
+Not in the map yet (the results exist in `ml/outputs/`, the overlays in `ml/outputs/web/` share the
+extent of the LST rasters): change since 2013, schools and hospitals ranked by heat, SHAP maps per
+factor group, uncertainty layers.
 
 ## Method in brief
 
@@ -118,6 +172,7 @@ Full description, data licences and justification: [`docs/methodology.md`](docs/
 | Expert: published numbers | district ranking agrees with published 2024-2026 medians, Spearman 0.83-0.90 |
 
 Details: [`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validation_report.md).
+The web application has its own check that it repeats these numbers faithfully: `tests/`.
 
 ## Limitations
 
@@ -146,7 +201,7 @@ The complete list is in [methodology, section 11](docs/methodology.md#11-limitat
 | Pipeline code in `ml/uhi/`, tests in `ml/tests/` | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the team |
 | `docs/` and the generated reports | drafted with the same assistant; all numbers come from the code, none are typed in by hand |
 | Analytical results | computed by the code in this repository from open data; no AI model is involved in producing any map or number |
-| Web application | _to be filled_ |
+| Web application (`backend/`, `frontend/`, `pipeline/`, `tests/`) | _to be filled by the team_ |
 
 No third-party code was copied. Open data and libraries are listed with their licences in
 [methodology, sections 2 and 12](docs/methodology.md#2-data).
@@ -158,4 +213,4 @@ Planetary Computer. Map data (c) OpenStreetMap contributors, ODbL. ESA WorldCove
 WorldCover project, CC BY 4.0. GHSL (c) European Union, CC BY 4.0. Global canopy height by Meta and
 the World Resources Institute. Copernicus DEM (c) DLR e.V. 2010-2014 and (c) Airbus Defence and
 Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. WorldPop, CC BY 4.0.
-Meteostat, CC BY-NC 4.0.
+Meteostat, CC BY-NC 4.0. Basemaps: OpenFreeMap, Esri World Imagery, Sentinel-2 cloudless by EOX.

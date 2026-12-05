@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tashkent International Airport (apron and runways)",
+    "expected": "expected_hot",
+    "key": "airport"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.28512,
+     41.25996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Southern (Sergeli) industrial zone",
+    "expected": "expected_hot",
+    "key": "sergeli_industrial"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.23949,
+     41.18536
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tashkent Metallurgical Plant",
+    "expected": "expected_hot",
+    "key": "metallurgical_plant"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.20826,
+     41.17883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tashkent Mechanical Plant (former TAPOiCh)",
+    "expected": "expected_hot",
+    "key": "mechanical_plant"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.32403,
+     41.29995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Kuylyuk (Qo'yliq) wholesale market",
+    "expected": "expected_hot",
+    "key": "kuylyuk_market"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.3265,
+     41.23502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sergeli car market",
+    "expected": "expected_hot",
+    "key": "sergeli_car_market"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.21393,
+     41.23162
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Abu Sahiy / Bek Baraka wholesale cluster",
+    "expected": "expected_hot",
+    "key": "abu_sahiy_market"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.16382,
+     41.24306
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Botanical Garden",
+    "expected": "expected_cool",
+    "key": "botanical_garden"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.3153,
+     41.34452
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Alisher Navoi National Park",
+    "expected": "expected_cool",
+    "key": "navoi_park"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.24167,
+     41.30144
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Yangi O'zbekiston Park",
+    "expected": "expected_cool",
+    "key": "yangi_uzbekiston_park"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.43814,
+     41.32865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ecopark (Babur)",
+    "expected": "expected_cool",
+    "key": "ecopark"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.29555,
+     41.3096
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ankhor canal corridor",
+    "expected": "expected_cool",
+    "key": "ankhor"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.13071,
+     41.23432
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Bozsu canal corridor",
+    "expected": "expected_cool",
+    "key": "bozsu"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.36451,
+     41.38559
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Chirchik river corridor",
+    "expected": "expected_cool",
+    "key": "chirchik"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.36429,
+     41.25641
+    ]
+   }
+  }
+ ]
+}

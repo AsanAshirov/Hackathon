@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  /* warm-neutral greys so the thermal ramp stays the only saturated colour */
+  --color-ink-50: #fafaf8;
+  --color-ink-100: #f2f1ed;
+  --color-ink-200: #e3e1db;
+  --color-ink-300: #cfccc4;
+  --color-ink-400: #a8a49a;
+  --color-ink-500: #7a766c;
+  --color-ink-600: #5c5950;
+  --color-ink-700: #45423b;
+  --color-ink-800: #2e2c27;
+  --color-ink-900: #1c1b18;
+  --color-heat-700: #b84f47;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0; }
+.maplibregl-ctrl-attrib { font-size: 10px; }

@@ -1,0 +1,786 @@
+{
+ "source": "ml/outputs/tables (ml/uhi/s04_hotspots.py, s09_validation.py)",
+ "pairwise_jaccard": [
+  {
+   "a": "2021-07-30",
+   "b": "2022-07-01",
+   "jaccard": 0.601
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2023-07-12",
+   "jaccard": 0.481
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2024-07-22",
+   "jaccard": 0.406
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2025-07-25",
+   "jaccard": 0.383
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2025-08-10",
+   "jaccard": 0.374
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-07-20",
+   "jaccard": 0.301
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-07-28",
+   "jaccard": 0.299
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-13",
+   "jaccard": 0.339
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-21",
+   "jaccard": 0.355
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-29",
+   "jaccard": 0.342
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2023-07-12",
+   "jaccard": 0.533
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2024-07-22",
+   "jaccard": 0.467
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2025-07-25",
+   "jaccard": 0.42
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2025-08-10",
+   "jaccard": 0.406
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-07-20",
+   "jaccard": 0.32
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-07-28",
+   "jaccard": 0.324
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-13",
+   "jaccard": 0.35
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-21",
+   "jaccard": 0.359
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-29",
+   "jaccard": 0.345
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2024-07-22",
+   "jaccard": 0.473
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2025-07-25",
+   "jaccard": 0.435
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2025-08-10",
+   "jaccard": 0.432
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-07-20",
+   "jaccard": 0.357
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-07-28",
+   "jaccard": 0.346
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-13",
+   "jaccard": 0.352
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-21",
+   "jaccard": 0.371
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-29",
+   "jaccard": 0.36
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2025-07-25",
+   "jaccard": 0.517
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2025-08-10",
+   "jaccard": 0.482
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-07-20",
+   "jaccard": 0.424
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-07-28",
+   "jaccard": 0.438
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-13",
+   "jaccard": 0.441
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-21",
+   "jaccard": 0.398
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-29",
+   "jaccard": 0.418
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2025-08-10",
+   "jaccard": 0.697
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-07-20",
+   "jaccard": 0.468
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-07-28",
+   "jaccard": 0.506
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-13",
+   "jaccard": 0.523
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-21",
+   "jaccard": 0.505
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-29",
+   "jaccard": 0.526
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-07-20",
+   "jaccard": 0.465
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-07-28",
+   "jaccard": 0.501
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-13",
+   "jaccard": 0.537
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-21",
+   "jaccard": 0.529
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-29",
+   "jaccard": 0.534
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-07-28",
+   "jaccard": 0.646
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-13",
+   "jaccard": 0.568
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-21",
+   "jaccard": 0.476
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-29",
+   "jaccard": 0.497
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-13",
+   "jaccard": 0.626
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-21",
+   "jaccard": 0.535
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-29",
+   "jaccard": 0.574
+  },
+  {
+   "a": "2026-08-13",
+   "b": "2026-08-21",
+   "jaccard": 0.651
+  },
+  {
+   "a": "2026-08-13",
+   "b": "2026-08-29",
+   "jaccard": 0.67
+  },
+  {
+   "a": "2026-08-21",
+   "b": "2026-08-29",
+   "jaccard": 0.708
+  }
+ ],
+ "chance_jaccard": 0.056,
+ "district_rank_spearman": [
+  {
+   "a": "2021-07-30",
+   "b": "2022-07-01",
+   "rho": 0.888
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2023-07-12",
+   "rho": 0.713
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2024-07-22",
+   "rho": 0.881
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2025-07-25",
+   "rho": 0.874
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2025-08-10",
+   "rho": 0.909
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-07-20",
+   "rho": 0.559
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-07-28",
+   "rho": 0.713
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-13",
+   "rho": 0.893
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-21",
+   "rho": 0.958
+  },
+  {
+   "a": "2021-07-30",
+   "b": "2026-08-29",
+   "rho": 0.909
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2023-07-12",
+   "rho": 0.72
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2024-07-22",
+   "rho": 0.818
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2025-07-25",
+   "rho": 0.727
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2025-08-10",
+   "rho": 0.734
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-07-20",
+   "rho": 0.42
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-07-28",
+   "rho": 0.545
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-13",
+   "rho": 0.764
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-21",
+   "rho": 0.846
+  },
+  {
+   "a": "2022-07-01",
+   "b": "2026-08-29",
+   "rho": 0.776
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2024-07-22",
+   "rho": 0.825
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2025-07-25",
+   "rho": 0.776
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2025-08-10",
+   "rho": 0.818
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-07-20",
+   "rho": 0.678
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-07-28",
+   "rho": 0.706
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-13",
+   "rho": 0.697
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-21",
+   "rho": 0.65
+  },
+  {
+   "a": "2023-07-12",
+   "b": "2026-08-29",
+   "rho": 0.734
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2025-07-25",
+   "rho": 0.972
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2025-08-10",
+   "rho": 0.944
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-07-20",
+   "rho": 0.734
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-07-28",
+   "rho": 0.86
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-13",
+   "rho": 0.904
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-21",
+   "rho": 0.853
+  },
+  {
+   "a": "2024-07-22",
+   "b": "2026-08-29",
+   "rho": 0.909
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2025-08-10",
+   "rho": 0.979
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-07-20",
+   "rho": 0.804
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-07-28",
+   "rho": 0.93
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-13",
+   "rho": 0.949
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-21",
+   "rho": 0.881
+  },
+  {
+   "a": "2025-07-25",
+   "b": "2026-08-29",
+   "rho": 0.951
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-07-20",
+   "rho": 0.783
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-07-28",
+   "rho": 0.909
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-13",
+   "rho": 0.949
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-21",
+   "rho": 0.902
+  },
+  {
+   "a": "2025-08-10",
+   "b": "2026-08-29",
+   "rho": 0.965
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-07-28",
+   "rho": 0.937
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-13",
+   "rho": 0.799
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-21",
+   "rho": 0.608
+  },
+  {
+   "a": "2026-07-20",
+   "b": "2026-08-29",
+   "rho": 0.748
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-13",
+   "rho": 0.921
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-21",
+   "rho": 0.783
+  },
+  {
+   "a": "2026-07-28",
+   "b": "2026-08-29",
+   "rho": 0.902
+  },
+  {
+   "a": "2026-08-13",
+   "b": "2026-08-21",
+   "rho": 0.942
+  },
+  {
+   "a": "2026-08-13",
+   "b": "2026-08-29",
+   "rho": 0.988
+  },
+  {
+   "a": "2026-08-21",
+   "b": "2026-08-29",
+   "rho": 0.958
+  }
+ ],
+ "holdout": {
+  "date": "2026-08-29",
+  "scene": "LC08_L2SP_154031_20260829_20260910_02_T1",
+  "persistent_hot_on_holdout": 0.9247,
+  "holdout_hot_inside_persistent": 0.4818,
+  "base_rate_hot": 0.0983,
+  "lift": 9.4,
+  "jaccard": 0.464,
+  "chance_jaccard": 0.052,
+  "district_rank_spearman": 0.916
+ },
+ "holdouts": [
+  {
+   "date": "2026-08-29",
+   "scene": "LC08_L2SP_154031_20260829_20260910_02_T1",
+   "persistent_hot_on_holdout": 0.9247,
+   "holdout_hot_inside_persistent": 0.4818,
+   "base_rate_hot": 0.0983,
+   "lift": 9.4,
+   "jaccard": 0.464,
+   "chance_jaccard": 0.052,
+   "district_rank_spearman": 0.916
+  },
+  {
+   "date": "2025-08-10",
+   "scene": "LC08_L2SP_154031_20250810_20250820_02_T1",
+   "persistent_hot_on_holdout": 0.9163,
+   "holdout_hot_inside_persistent": 0.4654,
+   "base_rate_hot": 0.1007,
+   "lift": 9.1,
+   "jaccard": 0.446,
+   "chance_jaccard": 0.053,
+   "district_rank_spearman": 0.965
+  }
+ ],
+ "reference_zones": [
+  {
+   "name": "Tashkent International Airport (apron and runways)",
+   "expected": "expected_hot",
+   "lon": 69.28512,
+   "lat": 41.25996,
+   "anomaly_urban": 6.29,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.819,
+   "note": "Dry airfield grass is hot too; not all of the signal is asphalt."
+  },
+  {
+   "name": "Southern (Sergeli) industrial zone",
+   "expected": "expected_hot",
+   "lon": 69.23949,
+   "lat": 41.18536,
+   "anomaly_urban": 2.74,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.315,
+   "note": "Lies near the centre of today's Yangihayot district."
+  },
+  {
+   "name": "Tashkent Metallurgical Plant",
+   "expected": "expected_hot",
+   "lon": 69.20826,
+   "lat": 41.17883,
+   "anomaly_urban": 3.7,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.563,
+   "note": "Southern edge of the study rectangle."
+  },
+  {
+   "name": "Tashkent Mechanical Plant (former TAPOiCh)",
+   "expected": "expected_hot",
+   "lon": 69.32403,
+   "lat": 41.29995,
+   "anomaly_urban": 3.42,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.438,
+   "note": "Large metal roofs: emissivity may bias LST low."
+  },
+  {
+   "name": "Kuylyuk (Qo'yliq) wholesale market",
+   "expected": "expected_hot",
+   "lon": 69.3265,
+   "lat": 41.23502,
+   "anomaly_urban": 1.75,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.363,
+   "note": ""
+  },
+  {
+   "name": "Sergeli car market",
+   "expected": "expected_hot",
+   "lon": 69.21393,
+   "lat": 41.23162,
+   "anomaly_urban": 4.99,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.84,
+   "note": ""
+  },
+  {
+   "name": "Abu Sahiy / Bek Baraka wholesale cluster",
+   "expected": "expected_hot",
+   "lon": 69.16382,
+   "lat": 41.24306,
+   "anomaly_urban": 3.69,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.107,
+   "note": "At the city edge; Bek Baraka geocodes to Zangiota district of Tashkent region."
+  },
+  {
+   "name": "Botanical Garden",
+   "expected": "expected_cool",
+   "lon": 69.3153,
+   "lat": 41.34452,
+   "anomaly_urban": -9.8,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.0,
+   "note": "Main green reference."
+  },
+  {
+   "name": "Alisher Navoi National Park",
+   "expected": "expected_cool",
+   "lon": 69.24167,
+   "lat": 41.30144,
+   "anomaly_urban": -6.89,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.0,
+   "note": ""
+  },
+  {
+   "name": "Yangi O'zbekiston Park",
+   "expected": "expected_cool",
+   "lon": 69.43814,
+   "lat": 41.32865,
+   "anomaly_urban": -5.14,
+   "pass": true,
+   "dates_as_expected": "10/11",
+   "persistent_hotspot_share": 0.0,
+   "note": "Young planting and large paved plazas may not read as cool."
+  },
+  {
+   "name": "Ecopark (Babur)",
+   "expected": "expected_cool",
+   "lon": 69.29555,
+   "lat": 41.3096,
+   "anomaly_urban": -5.83,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.0,
+   "note": "Small and narrow: mixed pixels."
+  },
+  {
+   "name": "Ankhor canal corridor",
+   "expected": "expected_cool",
+   "lon": 69.13071,
+   "lat": 41.23432,
+   "anomaly_urban": -3.6,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.0,
+   "note": "Channel narrower than a thermal pixel."
+  },
+  {
+   "name": "Bozsu canal corridor",
+   "expected": "expected_cool",
+   "lon": 69.36451,
+   "lat": 41.38559,
+   "anomaly_urban": -5.31,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.0,
+   "note": "Channel narrower than a thermal pixel."
+  },
+  {
+   "name": "Chirchik river corridor",
+   "expected": "expected_cool",
+   "lon": 69.36429,
+   "lat": 41.25641,
+   "anomaly_urban": -5.07,
+   "pass": true,
+   "dates_as_expected": "11/11",
+   "persistent_hotspot_share": 0.002,
+   "note": ""
+  }
+ ],
+ "checks": [
+  {
+   "name": "ST_B10 scale factor",
+   "status": "pass",
+   "detail": "DN 44947 * 0.00341802 + 149.0 = 302.63 K = 29.48 C; fill DN 0 would read -124.1 C and is masked"
+  },
+  {
+   "name": "Physical range",
+   "status": "pass",
+   "detail": "0 city pixels outside 15-70 C in 11 scenes"
+  },
+  {
+   "name": "Cloud mask (QA_PIXEL bits 0-5)",
+   "status": "pass",
+   "detail": "fill, dilated cloud, cirrus, cloud, shadow, snow dropped; lowest clear share of the city 99.8%"
+  },
+  {
+   "name": "Land-cover order",
+   "status": "pass",
+   "detail": "median anomaly: water -7.2, tree cover -5.7, cropland -0.7, grassland +1.2, built-up +0.4, bare / sparse +1.4 C"
+  },
+  {
+   "name": "Reference zones by date",
+   "status": "pass",
+   "detail": "99.4% of zone-date pairs as expected (7/7 hot, 7/7 cool zones)"
+  },
+  {
+   "name": "Leave-one-date-out",
+   "status": "pass",
+   "detail": "hotspots built without a date are hot on it: mean precision 0.86"
+  },
+  {
+   "name": "Published district medians",
+   "status": "pass",
+   "detail": "rank agreement with Shipilova et al. 2026: Spearman 0.83 (2024), 0.90 (2025), 0.85 (2026)"
+  }
+ ]
+}

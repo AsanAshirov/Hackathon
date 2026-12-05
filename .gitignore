@@ -1,18 +1,21 @@
-# environments and caches
+# environments, caches, builds
 .venv/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
 __pycache__/
 *.pyc
 .pytest_cache/
-.ipynb_checkpoints/
 
-# raw and intermediate data are re-created by the pipeline (see ml/README.md)
+# ML: raw and intermediate data are re-created by the pipeline (see ml/README.md)
 ml/data/
+ml/files/
+
+# dashboard: raster values for pixel queries; re-created in ~10 s by pipeline/build_dashboard_data.py
+data/rasters/*.npy
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-
-# QuackOSM working cache
-ml/files/
