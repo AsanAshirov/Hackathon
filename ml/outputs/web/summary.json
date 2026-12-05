@@ -33,9 +33,11 @@
     "mean_anomaly_vs_green_reference_c": 13.04,
     "residents_in_hotspots": 66091,
     "area_by_surface_type_ha": {
+      "airfield (apron, runways, dry grass)": 481.6,
       "bare ground / dry field / construction": 329.5,
+      "construction site / brownfield": 21.7,
       "dense built-up": 415.2,
-      "industrial / large roofs": 1332.2,
+      "industrial / commercial / large roofs": 828.9,
       "mixed": 4.4,
       "sealed open surface (roads, yards, parking)": 131.5
     }
@@ -112,7 +114,8 @@
       "Shade trees with irrigation; shade structures over parking and stops": 45,
       "New green space or greened canal corridor within 300 m": 24,
       "Monitor": 10,
-      "Cool roofs (no water needed); verify on site - metal roofs bias LST": 7
+      "Cool roofs (no water needed); verify on site - metal roofs bias LST": 6,
+      "Construction site: temporary heat source, re-check after completion; require shade and trees in the design": 1
     }
   },
   "scenario": {
@@ -144,6 +147,48 @@
       }
     ],
     "within_block_slope_c_per_10pp": -0.99
+  },
+  "trends": {
+    "scenes": 87,
+    "years": [
+      2013,
+      2026
+    ],
+    "area_km2": {
+      "emerging": 5.5386,
+      "persistent": 11.0115,
+      "faded": 7.9245
+    },
+    "significant_warming_share_pct": 29.5,
+    "significant_cooling_share_pct": 17.0,
+    "park": {
+      "name": "Yangi O'zbekiston Park",
+      "phases": {
+        "up to 2020": {
+          "scenes": 40,
+          "park_anomaly_c": -3.7174672704190015,
+          "ring_anomaly_c": -1.7622550807893276,
+          "park_minus_ring_c": -1.955212189629674,
+          "ndvi": 0.5047627195715905
+        },
+        "2021 (construction)": {
+          "scenes": 4,
+          "park_anomaly_c": 2.653184175491333,
+          "ring_anomaly_c": -0.18992909789085388,
+          "park_minus_ring_c": 2.843113273382187,
+          "ndvi": 0.13830198347568512
+        },
+        "2022 onwards": {
+          "scenes": 43,
+          "park_anomaly_c": -5.270426212355148,
+          "ring_anomaly_c": -0.7793599078756606,
+          "park_minus_ring_c": -4.491066304479488,
+          "ndvi": 0.4592073171637779
+        }
+      },
+      "difference_in_differences_c": -2.5358541148498137
+    },
+    "caveat": "Anomalies are measured against spectrally unchanged land in the same scene. They describe how the surface temperature of a place changed relative to places that did not change, at about 11:04 local time; they are not air-temperature or climate trends."
   },
   "limitations": [
     "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",

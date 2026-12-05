@@ -151,7 +151,11 @@ Sensitivity of the hotspot rule:
 | z>=2.0, freq>=0.9 | 2.350 | 0.005 | 0.106 |
 | z>=2.0, freq>=1.0 | 2.350 | 0.005 | 0.106 |
 | top 10 % of each scene, freq>=0.75 | 20.255 | 0.047 | 0.908 |
-| Getis-Ord Gi* >= 1.96 (90 m grid, 450 m window) | 158.687 | 0.361 | 0.134 |
+| Getis-Ord Gi* >= 1.96 (p < 0.05), 90 m grid, 450 m window | 158.687 | 0.361 | 0.134 |
+| Getis-Ord Gi* >= 2.58 (p < 0.01), 90 m grid, 450 m window | 124.546 | 0.283 | 0.169 |
+| Getis-Ord Gi* >= 3.29 (p < 0.001), 90 m grid, 450 m window | 90.145 | 0.205 | 0.225 |
+| Getis-Ord Gi* >= 2.12 (FDR 0.05), 90 m grid, 450 m window | 149.607 | 0.340 | 0.142 |
+| Getis-Ord Gi* >= 5.47 (same area as the primary rule), 90 m grid, 450 m window | 21.595 | 0.049 | 0.486 |
 
 ## 4. Model validation
 

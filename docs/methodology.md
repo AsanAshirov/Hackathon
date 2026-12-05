@@ -113,7 +113,9 @@ open surfaces 132 ha, construction sites 22 ha.
 For each of the 12 districts and each date: mean, median, 90th and 95th percentile of LST, median
 anomaly, hot area and share. The composite row uses the mean LST of the four 2026 scenes and the
 persistent-hotspot map. The airfield (4 km2, one hotspot) lies in Sergeli; hotspot area is given
-with and without it so that it does not hide the rest of the district.
+with and without it so that it does not hide the rest of the district: Sergeli has the largest
+hotspot share with the airfield (12.9 %), Shayxontohur without it (8.3 %, followed by Yashnobod 6.5 %,
+Yangihayot 6.1 % and Sergeli 5.8 %).
 
 ## 6. Urban factors and their relationship with LST
 

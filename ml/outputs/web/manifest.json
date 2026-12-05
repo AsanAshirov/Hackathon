@@ -1680,6 +1680,267 @@
    "note": "Association learned across the city; late-morning surface temperature; not a forecast"
   },
   {
+   "id": "anomaly_trend_c_per_decade",
+   "title": "Trend of the LST anomaly, 2013-2026 (Theil-Sen)",
+   "group": "Change",
+   "unit": "deg C per decade",
+   "type": "continuous",
+   "file": "overlays/anomaly_trend_c_per_decade.png",
+   "geotiff": "../rasters/anomaly_trend_c_per_decade.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "Relative to the city median of each scene: movement within the city's ranking, not absolute warming"
+  },
+  {
+   "id": "anomaly_trend_significant_c_per_decade",
+   "title": "Trend of the LST anomaly, significant pixels only (FDR 0.05)",
+   "group": "Change",
+   "unit": "deg C per decade",
+   "type": "continuous",
+   "file": "overlays/anomaly_trend_significant_c_per_decade.png",
+   "geotiff": "../rasters/anomaly_trend_c_per_decade.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "anomaly_change_c",
+   "title": "Anomaly change: 2022-2026 minus 2013-2017",
+   "group": "Change",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_change_c.png",
+   "geotiff": "../rasters/anomaly_change_c.tif",
+   "legend": [
+    {
+     "value": -6.0,
+     "color": "#053061"
+    },
+    {
+     "value": -4.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -2.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 2.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 4.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 6.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "ndvi_change",
+   "title": "NDVI change: 2022-2026 minus 2013-2017",
+   "group": "Change",
+   "unit": "index",
+   "type": "continuous",
+   "file": "overlays/ndvi_change.png",
+   "geotiff": "../rasters/ndvi_change.tif",
+   "legend": [
+    {
+     "value": -0.3,
+     "color": "#543005"
+    },
+    {
+     "value": -0.2,
+     "color": "#ad7021"
+    },
+    {
+     "value": -0.1,
+     "color": "#e7cf94"
+    },
+    {
+     "value": 0.0,
+     "color": "#f4f5f5"
+    },
+    {
+     "value": 0.1,
+     "color": "#98d7cd"
+    },
+    {
+     "value": 0.2,
+     "color": "#23867e"
+    },
+    {
+     "value": 0.3,
+     "color": "#003c30"
+    }
+   ]
+  },
+  {
+   "id": "hot_frequency_2013_2017",
+   "title": "Hot frequency 2013-2017",
+   "group": "Change",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/hot_frequency_2013_2017.png",
+   "geotiff": "../rasters/hot_frequency_2013_2017.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffcc"
+    },
+    {
+     "value": 0.167,
+     "color": "#ffe793"
+    },
+    {
+     "value": 0.333,
+     "color": "#febf5a"
+    },
+    {
+     "value": 0.5,
+     "color": "#fd8c3c"
+    },
+    {
+     "value": 0.667,
+     "color": "#f43d25"
+    },
+    {
+     "value": 0.833,
+     "color": "#c90823"
+    },
+    {
+     "value": 1.0,
+     "color": "#800026"
+    }
+   ]
+  },
+  {
+   "id": "hot_frequency_2022_2026",
+   "title": "Hot frequency 2022-2026",
+   "group": "Change",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/hot_frequency_2022_2026.png",
+   "geotiff": "../rasters/hot_frequency_2022_2026.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffcc"
+    },
+    {
+     "value": 0.167,
+     "color": "#ffe793"
+    },
+    {
+     "value": 0.333,
+     "color": "#febf5a"
+    },
+    {
+     "value": 0.5,
+     "color": "#fd8c3c"
+    },
+    {
+     "value": 0.667,
+     "color": "#f43d25"
+    },
+    {
+     "value": 0.833,
+     "color": "#c90823"
+    },
+    {
+     "value": 1.0,
+     "color": "#800026"
+    }
+   ]
+  },
+  {
+   "id": "hot_change_class",
+   "title": "Emerging, persistent and faded hotspots",
+   "group": "Change",
+   "unit": "class",
+   "type": "categorical",
+   "file": "overlays/hot_change_class.png",
+   "geotiff": "../rasters/hot_change_class.tif",
+   "legend": [
+    {
+     "value": 1,
+     "label": "Emerging (hot since 2022, not in 2013-2017)",
+     "color": "#d7191c"
+    },
+    {
+     "value": 2,
+     "label": "Persistent in both periods",
+     "color": "#7b3294"
+    },
+    {
+     "value": 3,
+     "label": "Faded (hot in 2013-2017, not since 2022)",
+     "color": "#2b83ba"
+    }
+   ]
+  },
+  {
    "id": "ndvi_mean",
    "title": "NDVI (mean of build scenes)",
    "group": "Factors",
@@ -2022,16 +2283,27 @@
    "id": "city",
    "file": "../vectors/city.geojson",
    "title": "City boundary"
+  },
+  {
+   "id": "hotspot_change",
+   "file": "../vectors/hotspot_change.geojson",
+   "title": "Emerging and faded hotspots since 2013-2017"
   }
  ],
  "tables": [
+  "archive_by_year.csv",
+  "archive_scenes.csv",
+  "district_anomaly_by_year.csv",
   "district_rank_spearman.csv",
   "district_stats.csv",
+  "district_trends.csv",
   "factor_correlations.csv",
   "factor_correlations_by_date.csv",
   "holdout_metrics.csv",
   "hot_mask_jaccard.csv",
   "hot_mask_kappa.csv",
+  "hotspot_change_classes.csv",
+  "hotspot_change_ranked.csv",
   "hotspot_rule_sensitivity.csv",
   "hotspot_summary.json",
   "hotspots_ranked.csv",
@@ -2041,6 +2313,7 @@
   "model_summary.json",
   "model_transfer_in_time.csv",
   "ols_standardised.csv",
+  "park_before_after.csv",
   "park_cooling.csv",
   "population_check.csv",
   "priority_by_district.csv",
@@ -2050,6 +2323,7 @@
   "qa_pixel_inventory.csv",
   "reference_zones.csv",
   "reference_zones_by_date.csv",
+  "reference_zones_by_year.csv",
   "residential_canopy_contrast.csv",
   "scenario_canopy.csv",
   "scenario_canopy.json",
@@ -2059,6 +2333,7 @@
   "shap_feature_importance.csv",
   "shap_group_contribution.csv",
   "technical_check.csv",
+  "trend_summary.json",
   "validation_summary.json"
  ]
 }
