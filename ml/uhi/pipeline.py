@@ -13,6 +13,11 @@ Steps
     4 LST, hotspots, persistence   9 validation report                14 figures
 
 Steps 10, 11 and 12 are optional and independent of each other; 13 and 14 use whatever has been built.
+
+Additions from the literature review (optional; they read the outputs of steps 4-8 and change none of them)
+    15 metal roofs: emissivity sensitivity     18 sky view factor and shadows as drivers (experiment; needs 12's cache)
+    16 cool roofs / cool paving vs trees       19 UTFVI, Tashkent and literature benchmarks, reports/research_additions.md
+    17 heat vulnerability, 3-30-300 rule
 """
 from __future__ import annotations
 
@@ -24,13 +29,14 @@ STEPS = {
     0: "s00_download", 1: "s01_landsat", 2: "s02_osm", 3: "s03_layers", 4: "s04_hotspots", 5: "s05_features",
     6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_trends",
     11: "s11_modis", 12: "s12_streets", 13: "s13_export", 14: "s14_figures",
+    15: "s15_emissivity", 16: "s16_cool_surfaces", 17: "s17_vulnerability", 18: "s18_drivers", 19: "s19_benchmarks",
 }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from", dest="start", type=int, default=0)
-    ap.add_argument("--to", dest="stop", type=int, default=max(STEPS))
+    ap.add_argument("--to", dest="stop", type=int, default=14)  # 15-19: run with --from 15 --to 19
     ap.add_argument("--only", type=int)
     args = ap.parse_args()
     todo = [args.only] if args.only is not None else [k for k in STEPS if args.start <= k <= args.stop]

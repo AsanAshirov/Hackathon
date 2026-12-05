@@ -511,3 +511,70 @@ streets) and vector tiles with every street piece and every building in 3-D
 | Code, tests and documentation in `ml/` and `docs/` | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the team; see the README for the full disclosure |
 
 No third-party code was copied into the repository.
+
+## 15. Additions from the literature review
+
+A review of 67 recent papers (2025-2026, including six on Tashkent and Uzbekistan) led to five
+optional steps. They read the published outputs and change none of them. Run them with
+`python -m uhi.pipeline --from 15 --to 19`. All numbers are collected in
+[`research_additions.md`](../ml/outputs/reports/research_additions.md).
+
+**15. Metal roofs (`s15_emissivity`).** The product's emissivity comes from ASTER GED. Sheet-metal
+roofs emit less and are reported too cold: Dalenberg (2026) found false cold spots of this kind in
+Bukhara and Samarkand, using the same product. To test this, LST was recomputed from the product's
+own radiance layers (`ST_TRAD`, `ST_URAD`, `ST_DRAD`, `ST_ATRAN`). With the product emissivity, the
+recomputation matches `ST_B10` to within 0.2 deg C. The roof share of each pixel was then given
+emissivity 0.83 or 0.74 (Dalenberg's equation 7), and the hotspot rule was run again unchanged.
+- If large roofs (>= 2000 m2) are metal, hotspot area grows from 22.1 to 27.0-30.2 km2.
+- 79-84 % of the published hotspots stay, and the district ranking holds (Spearman 0.98-0.99).
+- The extreme bound, every roof metal at 0.74, gives 43.8 km2.
+- The published map is therefore conservative over industrial roofs. The new candidates are a
+  field-check list in `emissivity_summary.json`.
+- Unlike in Bukhara and Samarkand, QA_PIXEL does not misfire over Tashkent's roofs: 0.27 % of scenes.
+
+**16. Cool roofs and cool paving (`s16_cool_surfaces`).** Two independent estimates were made:
+- a surface energy balance, dT = dA K_down / H, with K_down 862 W/m2 at the overpass and
+  H 15-25 W/m2/K;
+- the drivers model, re-predicted with the higher albedo.
+
+Coating all roofs to albedo 0.6 lowers the late-morning city surface temperature by 3.2 deg C by the
+energy balance (2.6-4.3 over the H bracket), or 2.2 deg C by the model. +10 pp of canopy gives 1.2 deg C.
+Per 10 % of area treated, the two levers are of the same order across the city. Inside hotspots,
+trees do more per hectare. `hotspot_levers.csv` names the lever with the largest expected cooling for
+each hotspot: cool roofs for 150 patches, trees for 60. This is daytime surface temperature. Air
+temperature responds far less: Zhang et al. (2025) model -0.68 deg C for Central Asia.
+
+**17. Vulnerability and 3-30-300 (`s17_vulnerability`).**
+- WorldPop 2026 age structures give the shares of children under 5 (12.3 %) and of people 65+ (5.9 %).
+- Weighting the priority index by these groups barely changes it (Spearman 0.999). The age shares
+  are almost constant within each district (SD < 0.3 percentage points), because WorldPop spreads
+  census proportions. This layer compares districts; it does not locate single blocks.
+- The 3-30-300 rule, as the share of residents for whom each part holds:
+  - 92.5 % have three trees near home (approximated as >= 150 m2 of crown in the 90 m block);
+  - 15.2 % live with 30 % canopy within about 250 m;
+  - 31.0 % live within 300 m of a green space of 1 ha or more;
+  - 6.8 % meet all three.
+- Sergeli and Bektemir are furthest from the rule.
+
+**18. Sky view factor and shadows (`s18_drivers`, experiment).** Three factors were computed at
+10 m from building heights and the 1 m canopy model, using the cache of step 12:
+- sky view factor;
+- shadow on open ground at the overpass;
+- shade over the day.
+
+With all three added, spatial-block R2 rises from 0.867 to 0.885 (RMSE 1.15 -> 1.07 deg C), and
+leave-one-district-out R2 from 0.832 to 0.853. Part of the shadow gain is a property of the 11:04
+hour. The published model is not replaced. NDMI is not added, because for Landsat 8/9 it equals
+-NDBI.
+
+**19. UTFVI and benchmarks (`s19_benchmarks`).**
+- The strongest UTFVI class covers 1.0 % of city land, and 98 % of it lies inside our persistent
+  hotspots.
+- Studies reproduced with their own definitions:
+  - Yunusobod July LST 2021-2025 is 45.75 deg C, against 45.8 deg C published (Bulgakova et al. 2026);
+  - the urban-vegetated surface heat island for 2025 is 8.4 deg C, against 7.48 deg C (Muslimbekov
+    et al. 2026; our two scenes are late July and August, theirs a June-August composite).
+- Effect sizes against the literature: canopy -1.26 (model) and -0.99 (no model) deg C per +10 pp,
+  against -0.6 to -1.2 (128-study review) and -0.4 to -3.2 for arid NW China (Lian et al. 2026).
+- Trees are 7.0 deg C cooler than grass here, which supports trees, not lawns (Guo et al. 2026).
+- `literature_benchmarks.csv` lists every comparison with its source.

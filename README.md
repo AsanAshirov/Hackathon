@@ -77,6 +77,7 @@ Beyond the brief:
 | Change since 2013: trends, emerging and faded hotspots, a park before and after | [`trend_report.md`](ml/outputs/reports/trend_report.md) |
 | What-if scenarios for tree canopy; schools and hospitals ranked by heat; an uncertainty layer | `scenario_canopy.csv`, `sensitive_sites.geojson`, `anomaly_sd_c` |
 | One-command check of any unseen Landsat scene | `python -m uhi.score_scene` |
+| From a 67-paper literature review: metal-roof emissivity check, cool roofs vs trees, heat vulnerability and the 3-30-300 rule, sky view factor experiment, Tashkent studies reproduced | [`research_additions.md`](ml/outputs/reports/research_additions.md), methodology section 15 |
 
 ## Team
 

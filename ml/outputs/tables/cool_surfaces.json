@@ -1,0 +1,153 @@
+{
+ "label": "daytime (~11:04) land surface temperature; near-field estimate, not air temperature",
+ "k_down_w_m2": 861.5387992446083,
+ "h_main_w_m2_k": 20.0,
+ "h_bracket": {
+  "calm (H = 15 W/m2/K)": 15.0,
+  "windy (H = 25 W/m2/K)": 25.0
+ },
+ "roof_target_albedo": 0.6,
+ "paving_target_albedo": 0.3,
+ "scopes": [
+  {
+   "scope": "city",
+   "lever": "cool roofs",
+   "treated_ha": 8311.2471,
+   "treated_pp_of_area": 18.9884,
+   "mean_albedo_gain": 0.0752,
+   "delta_lst_energy_balance_c": -3.241,
+   "delta_lst_calm_c": -4.3213,
+   "delta_lst_windy_c": -2.5928,
+   "delta_lst_model_c": -2.17,
+   "delta_lst_model_fold_min_c": -2.1915,
+   "delta_lst_model_fold_max_c": -1.9684,
+   "energy_balance_per_10pp_treated_c": -1.7068,
+   "model_per_10pp_treated_c": -1.1428
+  },
+  {
+   "scope": "city",
+   "lever": "cool paving",
+   "treated_ha": 3390.8223,
+   "treated_pp_of_area": 7.7469,
+   "mean_albedo_gain": 0.0104,
+   "delta_lst_energy_balance_c": -0.4495,
+   "delta_lst_calm_c": -0.5993,
+   "delta_lst_windy_c": -0.3596,
+   "delta_lst_model_c": -0.4521,
+   "delta_lst_model_fold_min_c": -0.4734,
+   "delta_lst_model_fold_max_c": -0.424,
+   "energy_balance_per_10pp_treated_c": -0.5802,
+   "model_per_10pp_treated_c": -0.5836
+  },
+  {
+   "scope": "city",
+   "lever": "cool roofs + paving",
+   "treated_ha": 11702.0703,
+   "treated_pp_of_area": 26.7353,
+   "mean_albedo_gain": 0.0857,
+   "delta_lst_energy_balance_c": -3.6904,
+   "delta_lst_calm_c": -4.9206,
+   "delta_lst_windy_c": -2.9523,
+   "delta_lst_model_c": -2.2398,
+   "delta_lst_model_fold_min_c": -2.2699,
+   "delta_lst_model_fold_max_c": -2.0249,
+   "energy_balance_per_10pp_treated_c": -1.3804,
+   "model_per_10pp_treated_c": -0.8378
+  },
+  {
+   "scope": "city",
+   "lever": "trees +10 pp canopy (step 8)",
+   "treated_ha": 4236.6209,
+   "treated_pp_of_area": 9.6792,
+   "mean_albedo_gain": NaN,
+   "delta_lst_energy_balance_c": NaN,
+   "delta_lst_calm_c": NaN,
+   "delta_lst_windy_c": NaN,
+   "delta_lst_model_c": -1.2193,
+   "delta_lst_model_fold_min_c": NaN,
+   "delta_lst_model_fold_max_c": NaN,
+   "energy_balance_per_10pp_treated_c": NaN,
+   "model_per_10pp_treated_c": -1.2597
+  },
+  {
+   "scope": "persistent hotspots",
+   "lever": "cool roofs",
+   "treated_ha": 469.17,
+   "treated_pp_of_area": 21.2031,
+   "mean_albedo_gain": 0.0849,
+   "delta_lst_energy_balance_c": -3.6591,
+   "delta_lst_calm_c": -4.8787,
+   "delta_lst_windy_c": -2.9272,
+   "delta_lst_model_c": -2.3072,
+   "delta_lst_model_fold_min_c": -2.3313,
+   "delta_lst_model_fold_max_c": -2.1943,
+   "energy_balance_per_10pp_treated_c": -1.7257,
+   "model_per_10pp_treated_c": -1.0882
+  },
+  {
+   "scope": "persistent hotspots",
+   "lever": "cool paving",
+   "treated_ha": 129.119,
+   "treated_pp_of_area": 5.8353,
+   "mean_albedo_gain": 0.0072,
+   "delta_lst_energy_balance_c": -0.312,
+   "delta_lst_calm_c": -0.416,
+   "delta_lst_windy_c": -0.2496,
+   "delta_lst_model_c": -0.4178,
+   "delta_lst_model_fold_min_c": -0.4284,
+   "delta_lst_model_fold_max_c": -0.385,
+   "energy_balance_per_10pp_treated_c": -0.5347,
+   "model_per_10pp_treated_c": -0.716
+  },
+  {
+   "scope": "persistent hotspots",
+   "lever": "cool roofs + paving",
+   "treated_ha": 598.289,
+   "treated_pp_of_area": 27.0384,
+   "mean_albedo_gain": 0.0922,
+   "delta_lst_energy_balance_c": -3.9711,
+   "delta_lst_calm_c": -5.2947,
+   "delta_lst_windy_c": -3.1768,
+   "delta_lst_model_c": -2.4004,
+   "delta_lst_model_fold_min_c": -2.4308,
+   "delta_lst_model_fold_max_c": -2.2738,
+   "energy_balance_per_10pp_treated_c": -1.4687,
+   "model_per_10pp_treated_c": -0.8878
+  },
+  {
+   "scope": "persistent hotspots",
+   "lever": "trees +10 pp canopy (step 8)",
+   "treated_ha": 204.8996,
+   "treated_pp_of_area": 9.26,
+   "mean_albedo_gain": NaN,
+   "delta_lst_energy_balance_c": NaN,
+   "delta_lst_calm_c": NaN,
+   "delta_lst_windy_c": NaN,
+   "delta_lst_model_c": -1.8089,
+   "delta_lst_model_fold_min_c": NaN,
+   "delta_lst_model_fold_max_c": NaN,
+   "energy_balance_per_10pp_treated_c": NaN,
+   "model_per_10pp_treated_c": -1.9535
+  }
+ ],
+ "hotspot_first_lever_counts": {
+  "cool roofs": 150,
+  "trees": 60,
+  "none (airfield)": 11,
+  "planting rules for the construction site": 7,
+  "cool paving": 5
+ },
+ "hotspot_first_lever_area_ha": {
+  "cool paving": 7.4,
+  "cool roofs": 1301.5,
+  "none (airfield)": 481.6,
+  "planting rules for the construction site": 21.7,
+  "trees": 400.6
+ },
+ "literature": [
+  "Zhang et al. 2025 (Earth's Future): high-albedo roofs, Central Asia summer air temperature -0.68 C; winter heating penalty",
+  "Mejia et al. 2026 (Environ. Res. Commun. 8, 011007): cool roofs, walls and paving, daily maximum air temperature -0.66 C (Phoenix) and -0.68 C (Las Vegas)",
+  "Azmeer, Tahir & Al-Ghamdi 2026 (KAUST, ENVI-met): air temperature up to -3.72 C with trees, up to -1.53 C with cool paving"
+ ],
+ "model_caveat": "The statistical model learned albedo from places that are bright for many reasons; its numbers are a cross-check of sign and order of magnitude, not the estimate."
+}

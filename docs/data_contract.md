@@ -154,6 +154,22 @@ to be shown in the application as they are.
 | `modis_summary.json`, `modis_overpasses.csv`, `modis_vs_landsat.csv`, `modis_pattern_correlation.csv`, `modis_factor_correlation.csv`, `district_day_night.csv`, `day_night_classes.csv` | Second sensor; afternoon and night |
 | `street_summary.json`, `streets_ranked.csv` (named streets, at least 400 m, by shade-first priority), `street_stats_by_district.csv`, `street_canopy_response.csv`, `street_surface_classes.csv`, `street_downscaling_validation.csv` (the scale-step test of the sharpening), `street_sharpening_slopes.csv` (slopes of the detail model with their leave-one-district-out range) | Street level |
 
+Additions from the literature review (steps 15-19; methodology section 15):
+
+| File | Use |
+|---|---|
+| `emissivity_sensitivity.csv`, `emissivity_sensitivity_districts.csv`, `emissivity_summary.json` | Metal-roof emissivity scenarios: hotspot area, share kept, district ranking, field-check candidates |
+| `cool_surfaces.csv`, `cool_surfaces.json`, `hotspot_levers.csv` | Cool roofs / cool paving / trees by scope; first lever per hotspot patch (patch = label of `persistent_hotspot` > 0, 8-connected) |
+| `vulnerability_by_district.csv`, `rule_3_30_300_by_district.csv`, `vulnerability_summary.json` | Age shares, vulnerability-weighted priority, 3-30-300 by district |
+| `drivers_experiment.csv`, `drivers_experiment.json` | Model with sky view factor and shadows, three validation schemes |
+| `utfvi_classes.csv`, `literature_benchmarks.csv`, `benchmarks_summary.json` | UTFVI classes; our numbers next to published ones, with sources |
+
+Rasters (30 m, EPSG:32642): `emissivity_lst_shift_c`, `emissivity_hot_frequency`, `qa_reject_share`,
+`cool_roofs_delta_c`, `cool_paving_delta_c`, `cool_roofs_model_delta_c`, `sky_view_factor`, `utfvi`.
+Vector: `vulnerability_grid.geojson`, the 300 m priority cells with `vulnerability_score`, `S`,
+`children_u5`, `elderly_65plus`, `sensitive_sites`, `rule3_share`, `rule30_share`, `rule300_share`,
+`canopy_nbhd`. Report: `reports/research_additions.md`.
+
 ## 5. Point and district queries from Python
 
 ```python
