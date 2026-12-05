@@ -83,6 +83,14 @@ DISTRICT_RELATIONS = {
     12030887: "Yangihayot",
 }
 
+# Resident population by district on 1 January 2025 (Statistics Agency of Uzbekistan,
+# as tabulated by citypopulation.de/en/uzbekistan/admin/UZ26__toshkent_shahri/). Total 3,112,748.
+DISTRICT_POPULATION_2025 = {
+    "Bektemir": 65_514, "Chilonzor": 276_680, "Mirobod": 154_172, "Mirzo Ulug'bek": 337_090,
+    "Olmazor": 412_011, "Sergeli": 173_156, "Shayxontohur": 369_635, "Uchtepa": 301_653,
+    "Yakkasaroy": 139_687, "Yangihayot": 188_221, "Yashnobod": 309_730, "Yunusobod": 385_199,
+}
+
 OSM_PBF_URL = "https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf"
 WORLDCOVER_URL = (
     "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"

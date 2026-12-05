@@ -1,0 +1,399 @@
+{
+ "label": "model-implied association for late-morning land surface temperature; not a forecast",
+ "deltas_pp": [
+  5,
+  10,
+  20
+ ],
+ "crown_area_m2_per_tree_assumed": 50.0,
+ "matched_response_slopes_per_unit_canopy": {
+  "ndvi": 0.3969383014027132,
+  "bsi": -0.23065989513763677,
+  "albedo": -0.05706688353933393,
+  "ndbi": -0.2599059254071307,
+  "wc_tree": 0.7065803949017961,
+  "canopy_height_m": 10.146244422553227
+ },
+ "within_block_regression": {
+  "slope_c_per_10pp": -0.9859696988511271,
+  "ci95_c_per_10pp": [
+   -1.0709162001992731,
+   -0.9010231975029809
+  ],
+  "controls": [
+   "bldg_frac",
+   "road_frac",
+   "industrial_frac",
+   "3 km block fixed effects"
+  ],
+  "se": "clustered by block"
+ },
+ "model_rmse_spatial_cv_c": 1.149276383725564,
+ "literature_benchmark": "about -0.25 C daytime LST per +10 pp tree cover on average across 229 cities, weaker in arid zones (Yu et al. 2025, abstract level)",
+ "curves": {
+  "Bektemir": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.917,
+    "delta_lst_c": -0.435,
+    "delta_lst_fold_min_c": -0.516,
+    "delta_lst_fold_max_c": -0.393,
+    "trees_equivalent": 32226
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.811,
+    "delta_lst_c": -0.863,
+    "delta_lst_fold_min_c": -0.973,
+    "delta_lst_fold_max_c": -0.82,
+    "trees_equivalent": 64308
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.528,
+    "delta_lst_c": -1.896,
+    "delta_lst_fold_min_c": -1.997,
+    "delta_lst_fold_max_c": -1.821,
+    "trees_equivalent": 127996
+   }
+  ],
+  "Chilonzor": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.729,
+    "delta_lst_c": -0.626,
+    "delta_lst_fold_min_c": -0.673,
+    "delta_lst_fold_max_c": -0.62,
+    "trees_equivalent": 28137
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.327,
+    "delta_lst_c": -1.246,
+    "delta_lst_fold_min_c": -1.302,
+    "delta_lst_fold_max_c": -1.21,
+    "trees_equivalent": 55499
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 18.065,
+    "delta_lst_c": -2.297,
+    "delta_lst_fold_min_c": -2.333,
+    "delta_lst_fold_max_c": -2.182,
+    "trees_equivalent": 107492
+   }
+  ],
+  "Mirobod": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.893,
+    "delta_lst_c": -0.654,
+    "delta_lst_fold_min_c": -0.687,
+    "delta_lst_fold_max_c": -0.606,
+    "trees_equivalent": 16384
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.731,
+    "delta_lst_c": -1.311,
+    "delta_lst_fold_min_c": -1.375,
+    "delta_lst_fold_max_c": -1.232,
+    "trees_equivalent": 32583
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.162,
+    "delta_lst_c": -2.579,
+    "delta_lst_fold_min_c": -2.771,
+    "delta_lst_fold_max_c": -2.53,
+    "trees_equivalent": 64164
+   }
+  ],
+  "Mirzo Ulug'bek": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.77,
+    "delta_lst_c": -0.588,
+    "delta_lst_fold_min_c": -0.629,
+    "delta_lst_fold_max_c": -0.575,
+    "trees_equivalent": 36424
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.422,
+    "delta_lst_c": -1.127,
+    "delta_lst_fold_min_c": -1.224,
+    "delta_lst_fold_max_c": -1.102,
+    "trees_equivalent": 71951
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 18.269,
+    "delta_lst_c": -2.062,
+    "delta_lst_fold_min_c": -2.282,
+    "delta_lst_fold_max_c": -2.024,
+    "trees_equivalent": 139513
+   }
+  ],
+  "Olmazor": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.884,
+    "delta_lst_c": -0.712,
+    "delta_lst_fold_min_c": -0.756,
+    "delta_lst_fold_max_c": -0.696,
+    "trees_equivalent": 32607
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.712,
+    "delta_lst_c": -1.509,
+    "delta_lst_fold_min_c": -1.553,
+    "delta_lst_fold_max_c": -1.459,
+    "trees_equivalent": 64837
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.145,
+    "delta_lst_c": -2.984,
+    "delta_lst_fold_min_c": -3.052,
+    "delta_lst_fold_max_c": -2.882,
+    "trees_equivalent": 127811
+   }
+  ],
+  "Sergeli": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.883,
+    "delta_lst_c": -0.583,
+    "delta_lst_fold_min_c": -0.612,
+    "delta_lst_fold_max_c": -0.55,
+    "trees_equivalent": 49763
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.735,
+    "delta_lst_c": -1.121,
+    "delta_lst_fold_min_c": -1.143,
+    "delta_lst_fold_max_c": -1.054,
+    "trees_equivalent": 99211
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.322,
+    "delta_lst_c": -2.437,
+    "delta_lst_fold_min_c": -2.53,
+    "delta_lst_fold_max_c": -2.376,
+    "trees_equivalent": 196921
+   }
+  ],
+  "Shayxontohur": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.837,
+    "delta_lst_c": -0.667,
+    "delta_lst_fold_min_c": -0.724,
+    "delta_lst_fold_max_c": -0.607,
+    "trees_equivalent": 25731
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.622,
+    "delta_lst_c": -1.432,
+    "delta_lst_fold_min_c": -1.574,
+    "delta_lst_fold_max_c": -1.331,
+    "trees_equivalent": 51192
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 18.959,
+    "delta_lst_c": -2.885,
+    "delta_lst_fold_min_c": -3.055,
+    "delta_lst_fold_max_c": -2.801,
+    "trees_equivalent": 100860
+   }
+  ],
+  "Uchtepa": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.899,
+    "delta_lst_c": -0.677,
+    "delta_lst_fold_min_c": -0.724,
+    "delta_lst_fold_max_c": -0.686,
+    "trees_equivalent": 26794
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.731,
+    "delta_lst_c": -1.454,
+    "delta_lst_fold_min_c": -1.544,
+    "delta_lst_fold_max_c": -1.456,
+    "trees_equivalent": 53217
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.095,
+    "delta_lst_c": -2.965,
+    "delta_lst_fold_min_c": -3.122,
+    "delta_lst_fold_max_c": -2.84,
+    "trees_equivalent": 104432
+   }
+  ],
+  "Yakkasaroy": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.819,
+    "delta_lst_c": -0.614,
+    "delta_lst_fold_min_c": -0.683,
+    "delta_lst_fold_max_c": -0.559,
+    "trees_equivalent": 13396
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.553,
+    "delta_lst_c": -1.25,
+    "delta_lst_fold_min_c": -1.38,
+    "delta_lst_fold_max_c": -1.13,
+    "trees_equivalent": 26557
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 18.668,
+    "delta_lst_c": -2.343,
+    "delta_lst_fold_min_c": -2.705,
+    "delta_lst_fold_max_c": -2.323,
+    "trees_equivalent": 51895
+   }
+  ],
+  "Yangihayot": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.908,
+    "delta_lst_c": -0.434,
+    "delta_lst_fold_min_c": -0.482,
+    "delta_lst_fold_max_c": -0.385,
+    "trees_equivalent": 38956
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.784,
+    "delta_lst_c": -0.815,
+    "delta_lst_fold_min_c": -0.865,
+    "delta_lst_fold_max_c": -0.746,
+    "trees_equivalent": 77661
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.418,
+    "delta_lst_c": -1.762,
+    "delta_lst_fold_min_c": -1.864,
+    "delta_lst_fold_max_c": -1.683,
+    "trees_equivalent": 154143
+   }
+  ],
+  "Yashnobod": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.906,
+    "delta_lst_c": -0.628,
+    "delta_lst_fold_min_c": -0.665,
+    "delta_lst_fold_max_c": -0.604,
+    "trees_equivalent": 75420
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.781,
+    "delta_lst_c": -1.264,
+    "delta_lst_fold_min_c": -1.278,
+    "delta_lst_fold_max_c": -1.211,
+    "trees_equivalent": 150353
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.393,
+    "delta_lst_c": -2.44,
+    "delta_lst_fold_min_c": -2.511,
+    "delta_lst_fold_max_c": -2.389,
+    "trees_equivalent": 298118
+   }
+  ],
+  "Yunusobod": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.886,
+    "delta_lst_c": -0.694,
+    "delta_lst_fold_min_c": -0.732,
+    "delta_lst_fold_max_c": -0.685,
+    "trees_equivalent": 39211
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.706,
+    "delta_lst_c": -1.428,
+    "delta_lst_fold_min_c": -1.48,
+    "delta_lst_fold_max_c": -1.37,
+    "trees_equivalent": 77899
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.068,
+    "delta_lst_c": -2.74,
+    "delta_lst_fold_min_c": -2.889,
+    "delta_lst_fold_max_c": -2.65,
+    "trees_equivalent": 153028
+   }
+  ],
+  "city": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.868,
+    "delta_lst_c": -0.605,
+    "delta_lst_fold_min_c": -0.635,
+    "delta_lst_fold_max_c": -0.6,
+    "trees_equivalent": 415055
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.679,
+    "delta_lst_c": -1.219,
+    "delta_lst_fold_min_c": -1.24,
+    "delta_lst_fold_max_c": -1.204,
+    "trees_equivalent": 825274
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 19.075,
+    "delta_lst_c": -2.426,
+    "delta_lst_fold_min_c": -2.526,
+    "delta_lst_fold_max_c": -2.39,
+    "trees_equivalent": 1626379
+   }
+  ],
+  "persistent hotspots": [
+   {
+    "delta_canopy_pp": 5,
+    "realised_canopy_gain_pp": 4.65,
+    "delta_lst_c": -1.044,
+    "delta_lst_fold_min_c": -1.124,
+    "delta_lst_fold_max_c": -0.95,
+    "trees_equivalent": 20030
+   },
+   {
+    "delta_canopy_pp": 10,
+    "realised_canopy_gain_pp": 9.26,
+    "delta_lst_c": -1.824,
+    "delta_lst_fold_min_c": -1.874,
+    "delta_lst_fold_max_c": -1.667,
+    "trees_equivalent": 39888
+   },
+   {
+    "delta_canopy_pp": 20,
+    "realised_canopy_gain_pp": 18.355,
+    "delta_lst_c": -3.458,
+    "delta_lst_fold_min_c": -3.376,
+    "delta_lst_fold_max_c": -3.324,
+    "trees_equivalent": 79066
+   }
+  ]
+ }
+}

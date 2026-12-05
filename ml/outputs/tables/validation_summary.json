@@ -1,0 +1,210 @@
+{
+  "technical": {
+    "scenes": 11,
+    "worked_example": {
+      "dn": 44947,
+      "kelvin": 302.62974494,
+      "celsius": 29.479744940000046,
+      "fill_dn_0_would_read_c": -124.14999999999998
+    },
+    "min_city_clear_share": 0.9983365375718384,
+    "pixels_outside_15_70_c": 0,
+    "st_qa_median_k_range": [
+      1.600000023841858,
+      2.1700000762939453
+    ]
+  },
+  "spatial": {
+    "hot_zones_as_expected": "7/7",
+    "cool_zones_as_expected": "7/7",
+    "zone_date_pairs_as_expected": 0.9935064935064936,
+    "landcover_median_anomaly_c": {
+      "water": -7.19,
+      "tree cover": -5.7,
+      "cropland": -0.65,
+      "grassland": 1.25,
+      "built-up": 0.37,
+      "bare / sparse": 1.44
+    },
+    "landcover_order_holds": true,
+    "residential_contrast": [
+      {
+        "district": "Chilonzor",
+        "residential_cells": 1874,
+        "leafy_cells": 645,
+        "sparse_cells": 531,
+        "leafy_anomaly_c": -5.49,
+        "sparse_anomaly_c": 0.4,
+        "contrast_c": 5.89,
+        "leafy_bldg_frac": 0.21,
+        "sparse_bldg_frac": 0.21
+      },
+      {
+        "district": "Shayxontohur",
+        "residential_cells": 2315,
+        "leafy_cells": 185,
+        "sparse_cells": 1120,
+        "leafy_anomaly_c": -3.5,
+        "sparse_anomaly_c": 1.5,
+        "contrast_c": 4.99,
+        "leafy_bldg_frac": 0.22,
+        "sparse_bldg_frac": 0.29
+      },
+      {
+        "district": "Olmazor",
+        "residential_cells": 2812,
+        "leafy_cells": 432,
+        "sparse_cells": 978,
+        "leafy_anomaly_c": -3.55,
+        "sparse_anomaly_c": 1.15,
+        "contrast_c": 4.7,
+        "leafy_bldg_frac": 0.2,
+        "sparse_bldg_frac": 0.26
+      },
+      {
+        "district": "Yunusobod",
+        "residential_cells": 3484,
+        "leafy_cells": 769,
+        "sparse_cells": 1089,
+        "leafy_anomaly_c": -4.8,
+        "sparse_anomaly_c": 1.06,
+        "contrast_c": 5.86,
+        "leafy_bldg_frac": 0.21,
+        "sparse_bldg_frac": 0.25
+      },
+      {
+        "district": "all 12 districts",
+        "residential_cells": 27899,
+        "leafy_cells": 4847,
+        "sparse_cells": 11233,
+        "leafy_anomaly_c": -4.47,
+        "sparse_anomaly_c": 0.77,
+        "contrast_c": 5.24,
+        "leafy_bldg_frac": 0.21,
+        "sparse_bldg_frac": 0.27
+      }
+    ],
+    "large_roofs": {
+      "cells_30m": 17833,
+      "anomaly_median_c": 0.14355701208114624,
+      "share_cooler_than_city_median": 0.4848314921774239,
+      "share_hot_z1": 0.2071440587674536,
+      "st_emis_mean_large_roofs": 0.9707236289978027,
+      "st_emis_mean_other_built": 0.9727495312690735,
+      "anomaly_median_other_built_c": 0.4494694471359253,
+      "note": "ST_EMIS comes from ASTER GED (2000-2008, 100 m) and does not know roof material; a metal roof with true emissivity far below the assumed value is reported too cold."
+    },
+    "park_cooling": {
+      "min_area_ha": 5,
+      "all_green_spaces": {
+        "n": 113,
+        "cooling_intensity_median_c": 1.2468475500742593,
+        "cooling_intensity_iqr_c": [
+          -1.4630663394927979,
+          3.706559839347998
+        ],
+        "median_ring_minus_background_c": {
+          "ring_0_60m": -0.44485292335351306,
+          "ring_60_120m": -0.22764411941170692,
+          "ring_120_180m": -0.19049064318339037,
+          "ring_180_240m": 0.00482725103696191,
+          "ring_240_300m": 0.04259944427758455,
+          "ring_300_360m": 0.022162983814875303,
+          "ring_360_420m": 0.009629412554204464,
+          "ring_420_480m": 0.041941558321317046,
+          "ring_480_540m": -0.003965874512990242,
+          "ring_540_600m": -0.03216131031513214
+        },
+        "reach_m": 180
+      },
+      "tree_covered_green_spaces": {
+        "n": 41,
+        "cooling_intensity_median_c": 3.671481768290202,
+        "cooling_intensity_iqr_c": [
+          1.7331175804138184,
+          4.722264766693115
+        ],
+        "median_ring_minus_background_c": {
+          "ring_0_60m": -1.7019803716490667,
+          "ring_60_120m": -0.9460659474134445,
+          "ring_120_180m": -0.3873155911763506,
+          "ring_180_240m": -0.17962952951590222,
+          "ring_240_300m": -0.2174434910217921,
+          "ring_300_360m": -0.19305785497029615,
+          "ring_360_420m": -0.12219516436258937,
+          "ring_420_480m": 0.0027321974436440577,
+          "ring_480_540m": 0.00018962224324514665,
+          "ring_540_600m": -0.005008220672607422
+        },
+        "reach_m": 420
+      },
+      "tree_covered_definition": "mean canopy share (height >= 3 m) inside the polygon >= 25 %",
+      "canopy_vs_intensity_spearman": 0.5928077177007709,
+      "size_vs_intensity_spearman_treed": 0.11140170072733378
+    }
+  },
+  "temporal": {
+    "holdout": [
+      {
+        "date": "2026-08-29",
+        "usgs_product_id": "LC08_L2SP_154031_20260829_20260910_02_T1",
+        "base_rate_hot": 0.09828810508067742,
+        "hotspot_pixels_hot_on_holdout": 0.9247294328261046,
+        "lift_over_base_rate": 9.408355487849347,
+        "holdout_hot_inside_hotspot_map": 0.48181124395828034,
+        "jaccard": 0.46362857492554366,
+        "chance_jaccard": 0.05168401446258354,
+        "mean_z_on_holdout_in_hotspots": 1.6650902032852173,
+        "pixel_spearman_z_vs_mean_z": 0.9213438621949297,
+        "district_rank_spearman": 0.9160839160839163
+      },
+      {
+        "date": "2025-08-10",
+        "usgs_product_id": "LC08_L2SP_154031_20250810_20250820_02_T1",
+        "base_rate_hot": 0.10072773838898086,
+        "hotspot_pixels_hot_on_holdout": 0.9163241219323592,
+        "lift_over_base_rate": 9.09703857733592,
+        "holdout_hot_inside_hotspot_map": 0.46542635658914727,
+        "jaccard": 0.44645158731732465,
+        "chance_jaccard": 0.05303491259517506,
+        "mean_z_on_holdout_in_hotspots": 1.7550227642059326,
+        "pixel_spearman_z_vs_mean_z": 0.9416919284542072,
+        "district_rank_spearman": 0.965034965034965
+      }
+    ],
+    "stability": {
+      "pairwise_jaccard_mean": 0.4616759741238256,
+      "pairwise_jaccard_min": 0.2986031893842393,
+      "pairwise_jaccard_max": 0.70756970658497,
+      "pairwise_kappa_mean": 0.5802183693236883,
+      "mean_hot_share": 0.10622122641195554,
+      "chance_jaccard": 0.056089564363795086,
+      "district_rank_spearman_mean": 0.8236749309730272,
+      "district_rank_spearman_min": 0.4195804195804196,
+      "leave_one_date_out_precision_mean": 0.8558645536645264
+    },
+    "leave_one_date_out_precision": [
+      0.7901780895844577,
+      0.8558645536645264
+    ]
+  },
+  "published": {
+    "source": "Shipilova et al. 2026 supplementary tables (Figshare 34329054): district median LST over all clear summer scenes of each year; deviation = district minus city mean",
+    "spearman_anomaly_vs_published_dev_2026": 0.8461538461538463,
+    "spearman_anomaly_vs_published_dev_2025": 0.8951048951048951,
+    "spearman_anomaly_vs_published_dev_2024": 0.8251748251748254,
+    "pearson_lst_median_2026": 0.8997695909764651,
+    "mean_abs_diff_anomaly_vs_dev_2026_c": 0.3429940630495549,
+    "mean_bias_lst_median_2026_c": 1.3515104548136396,
+    "ours_city_median_2026_core_scenes_c": [
+      47.75,
+      44.69,
+      44.86,
+      44.97
+    ],
+    "published_city_mean_2026_c": 44.2,
+    "published_city_mean_2025_c": 46.2,
+    "published_city_mean_2024_c": 44.7,
+    "ndvi_spearman": 0.9281975705483089
+  }
+}

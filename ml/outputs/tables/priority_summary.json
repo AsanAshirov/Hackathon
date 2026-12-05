@@ -1,0 +1,32 @@
+{
+  "n_cells": 4829,
+  "cell_size_m": 300,
+  "n_weight_draws": 1000,
+  "spearman_vs_equal_weights": {
+    "median": 0.8632550346064142,
+    "p05": 0.5943746001373694,
+    "min": 0.5296760885085701
+  },
+  "top_decile_jaccard_vs_equal_weights": {
+    "median": 0.5862068965517241,
+    "p05": 0.21662468513853905,
+    "min": 0.12850467289719625
+  },
+  "robust_cells": 121,
+  "top_decile_cells": 483,
+  "robust_share_of_top_decile": 0.2505175983436853,
+  "geometric_vs_arithmetic": {
+    "spearman": 0.9087486704887268,
+    "top_decile_jaccard": 0.8631984585741811
+  },
+  "hazard_only_vs_priority_top_decile_jaccard": 0.11418685121107267,
+  "actions_in_top_decile": {
+    "Street-tree rows, pocket parks, shade at schools and playgrounds": 397,
+    "Shade trees with irrigation; shade structures over parking and stops": 45,
+    "New green space or greened canal corridor within 300 m": 24,
+    "Monitor": 10,
+    "Cool roofs (no water needed); verify on site - metal roofs bias LST": 7
+  },
+  "population_in_top_decile": 558253.875,
+  "population_total": 3096667.0
+}

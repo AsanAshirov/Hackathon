@@ -79,6 +79,17 @@ def extract_districts() -> gpd.GeoDataFrame:
 
 
 def extract_layer(name: str, tags: dict) -> gpd.GeoDataFrame:
+    if name == "sensitive":  # keep names so that a school or a hospital can be listed by name
+        gdf = qosm.convert_pbf_to_geodataframe(
+            PBF, tags_filter=tags, geometry_filter=_bbox_geom(),
+            keep_all_tags=True, explode_tags=False, verbosity_mode="silent",
+        ).reset_index()
+        t = gdf["tags"].map(dict)
+        gdf["kind"] = t.map(lambda d: d.get("amenity") if d.get("amenity") in tags["amenity"]
+                            else ("bus_stop" if d.get("highway") == "bus_stop" else d.get("leisure")))
+        for col in ("name", "name:en", "name:ru", "name:uz"):
+            gdf[col.replace(":", "_")] = t.map(lambda d, c=col: d.get(c))
+        return gdf.drop(columns="tags")
     gdf = qosm.convert_pbf_to_geodataframe(
         PBF, tags_filter=tags, geometry_filter=_bbox_geom(),
         keep_all_tags=False, explode_tags=True, verbosity_mode="silent",

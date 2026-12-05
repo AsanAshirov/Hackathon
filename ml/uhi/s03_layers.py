@@ -9,8 +9,11 @@ with the Landsat windows:
     ESA WorldCover 2021 v200 (10 m -> class shares)
         wc_tree, wc_shrub, wc_grass, wc_crop, wc_built, wc_bare, wc_water, wc_mode
     GHSL R2023A (100 m, Mollweide)      ghsl_height_m, ghsl_built_frac
-    WorldPop R2025A 2026 (3 arc-sec)    pop_per_cell  (people per 30 m cell)
+    WorldPop R2025A 2026 (3 arc-sec)    pop_worldpop_per_cell (people per 30 m cell, comparison only)
+    official district totals            pop_per_cell: 2025 district population spread over residential
+                                        built volume (OSM footprints x GHSL height, industrial land removed)
     Meta / WRI canopy height v2 (1 m)   canopy_frac (share of cell with height >= 3 m), canopy_height_m
+    Copernicus DEM GLO-30               elevation_m
     districts                           district_id (1..12, 0 = outside the city)
 """
 from __future__ import annotations
@@ -193,7 +196,65 @@ def worldpop_layer() -> None:
         dst = np.zeros(GRID.shape, "float32")
         reproject(density.astype("float32"), dst, src_transform=tr, src_crs=src.crs, dst_transform=GRID.transform,
                   dst_crs=C.CRS, resampling=Resampling.bilinear)
-    save("pop_per_cell", dst * GRID.res ** 2)
+    save("pop_worldpop_per_cell", dst * GRID.res ** 2)
+
+
+def population_layer() -> None:
+    """Dasymetric population: official district totals distributed by residential built volume.
+
+    WorldPop's district totals disagree with official statistics by a factor of 0.3 to 3.7
+    (see outputs/tables/population_check.csv), which would send a people-weighted priority
+    to the wrong districts. Within a district the weight of a cell is
+        GHSL gross building height (m3 of building per m2 of ground)
+        x share of the OSM footprint that is not a large single roof (>= 2000 m2)
+        x (1 - share of industrial / commercial / transport land use).
+    """
+    import pandas as pd
+    print("population (official district totals, dasymetric)")
+    d = gpd.read_file(C.OUT / "vectors" / "districts.geojson")
+    did = load("district_id").astype(int)
+    bldg, large, ind, height = load("bldg_frac"), load("bldg_large_frac"), load("industrial_frac"), load("ghsl_height_m")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        res_share = np.where(bldg > 0.01, np.clip((bldg - large) / bldg, 0, 1), 1.0)
+    weight = np.nan_to_num(height) * res_share * (1 - np.clip(ind, 0, 1))
+    wp = load("pop_worldpop_per_cell")
+    pop = np.zeros(GRID.shape, "float64")
+    rows = []
+    for i, name in zip(d.district_id, d.name):
+        sel = did == i
+        total = C.DISTRICT_POPULATION_2025[name]
+        pop[sel] = total * weight[sel] / weight[sel].sum()
+        rows.append(dict(district=name, official_2025=total, worldpop_2026=float(np.nansum(wp[sel])),
+                         worldpop_to_official=float(np.nansum(wp[sel]) / total),
+                         within_district_r_30m=float(np.corrcoef(pop[sel], np.nan_to_num(wp[sel]))[0, 1])))
+    tbl = pd.DataFrame(rows)
+    (C.OUT / "tables").mkdir(parents=True, exist_ok=True)
+    tbl.to_csv(C.OUT / "tables" / "population_check.csv", index=False)
+    print(tbl.round(2).to_string(index=False))
+    save("pop_per_cell", pop)
+
+
+DEM_URL = ("https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/"
+           "Copernicus_DSM_COG_10_N41_00_E069_00_DEM.tif")
+
+
+def dem_layer() -> None:
+    print("Copernicus DEM GLO-30")
+    import requests
+    raw = C.RAW / "dem" / "cop_dem_glo30_window.tif"
+    if not raw.exists():
+        token = requests.get(f"{C.SAS_TOKEN_URL}/cop-dem-glo-30", timeout=60).json()["token"]
+        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="5"):
+            with rasterio.open(f"{DEM_URL}?{token}") as src:
+                w, s_, e, n = C.BBOX_LONLAT
+                win = from_bounds(w - 0.02, s_ - 0.02, e + 0.02, n + 0.02, src.transform).round_offsets().round_lengths()
+                arr = src.read(1, window=win)
+                prof = dict(driver="GTiff", height=arr.shape[0], width=arr.shape[1], count=1, dtype=arr.dtype,
+                            crs=src.crs, transform=src.window_transform(win), compress="deflate")
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        with rasterio.open(raw, "w", **prof) as dst:
+            dst.write(arr, 1)
+    save("elevation_m", _warp(raw, Resampling.bilinear))
 
 
 def canopy_layers() -> None:
@@ -232,10 +293,12 @@ def main() -> None:
     worldcover_layers()
     ghsl_layers()
     worldpop_layer()
+    population_layer()
+    dem_layer()
     canopy_layers()
     d = load("district_id")
     pop = load("pop_per_cell")
-    print(f"population inside the 12 districts (WorldPop 2026): {np.nansum(pop[d > 0]):,.0f}")
+    print(f"population inside the 12 districts: {np.nansum(pop[d > 0]):,.0f}")
 
 
 if __name__ == "__main__":

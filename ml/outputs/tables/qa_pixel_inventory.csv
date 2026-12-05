@@ -1,0 +1,41 @@
+date,qa_pixel,pixels_in_city,kept,meaning
+2021-07-30,21762,265,False,dilated cloud; cloud confidence low
+2021-07-30,21824,485445,True,clear; cloud confidence low
+2021-07-30,21952,201,True,"clear, water; cloud confidence low"
+2021-07-30,22080,4,True,clear; cloud confidence medium
+2021-07-30,22280,104,False,cloud; cloud confidence high
+2021-07-30,23888,316,False,"cloud shadow, clear; cloud confidence low"
+2022-07-01,21762,324,False,dilated cloud; cloud confidence low
+2022-07-01,21824,484321,True,clear; cloud confidence low
+2022-07-01,21952,1200,True,"clear, water; cloud confidence low"
+2022-07-01,22018,2,False,dilated cloud; cloud confidence medium
+2022-07-01,22080,5,True,clear; cloud confidence medium
+2022-07-01,22280,87,False,cloud; cloud confidence high
+2022-07-01,23826,4,False,"dilated cloud, cloud shadow; cloud confidence low"
+2022-07-01,23888,392,False,"cloud shadow, clear; cloud confidence low"
+2023-07-12,21824,485842,True,clear; cloud confidence low
+2023-07-12,21952,493,True,"clear, water; cloud confidence low"
+2024-07-22,21824,485818,True,clear; cloud confidence low
+2024-07-22,21952,515,True,"clear, water; cloud confidence low"
+2024-07-22,22280,2,False,cloud; cloud confidence high
+2025-07-25,21824,486056,True,clear; cloud confidence low
+2025-07-25,21952,279,True,"clear, water; cloud confidence low"
+2025-08-10,21824,486035,True,clear; cloud confidence low
+2025-08-10,21952,300,True,"clear, water; cloud confidence low"
+2026-07-20,21824,485778,True,clear; cloud confidence low
+2026-07-20,21952,555,True,"clear, water; cloud confidence low"
+2026-07-20,22280,2,False,cloud; cloud confidence high
+2026-07-28,21824,485872,True,clear; cloud confidence low
+2026-07-28,21952,458,True,"clear, water; cloud confidence low"
+2026-07-28,22280,5,False,cloud; cloud confidence high
+2026-08-13,21824,486046,True,clear; cloud confidence low
+2026-08-13,21952,288,True,"clear, water; cloud confidence low"
+2026-08-13,22280,1,False,cloud; cloud confidence high
+2026-08-21,21824,485870,True,clear; cloud confidence low
+2026-08-21,21952,455,True,"clear, water; cloud confidence low"
+2026-08-21,22280,10,False,cloud; cloud confidence high
+2026-08-29,21762,78,False,dilated cloud; cloud confidence low
+2026-08-29,21824,485683,True,clear; cloud confidence low
+2026-08-29,21952,467,True,"clear, water; cloud confidence low"
+2026-08-29,22280,18,False,cloud; cloud confidence high
+2026-08-29,23888,89,False,"cloud shadow, clear; cloud confidence low"

@@ -29,8 +29,8 @@
   "very_hot_area_km2": 3.5181,
   "hotspot_mean_anomaly_c": 4.896786212921143,
   "hotspot_minus_green_c": 13.044124603271484,
-  "population_in_hotspots": 75486.375,
-  "population_city": 2380217.0,
+  "population_in_hotspots": 66091.3203125,
+  "population_city": 3112748.0,
   "n_hotspot_patches": 233,
   "hotspot_area_by_surface_type_ha": {
     "bare ground / dry field / construction": 329.5,

@@ -1,0 +1,94 @@
+{
+  "n_cells": 52631,
+  "cell_size_m": 90,
+  "target": "mean LST anomaly vs in-city land median over the build scenes (deg C)",
+  "target_sd_c": 3.169471502304077,
+  "best_model": "LightGBM: cell + neighbourhood context",
+  "n_features": 51,
+  "cv": {
+    "random 5-fold": {
+      "n_features": 51,
+      "r2": 0.9333451854648915,
+      "rmse": 0.8182812923111975,
+      "mae": 0.6161240923718962,
+      "r2_fold_mean": 0.9333287383689746,
+      "r2_fold_sd": 0.001047827396814367,
+      "rmse_fold_mean": 0.8182368116247722,
+      "rmse_fold_sd": 0.008529515940277545,
+      "n_folds": 5
+    },
+    "spatial blocks 3 km (5-fold)": {
+      "n_features": 51,
+      "r2": 0.8685152924593147,
+      "rmse": 1.149276383725564,
+      "mae": 0.854530210784085,
+      "r2_fold_mean": 0.8644757610415578,
+      "r2_fold_sd": 0.009444330391380627,
+      "rmse_fold_mean": 1.1480053966330088,
+      "rmse_fold_sd": 0.053219320799065654,
+      "n_folds": 5
+    },
+    "leave-one-district-out": {
+      "n_features": 51,
+      "r2": 0.8311283491880197,
+      "rmse": 1.3024625195519477,
+      "mae": 0.9633261619144732,
+      "r2_fold_mean": 0.8129071791324102,
+      "r2_fold_sd": 0.06083611449580581,
+      "rmse_fold_mean": 1.2576601935369272,
+      "rmse_fold_sd": 0.18343171710728876,
+      "n_folds": 12
+    }
+  },
+  "random_vs_spatial_r2_gap": 0.06482989300557684,
+  "morans_i": {
+    "target": {
+      "I": 0.9228228843342282,
+      "p_perm": 0.005,
+      "perm_mean": 0.00030065926987766015
+    },
+    "residual_spatial_cv": {
+      "I": 0.7162762766897367,
+      "p_perm": 0.005,
+      "perm_mean": -0.0001322823426428789
+    }
+  },
+  "shap_base_value_c": -0.6232375251801863,
+  "shap_vs_shap_package_max_abs_diff": 0.0,
+  "shap_groups": {
+    "bare soil & albedo": 0.3876,
+    "vegetation": 0.3158,
+    "built-up": 0.138,
+    "roads": 0.0834,
+    "water": 0.0457,
+    "terrain": 0.0295
+  },
+  "holdout_transfer": [
+    {
+      "date": "2025-08-10",
+      "role": "holdout",
+      "model_r2": 0.8507114737686792,
+      "model_rmse": 1.3457433178603426,
+      "model_mae": 0.8552542576579243,
+      "model_unseen_space_r2": 0.7637233468947541,
+      "model_unseen_space_rmse": 1.6930096044867673,
+      "model_unseen_space_mae": 1.1548902470987343,
+      "mean_anomaly_map_r2": 0.8761368989944458,
+      "mean_anomaly_map_rmse": 1.2258010249977103,
+      "mean_anomaly_map_mae": 0.7134611010551453
+    },
+    {
+      "date": "2026-08-29",
+      "role": "holdout",
+      "model_r2": 0.8493364818437342,
+      "model_rmse": 1.183577590159884,
+      "model_mae": 0.7842100276195172,
+      "model_unseen_space_r2": 0.7537596652755909,
+      "model_unseen_space_rmse": 1.5131161888984959,
+      "model_unseen_space_mae": 1.066812102111018,
+      "mean_anomaly_map_r2": 0.8767626881599426,
+      "mean_anomaly_map_rmse": 1.0704435839052204,
+      "mean_anomaly_map_mae": 0.6556376814842224
+    }
+  ]
+}

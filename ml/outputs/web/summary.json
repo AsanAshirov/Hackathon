@@ -1,0 +1,156 @@
+{
+  "city": {
+    "districts": 12,
+    "area_km2": 437.7,
+    "population_2025": 3112748
+  },
+  "data": {
+    "scenes_total": 11,
+    "build_scenes": [
+      "2021-07-30",
+      "2022-07-01",
+      "2023-07-12",
+      "2024-07-22",
+      "2025-07-25",
+      "2026-07-20",
+      "2026-07-28",
+      "2026-08-13",
+      "2026-08-21"
+    ],
+    "holdout_scenes": [
+      "2026-08-29",
+      "2025-08-10"
+    ],
+    "overpass_local_time": "about 11:04 (06:04 UTC)",
+    "sensor": "Landsat 8/9 Collection 2 Level-2, path 154 row 031"
+  },
+  "hotspots": {
+    "rule": "hot = robust z >= 1 within the scene; hotspot = hot on >= 75 % of clear dates, patch >= 1 ha",
+    "patches": 233,
+    "area_km2": 22.13,
+    "share_of_city_land_pct": 5.12,
+    "mean_anomaly_vs_city_c": 4.9,
+    "mean_anomaly_vs_green_reference_c": 13.04,
+    "residents_in_hotspots": 66091,
+    "area_by_surface_type_ha": {
+      "bare ground / dry field / construction": 329.5,
+      "dense built-up": 415.2,
+      "industrial / large roofs": 1332.2,
+      "mixed": 4.4,
+      "sealed open surface (roads, yards, parking)": 131.5
+    }
+  },
+  "districts": {
+    "highest_hotspot_share": {
+      "name": "Sergeli",
+      "hot_share_pct": 12.913
+    },
+    "coolest_median": {
+      "name": "Mirzo Ulug'bek",
+      "anomaly_median_c": -1.885
+    }
+  },
+  "stability": {
+    "holdout": [
+      {
+        "date": "2026-08-29",
+        "hotspot_pixels_hot_pct": 92.5,
+        "lift": 9.4,
+        "jaccard": 0.464,
+        "chance_jaccard": 0.052
+      },
+      {
+        "date": "2025-08-10",
+        "hotspot_pixels_hot_pct": 91.6,
+        "lift": 9.1,
+        "jaccard": 0.446,
+        "chance_jaccard": 0.053
+      }
+    ],
+    "pairwise_jaccard_mean": 0.462,
+    "district_rank_spearman_mean": 0.824
+  },
+  "drivers": {
+    "model": "LightGBM: cell + neighbourhood context",
+    "n_cells": 52631,
+    "n_features": 51,
+    "r2_random": 0.933,
+    "r2_spatial_blocks": 0.869,
+    "r2_leave_one_district_out": 0.831,
+    "rmse_spatial_blocks_c": 1.15,
+    "shap_group_share": {
+      "bare soil & albedo": 0.3876,
+      "vegetation": 0.3158,
+      "built-up": 0.138,
+      "roads": 0.0834,
+      "water": 0.0457,
+      "terrain": 0.0295
+    },
+    "wording": "associations from a predictive model, not causal effects"
+  },
+  "validation": {
+    "reference_zones_hot": "7/7",
+    "reference_zones_cool": "7/7",
+    "landcover_median_anomaly_c": {
+      "water": -7.19,
+      "tree cover": -5.7,
+      "cropland": -0.65,
+      "grassland": 1.25,
+      "built-up": 0.37,
+      "bare / sparse": 1.44
+    },
+    "leafy_vs_sparse_residential_c": 5.24,
+    "published_rank_spearman_2026": 0.85
+  },
+  "priority": {
+    "cells": 4829,
+    "cell_size_m": 300,
+    "robust_top_decile_cells": 121,
+    "residents_in_top_decile": 558253,
+    "actions_in_top_decile": {
+      "Street-tree rows, pocket parks, shade at schools and playgrounds": 397,
+      "Shade trees with irrigation; shade structures over parking and stops": 45,
+      "New green space or greened canal corridor within 300 m": 24,
+      "Monitor": 10,
+      "Cool roofs (no water needed); verify on site - metal roofs bias LST": 7
+    }
+  },
+  "scenario": {
+    "label": "model-implied association for late-morning land surface temperature; not a forecast",
+    "city": [
+      {
+        "delta_canopy_pp": 5,
+        "realised_canopy_gain_pp": 4.868,
+        "delta_lst_c": -0.605,
+        "delta_lst_fold_min_c": -0.635,
+        "delta_lst_fold_max_c": -0.6,
+        "trees_equivalent": 415055
+      },
+      {
+        "delta_canopy_pp": 10,
+        "realised_canopy_gain_pp": 9.679,
+        "delta_lst_c": -1.219,
+        "delta_lst_fold_min_c": -1.24,
+        "delta_lst_fold_max_c": -1.204,
+        "trees_equivalent": 825274
+      },
+      {
+        "delta_canopy_pp": 20,
+        "realised_canopy_gain_pp": 19.075,
+        "delta_lst_c": -2.426,
+        "delta_lst_fold_min_c": -2.526,
+        "delta_lst_fold_max_c": -2.39,
+        "trees_equivalent": 1626379
+      }
+    ],
+    "within_block_slope_c_per_10pp": -0.99
+  },
+  "limitations": [
+    "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",
+    "The thermal band is acquired at 100 m and resampled to 30 m by USGS; objects smaller than ~1 ha are blended.",
+    "Published accuracy of the Landsat C2 L2 surface temperature is about 2-4 K RMSE; no validation exists for Central Asia. Conclusions rest on within-scene contrasts.",
+    "Emissivity comes from ASTER GED (2000-2008): metal roofs and recently changed surfaces can be reported too cold or too warm.",
+    "Driver contributions are associations from a predictive model; residuals remain spatially autocorrelated.",
+    "Population is modelled (official district totals spread over residential built volume), not a census grid."
+  ]
+}

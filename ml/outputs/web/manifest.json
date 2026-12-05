@@ -1,0 +1,2064 @@
+{
+ "title": "Tashkent Urban Heat - ML outputs",
+ "crs_overlays": "EPSG:3857",
+ "bounds_leaflet": [
+  [
+   41.148531,
+   69.099332
+  ],
+  [
+   41.451143,
+   69.502855
+  ]
+ ],
+ "image_size": [
+  1123,
+  1121
+ ],
+ "layers": [
+  {
+   "id": "lst_c_20210730",
+   "title": "Land surface temperature, 2021-07-30",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20210730.png",
+   "geotiff": "../rasters/lst_c_20210730.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2021-07-30",
+   "role": "persist",
+   "product_id": "LC08_L2SP_154031_20210730_20210804_02_T1",
+   "acquired_utc": "2021-07-30T06:04:45",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20210730",
+   "title": "LST anomaly vs city median, 2021-07-30",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20210730.png",
+   "geotiff": "../rasters/anomaly_c_20210730.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2021-07-30",
+   "role": "persist"
+  },
+  {
+   "id": "lst_c_20220701",
+   "title": "Land surface temperature, 2022-07-01",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20220701.png",
+   "geotiff": "../rasters/lst_c_20220701.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2022-07-01",
+   "role": "persist",
+   "product_id": "LC08_L2SP_154031_20220701_20220708_02_T1",
+   "acquired_utc": "2022-07-01T06:04:57",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20220701",
+   "title": "LST anomaly vs city median, 2022-07-01",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20220701.png",
+   "geotiff": "../rasters/anomaly_c_20220701.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2022-07-01",
+   "role": "persist"
+  },
+  {
+   "id": "lst_c_20230712",
+   "title": "Land surface temperature, 2023-07-12",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20230712.png",
+   "geotiff": "../rasters/lst_c_20230712.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2023-07-12",
+   "role": "persist",
+   "product_id": "LC09_L2SP_154031_20230712_20230714_02_T1",
+   "acquired_utc": "2023-07-12T06:04:18",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20230712",
+   "title": "LST anomaly vs city median, 2023-07-12",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20230712.png",
+   "geotiff": "../rasters/anomaly_c_20230712.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2023-07-12",
+   "role": "persist"
+  },
+  {
+   "id": "lst_c_20240722",
+   "title": "Land surface temperature, 2024-07-22",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20240722.png",
+   "geotiff": "../rasters/lst_c_20240722.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2024-07-22",
+   "role": "persist",
+   "product_id": "LC08_L2SP_154031_20240722_20240731_02_T1",
+   "acquired_utc": "2024-07-22T06:04:18",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20240722",
+   "title": "LST anomaly vs city median, 2024-07-22",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20240722.png",
+   "geotiff": "../rasters/anomaly_c_20240722.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2024-07-22",
+   "role": "persist"
+  },
+  {
+   "id": "lst_c_20250725",
+   "title": "Land surface temperature, 2025-07-25",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20250725.png",
+   "geotiff": "../rasters/lst_c_20250725.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2025-07-25",
+   "role": "persist",
+   "product_id": "LC08_L2SP_154031_20250725_20250731_02_T1",
+   "acquired_utc": "2025-07-25T06:04:35",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20250725",
+   "title": "LST anomaly vs city median, 2025-07-25",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20250725.png",
+   "geotiff": "../rasters/anomaly_c_20250725.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2025-07-25",
+   "role": "persist"
+  },
+  {
+   "id": "lst_c_20250810",
+   "title": "Land surface temperature, 2025-08-10",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20250810.png",
+   "geotiff": "../rasters/lst_c_20250810.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2025-08-10",
+   "role": "holdout",
+   "product_id": "LC08_L2SP_154031_20250810_20250820_02_T1",
+   "acquired_utc": "2025-08-10T06:04:43",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20250810",
+   "title": "LST anomaly vs city median, 2025-08-10",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20250810.png",
+   "geotiff": "../rasters/anomaly_c_20250810.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2025-08-10",
+   "role": "holdout"
+  },
+  {
+   "id": "lst_c_20260720",
+   "title": "Land surface temperature, 2026-07-20",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20260720.png",
+   "geotiff": "../rasters/lst_c_20260720.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2026-07-20",
+   "role": "core",
+   "product_id": "LC09_L2SP_154031_20260720_20260721_02_T1",
+   "acquired_utc": "2026-07-20T06:04:22",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20260720",
+   "title": "LST anomaly vs city median, 2026-07-20",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20260720.png",
+   "geotiff": "../rasters/anomaly_c_20260720.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2026-07-20",
+   "role": "core"
+  },
+  {
+   "id": "lst_c_20260728",
+   "title": "Land surface temperature, 2026-07-28",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20260728.png",
+   "geotiff": "../rasters/lst_c_20260728.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2026-07-28",
+   "role": "core",
+   "product_id": "LC08_L2SP_154031_20260728_20260801_02_T1",
+   "acquired_utc": "2026-07-28T06:04:17",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20260728",
+   "title": "LST anomaly vs city median, 2026-07-28",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20260728.png",
+   "geotiff": "../rasters/anomaly_c_20260728.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2026-07-28",
+   "role": "core"
+  },
+  {
+   "id": "lst_c_20260813",
+   "title": "Land surface temperature, 2026-08-13",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20260813.png",
+   "geotiff": "../rasters/lst_c_20260813.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2026-08-13",
+   "role": "core",
+   "product_id": "LC08_L2SP_154031_20260813_20260817_02_T1",
+   "acquired_utc": "2026-08-13T06:04:23",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20260813",
+   "title": "LST anomaly vs city median, 2026-08-13",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20260813.png",
+   "geotiff": "../rasters/anomaly_c_20260813.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2026-08-13",
+   "role": "core"
+  },
+  {
+   "id": "lst_c_20260821",
+   "title": "Land surface temperature, 2026-08-21",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20260821.png",
+   "geotiff": "../rasters/lst_c_20260821.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2026-08-21",
+   "role": "core",
+   "product_id": "LC09_L2SP_154031_20260821_20260823_02_T1",
+   "acquired_utc": "2026-08-21T06:04:31",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20260821",
+   "title": "LST anomaly vs city median, 2026-08-21",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20260821.png",
+   "geotiff": "../rasters/anomaly_c_20260821.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2026-08-21",
+   "role": "core"
+  },
+  {
+   "id": "lst_c_20260829",
+   "title": "Land surface temperature, 2026-08-29",
+   "group": "LST by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_20260829.png",
+   "geotiff": "../rasters/lst_c_20260829.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ],
+   "date": "2026-08-29",
+   "role": "holdout",
+   "product_id": "LC08_L2SP_154031_20260829_20260910_02_T1",
+   "acquired_utc": "2026-08-29T06:04:31",
+   "note": "Late-morning (about 11:04 local time) surface temperature, not air temperature"
+  },
+  {
+   "id": "anomaly_c_20260829",
+   "title": "LST anomaly vs city median, 2026-08-29",
+   "group": "Anomaly by date",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_c_20260829.png",
+   "geotiff": "../rasters/anomaly_c_20260829.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ],
+   "date": "2026-08-29",
+   "role": "holdout"
+  },
+  {
+   "id": "lst_c_core2026_mean",
+   "title": "Mean LST, summer 2026 (4 scenes)",
+   "group": "Composite",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lst_c_core2026_mean.png",
+   "geotiff": "../rasters/lst_c_core2026_mean.tif",
+   "legend": [
+    {
+     "value": 28.0,
+     "color": "#000004"
+    },
+    {
+     "value": 33.333,
+     "color": "#320a5e"
+    },
+    {
+     "value": 38.667,
+     "color": "#781c6d"
+    },
+    {
+     "value": 44.0,
+     "color": "#bc3754"
+    },
+    {
+     "value": 49.333,
+     "color": "#ed6925"
+    },
+    {
+     "value": 54.667,
+     "color": "#fbb61a"
+    },
+    {
+     "value": 60.0,
+     "color": "#fcffa4"
+    }
+   ]
+  },
+  {
+   "id": "mean_anomaly_c",
+   "title": "Mean LST anomaly vs city median (9 scenes, 2021-2026)",
+   "group": "Composite",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/mean_anomaly_c.png",
+   "geotiff": "../rasters/mean_anomaly_c.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "hot_frequency",
+   "title": "Hot frequency: share of clear dates with z >= 1",
+   "group": "Hotspots",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/hot_frequency.png",
+   "geotiff": "../rasters/hot_frequency.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffcc"
+    },
+    {
+     "value": 0.167,
+     "color": "#ffe793"
+    },
+    {
+     "value": 0.333,
+     "color": "#febf5a"
+    },
+    {
+     "value": 0.5,
+     "color": "#fd8c3c"
+    },
+    {
+     "value": 0.667,
+     "color": "#f43d25"
+    },
+    {
+     "value": 0.833,
+     "color": "#c90823"
+    },
+    {
+     "value": 1.0,
+     "color": "#800026"
+    }
+   ]
+  },
+  {
+   "id": "persistent_hotspot",
+   "title": "Persistent hotspots (hot on >= 75 % of dates, >= 1 ha)",
+   "group": "Hotspots",
+   "unit": "class",
+   "type": "categorical",
+   "file": "overlays/persistent_hotspot.png",
+   "geotiff": "../rasters/persistent_hotspot.tif",
+   "legend": [
+    {
+     "value": 1,
+     "label": "Persistent hot (z >= 1)",
+     "color": "#f46d43"
+    },
+    {
+     "value": 2,
+     "label": "Persistent very hot (z >= 2)",
+     "color": "#a50026"
+    }
+   ]
+  },
+  {
+   "id": "anomaly_sd_c",
+   "title": "Between-date variability of the anomaly (uncertainty)",
+   "group": "Quality",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/anomaly_sd_c.png",
+   "geotiff": "../rasters/anomaly_sd_c.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#440154"
+    },
+    {
+     "value": 0.5,
+     "color": "#443983"
+    },
+    {
+     "value": 1.0,
+     "color": "#31688e"
+    },
+    {
+     "value": 1.5,
+     "color": "#21918c"
+    },
+    {
+     "value": 2.0,
+     "color": "#35b779"
+    },
+    {
+     "value": 2.5,
+     "color": "#90d743"
+    },
+    {
+     "value": 3.0,
+     "color": "#fde725"
+    }
+   ]
+  },
+  {
+   "id": "n_clear_obs",
+   "title": "Number of clear observations",
+   "group": "Quality",
+   "unit": "count",
+   "type": "continuous",
+   "file": "overlays/n_clear_obs.png",
+   "geotiff": "../rasters/n_clear_obs.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#440154"
+    },
+    {
+     "value": 1.5,
+     "color": "#443983"
+    },
+    {
+     "value": 3.0,
+     "color": "#31688e"
+    },
+    {
+     "value": 4.5,
+     "color": "#21918c"
+    },
+    {
+     "value": 6.0,
+     "color": "#35b779"
+    },
+    {
+     "value": 7.5,
+     "color": "#90d743"
+    },
+    {
+     "value": 9.0,
+     "color": "#fde725"
+    }
+   ]
+  },
+  {
+   "id": "priority_score",
+   "title": "People-weighted cooling priority (300 m cells)",
+   "group": "Priority",
+   "unit": "score 0-100",
+   "type": "continuous",
+   "file": "overlays/priority_score.png",
+   "geotiff": "../rasters/priority_score.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#fcfdbf"
+    },
+    {
+     "value": 16.667,
+     "color": "#feb078"
+    },
+    {
+     "value": 33.333,
+     "color": "#f1605d"
+    },
+    {
+     "value": 50.0,
+     "color": "#b5367a"
+    },
+    {
+     "value": 66.667,
+     "color": "#721f81"
+    },
+    {
+     "value": 83.333,
+     "color": "#2c115f"
+    },
+    {
+     "value": 100.0,
+     "color": "#000004"
+    }
+   ]
+  },
+  {
+   "id": "model_prediction_c",
+   "title": "Model-fitted LST anomaly (LightGBM)",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/model_prediction_c.png",
+   "geotiff": "../rasters/model_prediction_c.tif",
+   "legend": [
+    {
+     "value": -10.0,
+     "color": "#053061"
+    },
+    {
+     "value": -6.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -3.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 3.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 6.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 10.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "model_residual_c",
+   "title": "Model residual: observed minus out-of-block prediction",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/model_residual_c.png",
+   "geotiff": "../rasters/model_residual_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#2d004b"
+    },
+    {
+     "value": -2.667,
+     "color": "#70589f"
+    },
+    {
+     "value": -1.333,
+     "color": "#bfbbda"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f7f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#fdc57f"
+    },
+    {
+     "value": 2.667,
+     "color": "#d0730f"
+    },
+    {
+     "value": 4.0,
+     "color": "#7f3b08"
+    }
+   ]
+  },
+  {
+   "id": "dominant_warming_factor",
+   "title": "Dominant warming factor group (TreeSHAP)",
+   "group": "Drivers",
+   "unit": "class",
+   "type": "categorical",
+   "file": "overlays/dominant_warming_factor.png",
+   "geotiff": "../rasters/dominant_warming_factor.tif",
+   "legend": [
+    {
+     "value": 1,
+     "label": "bare soil & albedo",
+     "color": "#d95f02"
+    },
+    {
+     "value": 2,
+     "label": "built-up",
+     "color": "#7570b3"
+    },
+    {
+     "value": 3,
+     "label": "roads",
+     "color": "#a6761d"
+    },
+    {
+     "value": 4,
+     "label": "terrain",
+     "color": "#1b9e77"
+    },
+    {
+     "value": 5,
+     "label": "vegetation",
+     "color": "#666666"
+    },
+    {
+     "value": 6,
+     "label": "water",
+     "color": "#1f78b4"
+    }
+   ]
+  },
+  {
+   "id": "shap_bare_c",
+   "title": "SHAP contribution: bare soil & albedo",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_bare_c.png",
+   "geotiff": "../rasters/shap_bare_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "shap_builtup_c",
+   "title": "SHAP contribution: built-up",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_builtup_c.png",
+   "geotiff": "../rasters/shap_builtup_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "shap_roads_c",
+   "title": "SHAP contribution: roads",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_roads_c.png",
+   "geotiff": "../rasters/shap_roads_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "shap_terrain_c",
+   "title": "SHAP contribution: terrain",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_terrain_c.png",
+   "geotiff": "../rasters/shap_terrain_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "shap_vegetation_c",
+   "title": "SHAP contribution: vegetation",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_vegetation_c.png",
+   "geotiff": "../rasters/shap_vegetation_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "shap_water_c",
+   "title": "SHAP contribution: water",
+   "group": "Drivers",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/shap_water_c.png",
+   "geotiff": "../rasters/shap_water_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.667,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.333,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.333,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.667,
+     "color": "#c94741"
+    },
+    {
+     "value": 4.0,
+     "color": "#67001f"
+    }
+   ]
+  },
+  {
+   "id": "scenario_canopy_plus5_delta_c",
+   "title": "What-if: +5 pp tree canopy (model-implied change)",
+   "group": "Scenario",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/scenario_canopy_plus5_delta_c.png",
+   "geotiff": "../rasters/scenario_canopy_plus5_delta_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#00441b"
+    },
+    {
+     "value": -3.333,
+     "color": "#0b7734"
+    },
+    {
+     "value": -2.667,
+     "color": "#37a266"
+    },
+    {
+     "value": -2.0,
+     "color": "#67c2a5"
+    },
+    {
+     "value": -1.333,
+     "color": "#aadfd3"
+    },
+    {
+     "value": -0.667,
+     "color": "#ddf2f3"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7fcfd"
+    }
+   ],
+   "note": "Association learned across the city; late-morning surface temperature; not a forecast"
+  },
+  {
+   "id": "scenario_canopy_plus10_delta_c",
+   "title": "What-if: +10 pp tree canopy (model-implied change)",
+   "group": "Scenario",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/scenario_canopy_plus10_delta_c.png",
+   "geotiff": "../rasters/scenario_canopy_plus10_delta_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#00441b"
+    },
+    {
+     "value": -3.333,
+     "color": "#0b7734"
+    },
+    {
+     "value": -2.667,
+     "color": "#37a266"
+    },
+    {
+     "value": -2.0,
+     "color": "#67c2a5"
+    },
+    {
+     "value": -1.333,
+     "color": "#aadfd3"
+    },
+    {
+     "value": -0.667,
+     "color": "#ddf2f3"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7fcfd"
+    }
+   ],
+   "note": "Association learned across the city; late-morning surface temperature; not a forecast"
+  },
+  {
+   "id": "scenario_canopy_plus20_delta_c",
+   "title": "What-if: +20 pp tree canopy (model-implied change)",
+   "group": "Scenario",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/scenario_canopy_plus20_delta_c.png",
+   "geotiff": "../rasters/scenario_canopy_plus20_delta_c.tif",
+   "legend": [
+    {
+     "value": -4.0,
+     "color": "#00441b"
+    },
+    {
+     "value": -3.333,
+     "color": "#0b7734"
+    },
+    {
+     "value": -2.667,
+     "color": "#37a266"
+    },
+    {
+     "value": -2.0,
+     "color": "#67c2a5"
+    },
+    {
+     "value": -1.333,
+     "color": "#aadfd3"
+    },
+    {
+     "value": -0.667,
+     "color": "#ddf2f3"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7fcfd"
+    }
+   ],
+   "note": "Association learned across the city; late-morning surface temperature; not a forecast"
+  },
+  {
+   "id": "ndvi_mean",
+   "title": "NDVI (mean of build scenes)",
+   "group": "Factors",
+   "unit": "index",
+   "type": "continuous",
+   "file": "overlays/ndvi_mean.png",
+   "geotiff": "../rasters/ndvi_mean.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffe5"
+    },
+    {
+     "value": 0.117,
+     "color": "#edf8b2"
+    },
+    {
+     "value": 0.233,
+     "color": "#bce395"
+    },
+    {
+     "value": 0.35,
+     "color": "#77c679"
+    },
+    {
+     "value": 0.467,
+     "color": "#379e54"
+    },
+    {
+     "value": 0.583,
+     "color": "#0b713b"
+    },
+    {
+     "value": 0.7,
+     "color": "#004529"
+    }
+   ]
+  },
+  {
+   "id": "ndbi_mean",
+   "title": "NDBI (mean of build scenes)",
+   "group": "Factors",
+   "unit": "index",
+   "type": "continuous",
+   "file": "overlays/ndbi_mean.png",
+   "geotiff": "../rasters/ndbi_mean.tif",
+   "legend": [
+    {
+     "value": -0.3,
+     "color": "#7f3b08"
+    },
+    {
+     "value": -0.2,
+     "color": "#d0730f"
+    },
+    {
+     "value": -0.1,
+     "color": "#fdc57f"
+    },
+    {
+     "value": 0.0,
+     "color": "#f6f6f7"
+    },
+    {
+     "value": 0.1,
+     "color": "#bfbbda"
+    },
+    {
+     "value": 0.2,
+     "color": "#70589f"
+    },
+    {
+     "value": 0.3,
+     "color": "#2d004b"
+    }
+   ]
+  },
+  {
+   "id": "bsi_mean",
+   "title": "Bare soil index (mean of build scenes)",
+   "group": "Factors",
+   "unit": "index",
+   "type": "continuous",
+   "file": "overlays/bsi_mean.png",
+   "geotiff": "../rasters/bsi_mean.tif",
+   "legend": [
+    {
+     "value": -0.2,
+     "color": "#ffffe5"
+    },
+    {
+     "value": -0.117,
+     "color": "#fff1ae"
+    },
+    {
+     "value": -0.033,
+     "color": "#fece65"
+    },
+    {
+     "value": 0.05,
+     "color": "#fe9829"
+    },
+    {
+     "value": 0.133,
+     "color": "#e1640e"
+    },
+    {
+     "value": 0.217,
+     "color": "#a93c03"
+    },
+    {
+     "value": 0.3,
+     "color": "#662506"
+    }
+   ]
+  },
+  {
+   "id": "albedo_mean",
+   "title": "Shortwave albedo (mean of build scenes)",
+   "group": "Factors",
+   "unit": "fraction",
+   "type": "continuous",
+   "file": "overlays/albedo_mean.png",
+   "geotiff": "../rasters/albedo_mean.tif",
+   "legend": [
+    {
+     "value": 0.08,
+     "color": "#000000"
+    },
+    {
+     "value": 0.125,
+     "color": "#2a2a2a"
+    },
+    {
+     "value": 0.17,
+     "color": "#555555"
+    },
+    {
+     "value": 0.215,
+     "color": "#7f7f7f"
+    },
+    {
+     "value": 0.26,
+     "color": "#aaaaaa"
+    },
+    {
+     "value": 0.305,
+     "color": "#d5d5d5"
+    },
+    {
+     "value": 0.35,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "canopy_frac",
+   "title": "Tree canopy share (Meta/WRI canopy height >= 3 m)",
+   "group": "Factors",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/canopy_frac.png",
+   "geotiff": "../rasters/canopy_frac.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#f7fcf5"
+    },
+    {
+     "value": 0.133,
+     "color": "#dbf1d6"
+    },
+    {
+     "value": 0.267,
+     "color": "#aedea7"
+    },
+    {
+     "value": 0.4,
+     "color": "#73c476"
+    },
+    {
+     "value": 0.533,
+     "color": "#37a055"
+    },
+    {
+     "value": 0.667,
+     "color": "#0b7734"
+    },
+    {
+     "value": 0.8,
+     "color": "#00441b"
+    }
+   ]
+  },
+  {
+   "id": "bldg_frac",
+   "title": "Building footprint share (OSM)",
+   "group": "Factors",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/bldg_frac.png",
+   "geotiff": "../rasters/bldg_frac.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffff"
+    },
+    {
+     "value": 0.117,
+     "color": "#e9e9e9"
+    },
+    {
+     "value": 0.233,
+     "color": "#c6c6c6"
+    },
+    {
+     "value": 0.35,
+     "color": "#959595"
+    },
+    {
+     "value": 0.467,
+     "color": "#686868"
+    },
+    {
+     "value": 0.583,
+     "color": "#333333"
+    },
+    {
+     "value": 0.7,
+     "color": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "road_frac",
+   "title": "Road surface share (OSM, assumed widths)",
+   "group": "Factors",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/road_frac.png",
+   "geotiff": "../rasters/road_frac.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffff"
+    },
+    {
+     "value": 0.1,
+     "color": "#e9e9e9"
+    },
+    {
+     "value": 0.2,
+     "color": "#c6c6c6"
+    },
+    {
+     "value": 0.3,
+     "color": "#959595"
+    },
+    {
+     "value": 0.4,
+     "color": "#686868"
+    },
+    {
+     "value": 0.5,
+     "color": "#333333"
+    },
+    {
+     "value": 0.6,
+     "color": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "pop_per_cell",
+   "title": "Residents per 30 m cell (official 2025 totals, dasymetric)",
+   "group": "Factors",
+   "unit": "people",
+   "type": "continuous",
+   "file": "overlays/pop_per_cell.png",
+   "geotiff": "../rasters/pop_per_cell.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#00224e"
+    },
+    {
+     "value": 2.5,
+     "color": "#2a3f6d"
+    },
+    {
+     "value": 5.0,
+     "color": "#575d6d"
+    },
+    {
+     "value": 7.5,
+     "color": "#7d7c78"
+    },
+    {
+     "value": 10.0,
+     "color": "#a59c74"
+    },
+    {
+     "value": 12.5,
+     "color": "#d2c060"
+    },
+    {
+     "value": 15.0,
+     "color": "#fee838"
+    }
+   ]
+  }
+ ],
+ "vectors": [
+  {
+   "id": "districts_stats",
+   "file": "../vectors/districts_stats.geojson",
+   "title": "Districts with statistics"
+  },
+  {
+   "id": "hotspots",
+   "file": "../vectors/hotspots.geojson",
+   "title": "Persistent hotspot patches, ranked by hazard"
+  },
+  {
+   "id": "priority_grid",
+   "file": "../vectors/priority_grid.geojson",
+   "title": "People-weighted cooling priority, 300 m"
+  },
+  {
+   "id": "sensitive_sites",
+   "file": "../vectors/sensitive_sites.geojson",
+   "title": "Schools, kindergartens, hospitals: heat within 100 m"
+  },
+  {
+   "id": "reference_zones",
+   "file": "../vectors/reference_zones.geojson",
+   "title": "Reference zones of the brief (validation)"
+  },
+  {
+   "id": "city",
+   "file": "../vectors/city.geojson",
+   "title": "City boundary"
+  }
+ ],
+ "tables": [
+  "district_rank_spearman.csv",
+  "district_stats.csv",
+  "factor_correlations.csv",
+  "factor_correlations_by_date.csv",
+  "holdout_metrics.csv",
+  "hot_mask_jaccard.csv",
+  "hot_mask_kappa.csv",
+  "hotspot_rule_sensitivity.csv",
+  "hotspot_summary.json",
+  "hotspots_ranked.csv",
+  "landcover_anomaly_by_date.csv",
+  "leave_one_date_out.csv",
+  "model_cv.csv",
+  "model_summary.json",
+  "model_transfer_in_time.csv",
+  "ols_standardised.csv",
+  "park_cooling.csv",
+  "population_check.csv",
+  "priority_by_district.csv",
+  "priority_ranked.csv",
+  "priority_summary.json",
+  "published_comparison.csv",
+  "qa_pixel_inventory.csv",
+  "reference_zones.csv",
+  "reference_zones_by_date.csv",
+  "residential_canopy_contrast.csv",
+  "scenario_canopy.csv",
+  "scenario_canopy.json",
+  "scenes.csv",
+  "sensitive_sites.csv",
+  "shap_dependence.json",
+  "shap_feature_importance.csv",
+  "shap_group_contribution.csv",
+  "technical_check.csv",
+  "validation_summary.json"
+ ]
+}

@@ -1,0 +1,44 @@
+"""Run the whole workflow, or a range of steps.
+
+    python -m uhi.pipeline                # everything (downloads ~0.6 GB on the first run)
+    python -m uhi.pipeline --from 4       # recompute from the hotspot step using cached data
+    python -m uhi.pipeline --only 9
+
+Steps
+    0 download ancillary data      4 LST, hotspots, persistence      8 canopy scenarios
+    1 Landsat windows              5 90 m analysis table             9 validation report
+    2 OSM districts and layers     6 correlation, OLS, LightGBM+SHAP 10 web export
+    3 layers on the 30 m grid      7 priority index                  11 figures
+"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import time
+
+STEPS = {
+    0: "s00_download", 1: "s01_landsat", 2: "s02_osm", 3: "s03_layers", 4: "s04_hotspots", 5: "s05_features",
+    6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_export", 11: "s11_figures",
+}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--from", dest="start", type=int, default=0)
+    ap.add_argument("--to", dest="stop", type=int, default=max(STEPS))
+    ap.add_argument("--only", type=int)
+    args = ap.parse_args()
+    todo = [args.only] if args.only is not None else [k for k in STEPS if args.start <= k <= args.stop]
+    import sys
+    argv = sys.argv
+    for k in todo:
+        print(f"\n===== step {k}: {STEPS[k]} =====", flush=True)
+        t0 = time.time()
+        sys.argv = [STEPS[k]]  # the step modules parse their own (empty) command line
+        importlib.import_module(f"uhi.{STEPS[k]}").main()
+        print(f"===== step {k} done in {time.time() - t0:.0f} s =====", flush=True)
+    sys.argv = argv
+
+
+if __name__ == "__main__":
+    main()

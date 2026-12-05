@@ -1,0 +1,19 @@
+{
+  "item_id": "LC09_L2SP_154031_20260805_02_T1",
+  "usgs_product_id": "LC09_L2SP_154031_20260805_20260807_02_T1",
+  "acquired_utc": "2026-08-05T06:04:30",
+  "used_to_build_the_map": false,
+  "role_in_config": "not in config (unseen)",
+  "city_clear_share": 0.9991014424213762,
+  "lst_median_c": 43.91062545776367,
+  "robust_sigma_c": 2.77195143699646,
+  "base_rate_hot": 0.10517837457096951,
+  "hotspot_pixels_hot_on_this_scene": 0.9066872762772535,
+  "lift_over_base_rate": 8.620472411517092,
+  "this_scene_hot_inside_hotspot_map": 0.44163975352182444,
+  "jaccard": 0.42243911683881363,
+  "chance_jaccard": 0.05550832498397033,
+  "mean_z_in_hotspots": 1.7016825675964355,
+  "pixel_spearman_z_vs_mean_z": 0.9059637272015582,
+  "district_rank_spearman": 0.8811188811188813
+}
