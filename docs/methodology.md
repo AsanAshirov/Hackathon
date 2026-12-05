@@ -2,8 +2,9 @@
 
 Challenge 3, Urban Heat Islands: an urban overheating map of Tashkent.
 Every number in this document is produced by the code in `ml/uhi/` and can be found in
-`ml/outputs/tables/` or in the two generated reports
-([validation](../ml/outputs/reports/validation_report.md), [change since 2013](../ml/outputs/reports/trend_report.md)).
+`ml/outputs/tables/` or in the four generated reports
+([validation](../ml/outputs/reports/validation_report.md), [change since 2013](../ml/outputs/reports/trend_report.md),
+[second sensor and night](../ml/outputs/reports/modis_report.md), [street level](../ml/outputs/reports/street_level_report.md)).
 
 ## 1. What is measured, and what is not
 
@@ -21,10 +22,12 @@ degrees is never carried from one date to another.
 | Data | Version, resolution | Used for | Licence | Access |
 |---|---|---|---|---|
 | Landsat 8/9 Collection 2 Level-2 (`ST_B10`, `SR_B2-B7`, `QA_PIXEL`, `ST_QA`, `ST_EMIS`, `ST_CDIST`) | WRS-2 path 154 / row 031, 30 m grid (thermal band acquired at 100 m) | LST, cloud mask, NDVI, NDBI, MNDWI, BSI, albedo | USGS, public domain | Microsoft Planetary Computer STAC, anonymous |
-| OpenStreetMap | Geofabrik Uzbekistan extract | 12 district boundaries, buildings, roads, water, green space, land use, schools and hospitals, reference zones | ODbL 1.0, (c) OpenStreetMap contributors | download.geofabrik.de |
+| MODIS daily LST, MOD11A1 (Terra) and MYD11A1 (Aqua) | v6.1, 1 km, day and night | Cross-sensor check; afternoon and night patterns (section 10) | NASA LP DAAC, no restrictions | Planetary Computer STAC, anonymous |
+| Sentinel-2 Level-2A | tile 42TWL, 10 m and 20 m, eight clearest scenes of summer 2026 | 10 m predictors of the street-level map (section 11) | Copernicus Sentinel data, free and open | Planetary Computer STAC, anonymous |
+| OpenStreetMap | Geofabrik Uzbekistan extract | 12 district boundaries, buildings with heights and levels, roads and named streets, water, green space, land use, schools and hospitals, reference zones | ODbL 1.0, (c) OpenStreetMap contributors | download.geofabrik.de |
 | ESA WorldCover | 2021 v200, 10 m | Land-cover shares, validation by class | CC BY 4.0 | ESA public bucket |
 | GHSL built-up height and surface | R2023A, 100 m | Building height, built fraction, residential volume | CC BY 4.0, European Commission JRC | JRC open data |
-| Meta / WRI global canopy height | v2, about 1 m | Tree canopy share (height >= 3 m), canopy height | as stated in the AWS Open Data registry entry | public S3 bucket |
+| Meta / WRI global canopy height | v2, about 1 m | Tree canopy share (height >= 3 m), canopy height, tree shade | as stated in the AWS Open Data registry entry | public S3 bucket |
 | Copernicus DEM | GLO-30 | Elevation | Copernicus DEM licence, attribution required | Planetary Computer |
 | Official district population | 2025, 12 districts, 3,112,748 residents | Population exposure | national statistics, taken from a secondary compilation; to be re-checked against stat.uz | `ml/uhi/config.py` |
 | WorldPop | R2025A, 2026, constrained, 100 m | Comparison only (see 2.2) | CC BY 4.0 | data.worldpop.org |
@@ -242,11 +245,214 @@ difference-in-differences of -2.5 deg C against the previous land use and -7.3 d
 construction summer. The contrast was already shrinking before 2021, so the first number is not a
 clean causal estimate.
 
-## 10. Validation, following the organisers' four stages
+## 10. A second sensor, and the rest of the day
+
+Everything above rests on one sensor at one time of day. MODIS on Terra and Aqua (MOD11A1 and
+MYD11A1 v6.1) measures the same quantity independently, at 1 km, four times a day. 1,053 daily
+tiles were read: every day of June-August 2021-2026 and the date of every Landsat scene of the
+archive. A pixel is kept if the quality flags say "produced" with an error of at most 2 K; an
+overpass enters a composite if at least 70 % of the city pixels are valid; a composite pixel needs
+at least 20 overpasses. Report: [`modis_report.md`](../ml/outputs/reports/modis_report.md).
+
+**Overpass times are read from the data, not assumed.** Terra and Aqua no longer keep their orbits:
+between 2021 and 2026 the Terra daytime overpass moved from 11:20 to 09:30 clock time and the Aqua
+one from 13:35 to 15:30. The composites are labelled with the mean time actually flown: about
+10:45, 14:05, 21:45 and 03:00.
+
+### 10.1 Does MODIS see the same pattern as Landsat?
+
+Landsat LST is averaged to the MODIS pixels (at least 90 % clear) and compared with the MODIS
+daytime LST of the same day: 155 pairs since 2013.
+
+| Pairs | Pattern correlation, median | RMSE after removing the bias | Slope |
+|---|---|---|---|
+| all 155 (up to 5 h apart, view angles up to 65 deg) | 0.63 | 2.3 deg C | 0.87 |
+| 21 pairs within 45 minutes and 40 deg of view angle | 0.74 | 2.0 deg C | 0.95 |
+| for scale: MODIS Terra against MODIS Aqua on the same day, 352 days | 0.86 | | |
+
+Two instruments with different pixel sizes, algorithms and emissivity sources agree on where the
+city is hot about as well as two MODIS instruments agree with each other three hours apart. They do
+not agree on the level: Landsat reads warmer, by 1.4 deg C more for every hour it passes later, and
+by 4.4 deg C when extrapolated to the same moment. A cold bias of 3-5 K of the MOD11 product over
+arid and semi-arid land is documented by its producers (it is why the MOD21 product was created).
+This is one more reason to work with anomalies inside a scene and never with absolute degrees.
+
+### 10.2 Afternoon and night
+
+| Overpass | Clock time | Overpasses | City median LST | City minus surrounding land | Spread inside the city (p95 - p05) |
+|---|---|---|---|---|---|
+| Terra, day | about 10:45 | 360 | 40.9 deg C | +2.8 deg C | 4.3 deg C |
+| Aqua, day | about 14:05 | 338 | 45.0 | +3.2 | 5.2 |
+| Terra, night | about 21:45 | 339 | 25.0 | +3.2 | 3.5 |
+| Aqua, night | about 03:00 | 254 | 21.7 | +2.9 | 3.3 |
+
+Rank correlation of each anomaly pattern with the Landsat late-morning pattern (1 km pixels inside
+the city): Terra day 0.68, Aqua day 0.64, Terra night -0.09, Aqua night -0.14. The two daytime
+MODIS patterns correlate at 0.91 with each other and the two night patterns at 0.94.
+
+**The afternoon map is the late-morning map. The night map is a different map.**
+
+| Factor (rank correlation, 1 km) | Landsat 11:04 | MODIS 14:05 | MODIS 03:00 |
+|---|---|---|---|
+| bare soil index | +0.81 | +0.61 | -0.12 |
+| NDVI | -0.78 | -0.68 | -0.02 |
+| tree canopy | -0.57 | -0.29 | +0.43 |
+| albedo | +0.37 | +0.24 | -0.45 |
+| road share | -0.24 | +0.04 | +0.50 |
+| built volume (footprint x height) | +0.09 | +0.30 | +0.43 |
+
+By day the hot places are bare, dry and bright. At night those places cool quickly, and the warm
+places are the dense, sealed, dark centre, which stores the day's heat; the old centre is also the
+leafiest part of the city, hence the positive sign for tree canopy, which says nothing about what
+trees do at night. Districts change places accordingly: Sergeli and Shayxontohur lead by day,
+Yakkasaroy, Mirobod and Chilonzor at night (Chilonzor is 11th of 12 by day and 3rd at night). The
+district ranking at 03:00 is unrelated to the Landsat ranking (Spearman -0.14).
+
+Splitting the city into thirds by day (Landsat) and by night (Aqua): 35 km2 are hot by day **and**
+warm at night, 110 km2 are hot by day and cool down, 110 km2 are warm at night only.
+
+### 10.3 What this means for the hotspot and priority maps
+
+- 40 % of the persistent-hotspot area is also warm at night: the airfield (84 %), sealed open
+  surfaces (74 %) and industrial land and large roofs (43 %). Hotspots on bare ground and dry fields
+  are a daytime phenomenon (0 %).
+- Of the top decile of the priority index, 18 % of the cells are warm at night; of the 121 robust
+  priority cells, one. **The priority index is a daytime index.** It answers "where does shade
+  help most people", which is a daytime question. Night-time heat, which matters most for health,
+  is concentrated in the centre and needs different measures (less stored heat, ventilation), and
+  at 1 km it can be located only by neighbourhood.
+
+`night_anomaly_c` and `warm_at_night` are attached to every priority cell and hotspot for
+information. No score uses them: mixing a 1 km night layer into a 300 m daytime index would hide
+both.
+
+## 11. Street level
+
+Landsat's thermal detector is 100 m wide: a street, a courtyard or a row of trees is averaged with
+whatever surrounds it. This step adds what can honestly be said below that scale, and keeps the
+measured and the modelled apart. Report:
+[`street_level_report.md`](../ml/outputs/reports/street_level_report.md).
+
+### 11.1 Ingredients at 10 m and 2.5 m
+
+Two grids are nested in the Landsat grid (10 m: 3 x 3 cells per Landsat pixel; 2.5 m: 12 x 12), so
+block means are exact.
+
+- **Sentinel-2 L2A**: median of the eight clearest scenes of summer 2026 (17 July to 28 August),
+  masked with the scene classification layer: NDVI, bare soil index, broadband albedo.
+- **Tree crowns**: the 1 m canopy-height model, as a 2.5 m crown mask (3 m or taller) with heights.
+- **Buildings**: 257,067 OpenStreetMap footprints. Height from the `height` tag (0.6 % of buildings)
+  or from `building:levels` x 3 m (9.2 %); otherwise the GHSL 100 m mean (77 %) or a default by
+  building type (13 %).
+- **Roads** (width assumed by class) and **water** from OpenStreetMap.
+- **Shadows**: rays are marched across the 2.5 m surface of buildings and crowns for the sun
+  position of the Landsat overpass (elevation 60.9, azimuth 135.4 degrees) and for 15 July at 10:00,
+  13:00 and 16:00. The sun-position code reproduces the angles in the Landsat metadata within one
+  degree.
+
+### 11.2 Sharpening the temperature map
+
+```
+10 m map  =  Landsat anomaly interpolated from 90 m  +  detail
+detail    =  sum over predictors of  slope * (predictor at 10 m - predictor interpolated from 90 m)
+```
+
+A cell with more tree canopy than its surroundings is cooler than its surroundings, in proportion:
+linear mixing of surface types. Eight predictors are used: NDVI, albedo, bare soil index, the shares
+of tree canopy, building, road and water, and the share of open ground in cast shadow at the
+overpass. The slopes are fitted on 52,733 cells of 90 m against the map interpolated from 270 m,
+which is the finest scale step at which Landsat itself can say whether the answer is right. The
+finished map is corrected until its 90 m block means equal the measurement (RMSE 0.01 deg C).
+
+| Predictor (per unit; shares run from 0 to 1) | Slope, deg C | Range over 12 leave-one-district-out fits |
+|---|---|---|
+| open ground in cast shadow at the overpass | -11.7 | -12.0 to -11.5 |
+| albedo | -14.5 | -15.3 to -14.2 |
+| NDVI | -5.2 | -5.3 to -5.1 |
+| bare soil index | +2.7 | +2.3 to +2.9 |
+| tree canopy share | -2.0 | -2.1 to -2.0 |
+| water share | -1.9 | -2.6 to -1.2 |
+| road share | -1.2 | -1.3 to -1.1 |
+| building share | -0.3 | -0.4 to -0.3 |
+
+### 11.3 Is that allowed? A test where the answer is known
+
+The same procedure is run where the truth exists: fit, predict 90 m cells from the 270 m map, and
+compare with Landsat at 90 m. Every district is predicted by a model that has not seen it. The score
+is the share of the variation that interpolation misses and the method gets right (0 = no better
+than bilinear interpolation).
+
+| Method, 270 m -> 90 m | Sub-cell variance recovered |
+|---|---|
+| bilinear interpolation | 0 |
+| NDVI only (the classic TsHARP sharpening) | 18 % |
+| **linear mixing, 8 predictors (used)** | **40 %** (25 % to 51 % by district) |
+| LightGBM on the same deviations | 45 % |
+| the same linear model with slopes fitted one step up (810 m -> 270 m) | -14 % |
+| the usual machine-learning downscaling: LightGBM on levels with neighbourhood context, fitted at 270 m | -0.3 % |
+
+At 810 m -> 270 m the model used recovers 65 % (38 % to 80 % by district).
+
+1. **Sharpening adds real detail**, out of sample, in every district, at both scale steps.
+2. **The first version of this step failed the test and was replaced.** A global LightGBM model on
+   levels, the common recipe, produced a convincing 10 m map and did not beat interpolation (-0.3 %).
+   It learns mostly from neighbourhood context, which does not vary inside a cell.
+3. **The slopes get flatter towards the sensor's own resolution**: fitted one step up, they overshoot
+   (predicted detail 1.52 deg C against a true 1.11). At 90 m Landsat is already a smoothed
+   measurement. The slopes are therefore fitted at the finest testable step, and they are a lower
+   bound for what a 10 m thermometer would see: the model's detail is 0.71 deg C where the true one
+   is 1.11.
+4. **The step from 90 m to 10 m itself cannot be tested.** There the predictors deviate about 2.3
+   times more than in the fit. A linear mixing model extrapolates that in proportion; a tree model
+   cannot extrapolate at all, which is why the linear one is used although LightGBM scores higher.
+
+### 11.4 What the 10 m map separates
+
+| Surface (10 m cells) | Landsat pixel that contains it | Street-level map |
+|---|---|---|
+| tree canopy (at least 75 % of the cell) | -3.6 deg C | -4.7 deg C |
+| water | -2.1 | -3.3 |
+| low vegetation without trees | -3.3 | -3.5 |
+| road without trees | -0.2 | +0.1 |
+| open, unvegetated, unbuilt | +1.3 | +1.6 |
+
+Inside one 90 m cell the 10 m values differ by 1.1 deg C (median standard deviation).
+
+### 11.5 Shade and streets
+
+On 15 July 22 % of the open ground of the city is in the shade of trees or buildings at 10:00, 17 %
+at 13:00 and 27 % at 16:00. Tree crowns cover 14 % of the city.
+
+OpenStreetMap streets are cut into 103,630 pieces of at most 100 m (7,670 km). Each piece carries the
+modelled 10 m anomaly, the measured Landsat anomaly, tree canopy and shade within about 15 m of the
+centre line, and the residents within 150 m.
+
+- **31 % of the street length has less than 10 % shade; 348 km are both hot (z >= 1) and unshaded.**
+- Streets under trees are cooler **in the Landsat measurement**, not only in the model:
+
+  | Tree canopy over the street | < 5 % | 5-15 % | 15-30 % | 30-50 % | > 50 % |
+  |---|---|---|---|---|---|
+  | Street length, km | 2,761 | 1,793 | 1,490 | 970 | 654 |
+  | Landsat anomaly, deg C | +0.6 | -0.1 | -1.2 | -3.2 | -5.4 |
+
+  This is an association (Spearman -0.53): tree-lined streets lie in irrigated, older neighbourhoods.
+- **Shade-first priority** of a piece: `100 * (heat * sun * people)^(1/3)`, each from 0 to 1: modelled
+  anomaly, share of open ground without shade, residents within 150 m. Roads without pedestrians
+  (motorways, trunk roads, links) are left out. The highest-ranking named streets are in the low-rise
+  neighbourhoods of Shayxontohur and Olmazor (Farovon, Xonqa, Yangi Jarariq); 708 km are in the top
+  decile.
+- By district, Bektemir and Sergeli have the least shade (60 % and 57 % of the street length
+  unshaded), Mirzo Ulug'bek and Uchtepa the most (14 % and 15 %).
+
+Delivered as `streets_priority.geojson` (the 500 pieces to shade first), `streets_ranked.csv` (named
+streets) and vector tiles with every street piece and every building in 3-D
+([data contract, section 2a](data_contract.md#2a-vector-tiles-webtileszxypbf)).
+
+## 12. Validation, following the organisers' four stages
 
 | Stage | Check | Result |
 |---|---|---|
-| Technical | scale factor, units, fill, cloud mask, QA value inventory | formula reproduced from raw DN; 0 pixels outside 15-70 deg C; 37 automated tests |
+| Technical | scale factor, units, fill, cloud mask, QA value inventory | formula reproduced from raw DN; 0 pixels outside 15-70 deg C; 55 automated tests |
 | Spatial | 7 hot and 7 cool reference zones from the brief, fixed before any temperature was computed | 14 / 14 as expected; 153 of 154 zone-date pairs (the exception: the park under construction) |
 | Spatial | WorldCover classes | water -7.2, tree cover -5.7, cropland -0.7, built-up +0.4, grassland +1.3, bare +1.4 deg C |
 | Spatial | leafy vs sparse residential blocks at equal building density | 5.2 deg C cooler with >= 30 % canopy than with <= 10 % |
@@ -255,11 +461,16 @@ clean causal estimate.
 | Temporal | leave-one-date-out, 9 dates | precision 0.79-0.91 |
 | Temporal | any other scene, one command (`uhi.score_scene`) | 2026-08-05, never seen: 90.7 %, lift 8.6 |
 | Expert | district ranking vs published 2024-2026 medians | Spearman 0.83-0.90 |
+| Added: second sensor | MODIS LST of the same day, 21 pairs within 45 minutes and 40 deg view angle | pattern correlation 0.74; for scale, two MODIS instruments with each other: 0.86 |
+| Added: street level | sharpening tested at 270 m -> 90 m on districts left out of the fit | 40 % of sub-cell variance recovered (25-51 % by district); the common ML recipe: -0.3 %, rejected |
+| Added: street level | 10 m map averaged back to 90 m against the Landsat composite | RMSE 0.01 deg C |
 
-## 11. Limitations
+## 13. Limitations
 
 1. Late-morning surface temperature. Night-time heat, which matters most for health, is not
-   observed by Landsat. Air temperature can differ strongly from LST, especially under trees.
+   observed by Landsat. MODIS shows it at 1 km only, and its pattern is unrelated to the daytime one
+   (section 10): the hotspot map and the priority index are daytime products. Air temperature can
+   differ strongly from LST, especially under trees.
 2. The thermal band is acquired at 100 m and resampled to 30 m by USGS. Objects below about 1 ha are
    blended with their surroundings; this is why the analysis unit is 90 m and patches below 1 ha are
    dropped.
@@ -277,15 +488,26 @@ clean causal estimate.
 9. The priority index is a screening tool. It says where to look first, not what to build.
 10. Air temperature for 2026 dates in `scenes.csv` is model output (flagged in the `air_temp_source`
     column), not a station measurement.
+11. The 10 m street-level map is modelled. No thermal sensor finer than Landsat exists to check it
+    against; the method is tested one scale step up, and the step to 10 m is an extrapolation whose
+    contrasts are understated by construction.
+12. Only 10 % of buildings carry a height in OpenStreetMap. Building shadows are approximate; tree
+    shade comes from 1 m data. Shade is geometric, for a clear 15 July; it is not thermal comfort.
+13. Sentinel-2 is a summer-2026 composite and the Landsat anomaly a 2021-2026 mean: places rebuilt in
+    between are inconsistent in the street-level map.
+14. MODIS pixels are 1 km and view angles reach 65 degrees. Terra and Aqua drift: a 2021-2026
+    composite mixes overpass times about two hours apart. MOD11 reads several degrees colder than
+    Landsat over this kind of land; only patterns are compared.
 
-## 12. What is ours, what is reused, what was AI-assisted
+## 14. What is ours, what is reused, what was AI-assisted
 
 | Component | Status |
 |---|---|
 | Landsat C2 L2 surface temperature, WorldCover, GHSL, canopy height, DEM, OSM | reused open data, see section 2 |
 | numpy, scipy, pandas, rasterio, geopandas, scikit-learn, LightGBM, shap, statsmodels, QuackOSM | reused open-source libraries |
-| Scale factor, QA_PIXEL bit definitions, index formulas, Liang albedo coefficients, Getis-Ord Gi*, Theil-Sen, Mann-Kendall, Benjamini-Hochberg | published methods, implemented in this repository |
-| Windowed download on the Landsat lattice, anomaly and persistence rule, hold-out design, dasymetric population, spatial validation scheme, grouped SHAP, priority index with weight sensitivity, canopy scenarios, fixed-baseline change analysis, reference-zone validation | designed and implemented for this project |
+| MODIS MOD11A1 / MYD11A1, Sentinel-2 L2A | reused open data, see section 2 |
+| Scale factor, QA_PIXEL bit definitions, index formulas, Liang albedo coefficients, Getis-Ord Gi*, Theil-Sen, Mann-Kendall, Benjamini-Hochberg, MODIS quality flags, Sentinel-2 albedo weights (Bonafoni and Sekertekin 2020), TsHARP sharpening (as a baseline), NOAA solar position equations, Mapbox Vector Tile specification 2.1 | published methods, implemented in this repository |
+| Windowed download on the Landsat lattice, anomaly and persistence rule, hold-out design, dasymetric population, spatial validation scheme, grouped SHAP, priority index with weight sensitivity, canopy scenarios, fixed-baseline change analysis, reference-zone validation, cross-sensor check with overpass times read from the product, day/night classes, linear-mixing sharpening with a leave-one-district-out scale-step test, shade model on a 2.5 m surface, shade-first street priority, dependency-free vector-tile writer | designed and implemented for this project |
 | Code, tests and documentation in `ml/` and `docs/` | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the team; see the README for the full disclosure |
 
 No third-party code was copied into the repository.

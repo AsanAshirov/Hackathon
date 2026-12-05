@@ -34,8 +34,25 @@ interactive map.
   from 0.31 to 0.25. 5.5 km2 of new hotspots emerged, mostly on former farmland; Yangihayot warmed
   by 2.0 deg C per decade relative to unchanged land. The 104-hectare Yangi O'zbekiston Park went
   from +2.7 deg C during construction to -5.3 deg C since.
+- **A second, independent sensor sees the same city by day, and a different one at night.** On the
+  same day MODIS (1 km) agrees with Landsat on where it is hot almost as well as two MODIS
+  instruments agree with each other (pattern correlation 0.74 against 0.86). By 03:00 the map has
+  changed: bare ground has cooled, the dense centre (Yakkasaroy, Mirobod, Chilonzor) is the warmest
+  part of the city, and 40 % of the hotspot area is still warm - the airfield, sealed yards and
+  industrial roofs. The night pattern is unrelated to the late-morning one (rank correlation -0.14).
+- **Below the Landsat pixel: streets.** A 10 m map of the space between buildings is modelled from
+  Sentinel-2, 1 m tree heights, building footprints and shadows, and tied to the Landsat measurement.
+  Tested where Landsat knows the answer, it recovers 40 % of the sub-pixel variation in districts it
+  has not seen (interpolation: 0; the common machine-learning recipe: -0.3 %, tried and rejected).
+  31 % of the city's 7,670 km of streets have less than 10 % shade, and 348 km are both hot and
+  unshaded. Streets with more than 50 % tree canopy over them are 6 deg C cooler in the Landsat
+  measurement than streets with less than 5 %.
 
 ![Change since 2013](ml/outputs/figures/change_since_2013.png)
+
+![Four times of day](ml/outputs/figures/day_and_night.png)
+
+![Street level](ml/outputs/figures/street_level.png)
 
 ## Required deliverables
 
@@ -51,9 +68,15 @@ interactive map.
 | 8 | Reproducible code and methodology | [`ml/`](ml/README.md), [`docs/methodology.md`](docs/methodology.md) |
 | 9 | Hotspot stability across dates | hold-out scenes, leave-one-date-out, pairwise Jaccard: [validation report](ml/outputs/reports/validation_report.md) |
 
-Beyond the brief: what-if scenarios for tree canopy, schools and hospitals ranked by heat, change
-since 2013 with emerging and faded hotspots, an uncertainty layer, and a one-command check of any
-unseen scene.
+Beyond the brief:
+
+| Addition | Where |
+|---|---|
+| A second sensor (MODIS): cross-check of the Landsat map, afternoon and night patterns | [`modis_report.md`](ml/outputs/reports/modis_report.md) |
+| Street level: 10 m modelled heat, shade at three hours, 7,700 km of streets ranked for shade, 257,000 buildings in 3-D as vector tiles | [`street_level_report.md`](ml/outputs/reports/street_level_report.md), [`docs/street_level_preview.html`](docs/street_level_preview.html) |
+| Change since 2013: trends, emerging and faded hotspots, a park before and after | [`trend_report.md`](ml/outputs/reports/trend_report.md) |
+| What-if scenarios for tree canopy; schools and hospitals ranked by heat; an uncertainty layer | `scenario_canopy.csv`, `sensitive_sites.geojson`, `anomaly_sd_c` |
+| One-command check of any unseen Landsat scene | `python -m uhi.score_scene` |
 
 ## Team
 
@@ -81,8 +104,8 @@ python -m venv ../.venv && ../.venv/Scripts/activate      # Linux/macOS: source 
 pip install -r requirements.txt
 
 python -m pytest                      # checks formulas, masks, statistics and the delivered outputs
-python -m uhi.pipeline --to 9         # rebuild everything except the 2013-2026 archive (~25 min)
-python -m uhi.pipeline                # everything (~1.5 h, ~2.5 GB of downloads)
+python -m uhi.pipeline --to 9         # the required deliverables (~25 min, ~0.7 GB of downloads)
+python -m uhi.pipeline                # everything: + archive since 2013, MODIS, street level (~2 h, ~3 GB)
 
 python -m uhi.score_scene --item LC09_L2SP_154031_20260805_02_T1   # temporal check on an unseen scene
 python -m uhi.query 69.2812 41.2579                                # everything known about a point
@@ -103,6 +126,8 @@ work on a fresh clone without running the pipeline.
 | Model | LightGBM + TreeSHAP; random, 3 km spatial-block and leave-one-district-out validation |
 | Priority | geometric mean of heat, population exposure and green gap on a 300 m grid; 1,000 random weightings |
 | Change | re-referencing to spectrally unchanged land, Theil-Sen trend, Mann-Kendall test, false discovery rate 5 % |
+| Second sensor | MODIS MOD11A1 / MYD11A1 daily LST, 1,053 tiles; same-day comparison with Landsat; composites at the four overpass times actually flown |
+| Street level | Landsat interpolated from 90 m plus a linear mixing model of the detail on 10 m predictors (Sentinel-2, 1 m canopy heights, buildings, shadow), forced to reproduce Landsat at 90 m; shade from a 2.5 m surface model |
 
 Full description, data licences and justification: [`docs/methodology.md`](docs/methodology.md).
 
@@ -116,14 +141,19 @@ Full description, data licences and justification: [`docs/methodology.md`](docs/
 | Spatial: reference zones | 14 of 14 zones as expected |
 | Temporal: unseen scenes | 92.5 % and 91.6 % of hotspot pixels hot again; district rank correlation 0.92 and 0.97 |
 | Expert: published numbers | district ranking agrees with published 2024-2026 medians, Spearman 0.83-0.90 |
+| Added: a second sensor | MODIS on the same day: pattern correlation 0.74 (two MODIS instruments with each other: 0.86) |
+| Added: street level | 10 m sharpening tested at 270 m -> 90 m on districts left out of the fit: 40 % of the sub-cell variance recovered (25-51 %); the 10 m map averaged back to 90 m matches Landsat within 0.01 deg C |
 
 Details: [`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validation_report.md).
 
 ## Limitations
 
-- This is **surface** temperature at about **11:04 local time**, not air temperature, not the
-  afternoon peak and not the night, which matters most for health.
-- The thermal band is acquired at 100 m; objects smaller than about 1 ha cannot be separated.
+- This is **surface** temperature at about **11:04 local time**, not air temperature. The afternoon
+  and the night, which matters most for health, are covered only by MODIS at 1 km: neighbourhoods,
+  not blocks. The hotspot and priority maps are daytime maps.
+- The thermal band is acquired at 100 m; objects smaller than about 1 ha cannot be separated. The
+  10 m street-level map is **modelled**, not measured; its contrasts are understated by design.
+- Only 10 % of buildings have a height in OpenStreetMap; building shadows are approximate.
 - Metal roofs are reported too cold by the satellite product. Large roofs are flagged; part of the
   apparent cooling of industrial areas since 2013 may be this artefact.
 - Factor contributions and the tree-canopy scenarios are associations found across the city, not
@@ -134,7 +164,7 @@ Details: [`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validati
   because its district totals are off by a factor of 0.3 to 3.7.
 - The priority index is a screening tool for where to look first.
 
-The complete list is in [methodology, section 11](docs/methodology.md#11-limitations).
+The complete list is in [methodology, section 13](docs/methodology.md#13-limitations).
 
 ## Disclosure of AI-assisted components
 
@@ -144,12 +174,12 @@ The complete list is in [methodology, section 11](docs/methodology.md#11-limitat
 |---|---|
 | Literature and data-source survey before implementation | AI-assisted search and summarising (Claude, Anthropic); sources are cited in the methodology |
 | Pipeline code in `ml/uhi/`, tests in `ml/tests/` | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the team |
-| `docs/` and the generated reports | drafted with the same assistant; all numbers come from the code, none are typed in by hand |
+| `docs/`, this README and the reports in `ml/outputs/reports/` | drafted with the same assistant. The reports are written by the code; the numbers quoted in `docs/` and here are copied from those outputs |
 | Analytical results | computed by the code in this repository from open data; no AI model is involved in producing any map or number |
 | Web application | _to be filled_ |
 
 No third-party code was copied. Open data and libraries are listed with their licences in
-[methodology, sections 2 and 12](docs/methodology.md#2-data).
+[methodology, sections 2 and 14](docs/methodology.md#2-data).
 
 ## Data credits
 
@@ -158,4 +188,5 @@ Planetary Computer. Map data (c) OpenStreetMap contributors, ODbL. ESA WorldCove
 WorldCover project, CC BY 4.0. GHSL (c) European Union, CC BY 4.0. Global canopy height by Meta and
 the World Resources Institute. Copernicus DEM (c) DLR e.V. 2010-2014 and (c) Airbus Defence and
 Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. WorldPop, CC BY 4.0.
-Meteostat, CC BY-NC 4.0.
+Meteostat, CC BY-NC 4.0. MODIS MOD11A1 and MYD11A1 v6.1 courtesy of NASA LP DAAC. Contains modified
+Copernicus Sentinel data (2026). MODIS and Sentinel-2 accessed through the Microsoft Planetary Computer.

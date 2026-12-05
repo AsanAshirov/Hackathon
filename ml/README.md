@@ -6,6 +6,8 @@ application lives here. The web application only reads `ml/outputs/`.
 - Methods and their justification: [`../docs/methodology.md`](../docs/methodology.md)
 - Results of every verification stage: [`outputs/reports/validation_report.md`](outputs/reports/validation_report.md)
 - Change since 2013: [`outputs/reports/trend_report.md`](outputs/reports/trend_report.md)
+- A second sensor, afternoon and night: [`outputs/reports/modis_report.md`](outputs/reports/modis_report.md)
+- Street level (10 m heat, shade, streets): [`outputs/reports/street_level_report.md`](outputs/reports/street_level_report.md)
 - What each output file contains: [`../docs/data_contract.md`](../docs/data_contract.md)
 
 ## Run it
@@ -17,10 +19,10 @@ cd ml
 python -m venv ../.venv && ../.venv/Scripts/activate      # Linux/macOS: source ../.venv/bin/activate
 pip install -r requirements.txt
 
-python -m uhi.pipeline                # everything, about 1.5 h on a laptop, ~2.5 GB of downloads
-python -m uhi.pipeline --to 9         # without the 2013-2026 archive: ~25 min, ~0.7 GB
+python -m uhi.pipeline                # everything, about 2 h on a laptop, ~3 GB of downloads
+python -m uhi.pipeline --to 9         # the required deliverables only: ~25 min, ~0.7 GB
 python -m uhi.pipeline --from 4       # recompute from cached data
-python -m pytest                      # 37 tests: formulas, masks, statistics, delivered outputs
+python -m pytest                      # 55 tests: formulas, masks, statistics, delivered outputs
 ```
 
 The repository already contains the results in `outputs/`, so the map and the tests work on a
@@ -63,12 +65,19 @@ only `outputs/`; they are meant to be called from a backend.
 | 8 | `s08_scenarios` | What-if: +5 / +10 / +20 pp tree canopy, with spread and a model-free check | `tables/scenario_canopy.csv` |
 | 9 | `s09_validation` | Technical, spatial, temporal checks and comparison with published numbers | `reports/validation_report.md` |
 | 10 | `s10_trends` | Every clear summer scene since 2013: Theil-Sen trend, emerging and faded hotspots, park before/after | `reports/trend_report.md`, `vectors/hotspot_change.geojson` |
-| 11 | `s11_export` | PNG overlays in Web Mercator, manifest, headline numbers | `outputs/web/` |
-| 12 | `s12_figures` | Figures for the README and slides | `outputs/figures/` |
+| 11 | `s11_modis` | MODIS daily LST at 1 km: same-day comparison with Landsat, afternoon and night composites, day/night classes | `reports/modis_report.md`, `rasters/night_anomaly_c.tif` |
+| 12 | `s12_streets` | Street level: Sentinel-2 composite, shade from a 2.5 m surface model, LST sharpened to 10 m and tested one scale step up, streets ranked for shade, 3-D buildings as vector tiles | `reports/street_level_report.md`, `rasters/street_heat_c.tif`, `web/tiles/` |
+| 13 | `s13_export` | PNG overlays in Web Mercator, manifest, headline numbers | `outputs/web/` |
+| 14 | `s14_figures` | Figures for the README and slides | `outputs/figures/` |
+
+Steps 10, 11 and 12 are independent of each other and optional: the export and the figures use
+whatever has been built.
 
 Shared code: `config.py` (all constants and thresholds in one place), `grid.py` (analysis grid snapped
 to the Landsat pixel lattice), `scene.py` (DN to physical units, masks, indices),
-`validation_zones.py` (reference zones fixed before any temperature was computed).
+`validation_zones.py` (reference zones fixed before any temperature was computed), `fine.py` (the
+10 m and 2.5 m grids nested in the Landsat grid, Sentinel-2 composite, sun position, shadow casting),
+`tiles.py` (Mapbox Vector Tile writer and reader, no extra dependency).
 
 ## Layout
 
@@ -80,13 +89,13 @@ ml/
   tests/                          pytest suite
   data/                           raw and intermediate data (not in git, re-created by the pipeline)
   outputs/
-    rasters/   GeoTIFF, EPSG:32642, 30 m
+    rasters/   GeoTIFF, EPSG:32642, 30 m (street_*.tif: 10 m, scaled integers)
     vectors/   GeoJSON, EPSG:4326
     tables/    CSV and JSON
     models/    LightGBM model text file and the feature list
-    reports/   validation and trend reports (generated)
+    reports/   validation, trend, MODIS and street-level reports (generated)
     figures/   PNG figures (generated)
-    web/       overlays + manifest.json + summary.json for the map
+    web/       overlays + vector tiles + manifest.json + summary.json for the map
     unseen/    results of score_scene
 ```
 
@@ -97,3 +106,4 @@ ml/
 - `anomaly` always means "minus the median of in-city land pixels of the same scene".
 - Hold-out scenes (2026-08-29, 2025-08-10) are never used to build the hotspot map or to train.
 - Random seeds are fixed (42). Re-running gives the same numbers.
+- Anything at 10 m is called "modelled". Measurements are Landsat (30 m grid, 100 m sensor) and MODIS (1 km).

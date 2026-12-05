@@ -1,15 +1,18 @@
 """Run the whole workflow, or a range of steps.
 
-    python -m uhi.pipeline                # everything (downloads ~0.6 GB on the first run)
+    python -m uhi.pipeline                # everything (downloads ~3 GB on the first run)
+    python -m uhi.pipeline --to 9         # the required deliverables only (~0.7 GB)
     python -m uhi.pipeline --from 4       # recompute from the hotspot step using cached data
     python -m uhi.pipeline --only 9
 
 Steps
     0 download ancillary data      5 90 m analysis table              10 trends 2013-2026 (large download)
-    1 Landsat windows              6 correlation, OLS, LightGBM+SHAP  11 web export
-    2 OSM districts and layers     7 priority index                   12 figures
-    3 layers on the 30 m grid      8 canopy scenarios
-    4 LST, hotspots, persistence   9 validation report
+    1 Landsat windows              6 correlation, OLS, LightGBM+SHAP  11 MODIS: second sensor, afternoon, night
+    2 OSM districts and layers     7 priority index                   12 street level: 10 m heat, shade, streets, tiles
+    3 layers on the 30 m grid      8 canopy scenarios                 13 web export
+    4 LST, hotspots, persistence   9 validation report                14 figures
+
+Steps 10, 11 and 12 are optional and independent of each other; 13 and 14 use whatever has been built.
 """
 from __future__ import annotations
 
@@ -19,7 +22,8 @@ import time
 
 STEPS = {
     0: "s00_download", 1: "s01_landsat", 2: "s02_osm", 3: "s03_layers", 4: "s04_hotspots", 5: "s05_features",
-    6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_trends", 11: "s11_export", 12: "s12_figures",
+    6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_trends",
+    11: "s11_modis", 12: "s12_streets", 13: "s13_export", 14: "s14_figures",
 }
 
 

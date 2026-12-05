@@ -1,8 +1,9 @@
-"""Step 11 - hand-over package for the web map.
+"""Step 13 - hand-over package for the web map.
 
     outputs/web/overlays/*.png     RGBA images warped to Web Mercator (EPSG:3857); every image shares
                                    the same geographic bounds, so one Leaflet/MapLibre imageOverlay
-                                   definition fits all of them
+                                   definition fits all of them (the 10 m street-level images have three
+                                   times as many pixels over the same bounds)
     outputs/web/manifest.json      layers, legends, units, bounds, vector and table index
     outputs/web/summary.json       headline numbers for cards and the pitch
     outputs/vectors/districts_stats.geojson   district polygons with their composite statistics
@@ -60,6 +61,20 @@ def bounds_lonlat() -> list[list[float]]:
 
 def continuous_png(name: str, arr: np.ndarray, cmap: str, vmin: float, vmax: float) -> list[dict]:
     a = warp(arr)
+    norm = np.clip((a - vmin) / (vmax - vmin), 0, 1)
+    rgba = (colormaps[cmap](np.nan_to_num(norm)) * 255).astype("uint8")
+    rgba[..., 3] = np.where(np.isfinite(a), 255, 0)
+    Image.fromarray(rgba, "RGBA").save(OVERLAYS / f"{name}.png", optimize=True)
+    stops = np.linspace(vmin, vmax, 7)
+    return [dict(value=float(round(v, 3)), color=to_hex(colormaps[cmap]((v - vmin) / (vmax - vmin)))) for v in stops]
+
+
+def fine_png(name: str, arr: np.ndarray, cmap: str, vmin: float, vmax: float) -> list[dict]:
+    """A 10 m layer: same bounds as every other overlay, three times the pixels."""
+    from .fine import S_FACTOR, SGRID
+    a = np.full((H * S_FACTOR, W * S_FACTOR), np.nan, "float32")
+    reproject(arr.astype("float32"), a, src_transform=SGRID.transform, src_crs=C.CRS, src_nodata=np.nan,
+              dst_transform=TR * TR.scale(1 / S_FACTOR), dst_crs="EPSG:3857", dst_nodata=np.nan, resampling=Resampling.nearest)
     norm = np.clip((a - vmin) / (vmax - vmin), 0, 1)
     rgba = (colormaps[cmap](np.nan_to_num(norm)) * 255).astype("uint8")
     rgba[..., 3] = np.where(np.isfinite(a), 255, 0)
@@ -179,6 +194,34 @@ def main() -> None:
                             {1: (f"Emerging (hot since {l[0]}, not in {e[0]}-{e[1]})", "#d7191c"),
                              2: ("Persistent in both periods", "#7b3294"),
                              3: (f"Faded (hot in {e[0]}-{e[1]}, not since {l[0]})", "#2b83ba")}), kind="categorical")
+    modis_file = TABLES / "modis_summary.json"
+    if modis_file.exists():  # step 11: MODIS, 1 km
+        mo = json.loads(modis_file.read_text())
+        note = "MODIS 1 km pixels: describes neighbourhoods, not blocks"
+        at = {o["overpass"]: o["local_time"] for o in mo["overpasses"]}  # clock time of the mean overpass
+        for key, title in (("afternoon_anomaly_c", f"Afternoon (about {at['aqua_day']}) LST anomaly, MODIS Aqua"),
+                           ("evening_anomaly_c", f"Evening (about {at['terra_night']}) LST anomaly, MODIS Terra"),
+                           ("night_anomaly_c", f"Night (about {at['aqua_night']}) LST anomaly, MODIS Aqua")):
+            lim = 6 if key.startswith("afternoon") else 3
+            add(key, f"{title}, summers {mo['composite_period'][-9:]}", "Day and night", "deg C",
+                continuous_png(key, read(key), "RdBu_r", -lim, lim), note=note)
+        dn = read("day_night_class")
+        add("day_night_class", f"Hot by day (Landsat, 11:04) and warm at night (MODIS, about {at['aqua_night']})", "Day and night", "class",
+            categorical_png("day_night_class", np.where(dn > 0, dn, np.nan),
+                            {1: ("Hot by day and warm at night", "#a50026"), 2: ("Hot by day, cools at night", "#fdae61"),
+                             3: ("Warm at night only", "#5e4fa2")}), kind="categorical", note=note)
+    street_file = TABLES / "street_summary.json"
+    if street_file.exists():  # step 12: 10 m street level
+        from .fine import S_FACTOR
+        from .s12_streets import read_fine
+        fine_size = dict(image_size=[W * S_FACTOR, H * S_FACTOR], resolution_m=10)
+        open_ground = read_fine("street_open") >= 0.5
+        add("street_heat_c", "Street level: modelled 10 m LST anomaly of the space between buildings", "Street level", "deg C",
+            fine_png("street_heat_c", np.where(open_ground, read_fine("street_heat_c"), np.nan), "turbo", -8, 8),
+            note="Modelled from 10 m predictors and tied to the Landsat measurement at 90 m; buildings are cut out", **fine_size)
+        add("street_shade", "Street level: share of open ground in shade (15 July, 10:00 / 13:00 / 16:00)", "Street level", "share 0-1",
+            fine_png("street_shade", np.where(open_ground, read_fine("street_shade"), np.nan), "YlGnBu", 0, 1),
+            note="Geometric shade of trees (1 m canopy heights) and buildings (approximate heights)", **fine_size)
     add("ndvi_mean", "NDVI (mean of build scenes)", "Factors", "index", continuous_png("ndvi_mean", read("ndvi_mean"), "YlGn", 0, 0.7))
     add("ndbi_mean", "NDBI (mean of build scenes)", "Factors", "index", continuous_png("ndbi_mean", read("ndbi_mean"), "PuOr", -0.3, 0.3))
     add("bsi_mean", "Bare soil index (mean of build scenes)", "Factors", "index", continuous_png("bsi_mean", read("bsi_mean"), "YlOrBr", -0.2, 0.3))
@@ -261,6 +304,21 @@ def main() -> None:
             park=dict(name=tr["park"]["zone"], phases=tr["park"]["phases"],
                       difference_in_differences_c=tr["park"].get("difference_in_differences_c")),
             caveat=tr["caveat"]),
+        day_and_night=None if not modis_file.exists() else dict(
+            landsat_vs_modis_same_day=mo["cross_sensor"]["pairs_within_45_min_and_40_deg"],
+            overpasses=mo["overpasses"], overpass_time_note=mo["overpass_time_note"],
+            pattern_spearman_vs_landsat=mo["pattern_spearman_vs_landsat"],
+            hotspot_area_warm_at_night_share=mo["hotspot_area_warm_at_night_share"],
+            hotspot_area_warm_at_night_by_type_share=mo["hotspot_area_warm_at_night_by_type_share"],
+            priority_top_decile_warm_at_night_share=mo["priority_top_decile_warm_at_night_share"], caveat=mo["caveat"]),
+        street_level=None if not street_file.exists() else (lambda s: dict(
+            resolution_m=s["resolution_m"], wording=s["downscaling"]["wording"],
+            method=s["downscaling"]["method"], scale_step_validation=s["downscaling"]["scale_step_validation"],
+            slopes=s["downscaling"]["slopes"],
+            agreement_with_landsat_at_90m_rmse_c=s["downscaling"]["consistency_rmse_c"][-1],
+            shade=s["shade"], buildings=s["buildings"],
+            streets={k: v for k, v in s["streets"].items() if k != "canopy_response"},
+            canopy_response=s["streets"]["canopy_response"], limitations=s["limitations"]))(json.loads(street_file.read_text(encoding="utf-8"))),
         limitations=[
             "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",
             "The thermal band is acquired at 100 m and resampled to 30 m by USGS; objects smaller than ~1 ha are blended.",
@@ -283,9 +341,14 @@ def main() -> None:
             dict(id="reference_zones", file="../vectors/reference_zones.geojson", title="Reference zones of the brief (validation)"),
             dict(id="city", file="../vectors/city.geojson", title="City boundary"),
         ] + ([dict(id="hotspot_change", file="../vectors/hotspot_change.geojson",
-                   title="Emerging and faded hotspots since 2013-2017")] if trend_file.exists() else []),
+                   title="Emerging and faded hotspots since 2013-2017")] if trend_file.exists() else [])
+        + ([dict(id="streets_priority", file="../vectors/streets_priority.geojson",
+                 title="500 street pieces to shade first (hot, sunny, people living along them)")] if street_file.exists() else []),
         tables=sorted(p.name for p in TABLES.glob("*")),
     )
+    if street_file.exists():
+        manifest["vector_tiles"] = json.loads((WEB / "tiles" / "metadata.json").read_text())
+    (WEB / "summary.json").write_text(json.dumps(summary, indent=2, default=float), encoding="utf-8")
     (WEB / "manifest.json").write_text(json.dumps(manifest, indent=1, default=float))
     size = sum(p.stat().st_size for p in OVERLAYS.glob("*.png")) / 1e6
     print(f"{len(layers)} overlays ({size:.1f} MB), image {W} x {H}, bounds {bounds_lonlat()}")
