@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# raw and intermediate data are re-created by the pipeline (see ml/README.md)
+ml/data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

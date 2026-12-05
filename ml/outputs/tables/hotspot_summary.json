@@ -1,0 +1,81 @@
+{
+  "build_scenes": [
+    "2021-07-30",
+    "2022-07-01",
+    "2023-07-12",
+    "2024-07-22",
+    "2025-07-25",
+    "2026-07-20",
+    "2026-07-28",
+    "2026-08-13",
+    "2026-08-21"
+  ],
+  "holdout_scenes": [
+    "2026-08-29",
+    "2025-08-10"
+  ],
+  "rule": {
+    "z_hot": 1.0,
+    "z_very_hot": 2.0,
+    "freq": 0.75,
+    "min_obs": 5,
+    "min_patch_px": 11,
+    "min_patch_ha": 0.99
+  },
+  "city_area_km2": 437.7015,
+  "land_area_km2": 432.3168,
+  "hotspot_area_km2": 22.1274,
+  "hotspot_share_of_land": 0.051183298914129635,
+  "very_hot_area_km2": 3.5181,
+  "hotspot_mean_anomaly_c": 4.896786212921143,
+  "hotspot_minus_green_c": 13.044124603271484,
+  "population_in_hotspots": 75486.375,
+  "population_city": 2380217.0,
+  "n_hotspot_patches": 233,
+  "hotspot_area_by_surface_type_ha": {
+    "bare ground / dry field / construction": 329.5,
+    "dense built-up": 415.2,
+    "industrial / large roofs": 1332.2,
+    "mixed": 4.4,
+    "sealed open surface (roads, yards, parking)": 131.5
+  },
+  "stability": {
+    "pairwise_jaccard_mean": 0.4616759741238256,
+    "pairwise_jaccard_min": 0.2986031893842393,
+    "pairwise_jaccard_max": 0.70756970658497,
+    "pairwise_kappa_mean": 0.5802183693236883,
+    "mean_hot_share": 0.10622122641195554,
+    "chance_jaccard": 0.056089564363795086,
+    "district_rank_spearman_mean": 0.8236749309730272,
+    "district_rank_spearman_min": 0.4195804195804196,
+    "leave_one_date_out_precision_mean": 0.8558645536645264
+  },
+  "holdout": [
+    {
+      "date": "2026-08-29",
+      "usgs_product_id": "LC08_L2SP_154031_20260829_20260910_02_T1",
+      "base_rate_hot": 0.09828810508067742,
+      "hotspot_pixels_hot_on_holdout": 0.9247294328261046,
+      "lift_over_base_rate": 9.408355487849347,
+      "holdout_hot_inside_hotspot_map": 0.48181124395828034,
+      "jaccard": 0.46362857492554366,
+      "chance_jaccard": 0.05168401446258354,
+      "mean_z_on_holdout_in_hotspots": 1.6650902032852173,
+      "pixel_spearman_z_vs_mean_z": 0.9213438621949297,
+      "district_rank_spearman": 0.9160839160839163
+    },
+    {
+      "date": "2025-08-10",
+      "usgs_product_id": "LC08_L2SP_154031_20250810_20250820_02_T1",
+      "base_rate_hot": 0.10072773838898086,
+      "hotspot_pixels_hot_on_holdout": 0.9163241219323592,
+      "lift_over_base_rate": 9.09703857733592,
+      "holdout_hot_inside_hotspot_map": 0.46542635658914727,
+      "jaccard": 0.44645158731732465,
+      "chance_jaccard": 0.05303491259517506,
+      "mean_z_on_holdout_in_hotspots": 1.7550227642059326,
+      "pixel_spearman_z_vs_mean_z": 0.9416919284542072,
+      "district_rank_spearman": 0.965034965034965
+    }
+  ]
+}

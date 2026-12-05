@@ -1,0 +1,18 @@
+# Landsat 8/9 Collection 2 Level-2 scenes, WRS-2 path 154 / row 031 (one scene covers all of Tashkent).
+# id   = Planetary Computer STAC item id (USGS product id without the processing date)
+# role = core      -> main analysis summer (2026)
+#        persist   -> other dates / years used for the persistence (stability) test
+#        holdout   -> NEVER used to build the hotspot map or to train; scored only at the end
+# The full USGS product id (with processing date) is written to outputs/tables/scenes.csv at download time.
+scenes:
+  - {id: LC09_L2SP_154031_20260720_02_T1, role: core}
+  - {id: LC08_L2SP_154031_20260728_02_T1, role: core}
+  - {id: LC09_L2SP_154031_20260821_02_T1, role: core}
+  - {id: LC08_L2SP_154031_20260813_02_T1, role: core}
+  - {id: LC08_L2SP_154031_20250725_02_T1, role: persist}
+  - {id: LC08_L2SP_154031_20240722_02_T1, role: persist}
+  - {id: LC09_L2SP_154031_20230712_02_T1, role: persist}
+  - {id: LC08_L2SP_154031_20220701_02_T1, role: persist}
+  - {id: LC08_L2SP_154031_20210730_02_T1, role: persist}
+  - {id: LC08_L2SP_154031_20260829_02_T1, role: holdout}
+  - {id: LC08_L2SP_154031_20250810_02_T1, role: holdout}

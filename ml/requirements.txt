@@ -1,0 +1,22 @@
+# Python 3.12. Install: uv venv --python 3.12 .venv && uv pip install -r ml/requirements.txt
+numpy
+pandas
+scipy
+scikit-learn
+rasterio
+pyogrio
+geopandas
+pyproj
+shapely
+pyarrow
+requests
+pyyaml
+quackosm
+duckdb
+lightgbm
+shap
+statsmodels
+esda
+libpysal
+matplotlib
+pytest
