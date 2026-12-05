@@ -1,0 +1,200 @@
+{
+  "product": "MOD11A1 / MYD11A1 v6.1 daily LST, 1 km; quality flags: LST produced, error <= 2 K",
+  "composite_period": "June-August 2021-2026",
+  "min_overpasses_per_pixel": 20,
+  "cross_sensor": {
+    "pairs_all": {
+      "pairs": 155,
+      "pearson_r_median": 0.6255418658256531,
+      "pearson_r_min": -0.051986370235681534,
+      "bias_median_c": 2.1601662635803223,
+      "bias_iqr_c": [
+        -0.5840769112110138,
+        4.36220645904541
+      ],
+      "rmse_after_removing_bias_median_c": 2.267730951309204,
+      "slope_median": 0.8663733005523682
+    },
+    "pairs_within_45_min_and_40_deg": {
+      "pairs": 21,
+      "pearson_r_median": 0.7367717623710632,
+      "pearson_r_min": -0.051986370235681534,
+      "bias_median_c": 2.8882198333740234,
+      "bias_iqr_c": [
+        1.5490443706512451,
+        5.043302536010742
+      ],
+      "rmse_after_removing_bias_median_c": 1.9810702800750732,
+      "slope_median": 0.9492708444595337
+    },
+    "modis_terra_vs_aqua_same_day": {
+      "pairs": 352,
+      "pearson_r_median": 0.864700966671196,
+      "pearson_r_iqr": [
+        0.8262474331761172,
+        0.8988712253955469
+      ]
+    },
+    "bias_vs_time_difference": {
+      "slope_c_per_hour": 1.367414508390987,
+      "intercept_c": 4.407844807303334,
+      "r": 0.6744156883314765
+    },
+    "note": "Landsat averaged to MODIS pixels with >= 90 % clear cover. The bias mixes the difference in overpass time (the surface warms by several deg C per hour in the morning), view angle and algorithm."
+  },
+  "overpasses": [
+    {
+      "overpass": "terra_day",
+      "overpasses": 360,
+      "local_time": "10:45",
+      "solar_time_h": 10.378,
+      "city_median_c": 40.864,
+      "robust_sigma_c": 1.387,
+      "city_minus_surroundings_c": 2.786,
+      "city_minus_surroundings_sd_c": 0.448,
+      "p95_minus_p05_within_city_c": 4.292
+    },
+    {
+      "overpass": "aqua_day",
+      "overpasses": 338,
+      "local_time": "14:05",
+      "solar_time_h": 13.696,
+      "city_median_c": 44.949,
+      "robust_sigma_c": 1.66,
+      "city_minus_surroundings_c": 3.196,
+      "city_minus_surroundings_sd_c": 0.48,
+      "p95_minus_p05_within_city_c": 5.176
+    },
+    {
+      "overpass": "terra_night",
+      "overpasses": 339,
+      "local_time": "21:45",
+      "solar_time_h": 21.332,
+      "city_median_c": 24.976,
+      "robust_sigma_c": 1.014,
+      "city_minus_surroundings_c": 3.196,
+      "city_minus_surroundings_sd_c": 0.548,
+      "p95_minus_p05_within_city_c": 3.506
+    },
+    {
+      "overpass": "aqua_night",
+      "overpasses": 254,
+      "local_time": "03:00",
+      "solar_time_h": 2.606,
+      "city_median_c": 21.656,
+      "robust_sigma_c": 0.978,
+      "city_minus_surroundings_c": 2.948,
+      "city_minus_surroundings_sd_c": 0.497,
+      "p95_minus_p05_within_city_c": 3.269
+    }
+  ],
+  "overpass_local_time_by_year": [
+    {
+      "year": "2021",
+      "terra_day": "11:20",
+      "aqua_day": "13:35",
+      "terra_night": "22:20",
+      "aqua_night": "02:35"
+    },
+    {
+      "year": "2022",
+      "terra_day": "11:10",
+      "aqua_day": "13:35",
+      "terra_night": "22:15",
+      "aqua_night": "02:30"
+    },
+    {
+      "year": "2023",
+      "terra_day": "10:55",
+      "aqua_day": "13:45",
+      "terra_night": "21:55",
+      "aqua_night": "02:35"
+    },
+    {
+      "year": "2024",
+      "terra_day": "10:40",
+      "aqua_day": "14:10",
+      "terra_night": "21:40",
+      "aqua_night": "03:05"
+    },
+    {
+      "year": "2025",
+      "terra_day": "10:15",
+      "aqua_day": "14:40",
+      "terra_night": "21:25",
+      "aqua_night": "03:45"
+    },
+    {
+      "year": "2026",
+      "terra_day": "09:30",
+      "aqua_day": "15:30",
+      "terra_night": "20:40",
+      "aqua_night": "04:15"
+    }
+  ],
+  "overpass_time_note": "Tashkent clock time (UTC+5) of the mean overpass. Terra and Aqua no longer keep their orbits: Terra passes earlier and Aqua later every year, so a composite mixes times about two hours apart.",
+  "pattern_spearman_vs_landsat": {
+    "terra_day": 0.6751218047021055,
+    "aqua_day": 0.6395605604511254,
+    "terra_night": -0.08724941508408617,
+    "aqua_night": -0.13587497965832374
+  },
+  "district_rank_spearman_vs_landsat": {
+    "terra_day": 0.7132867132867133,
+    "aqua_day": 0.6153846153846154,
+    "terra_night": -0.013986013986013986,
+    "aqua_night": -0.1398601398601399
+  },
+  "day_night_classes": [
+    {
+      "day_night_class": "hot by day and warm at night",
+      "area_km2": 35.204,
+      "share_of_city": 0.081,
+      "ndvi": 0.175,
+      "bare_soil_index": 0.09,
+      "tree_canopy": 0.075,
+      "building_share": 0.222,
+      "built_volume": 1.503,
+      "road_share": 0.113,
+      "industrial_share": 0.369
+    },
+    {
+      "day_night_class": "hot by day, cools at night",
+      "area_km2": 109.905,
+      "share_of_city": 0.253,
+      "ndvi": 0.187,
+      "bare_soil_index": 0.091,
+      "tree_canopy": 0.068,
+      "building_share": 0.208,
+      "built_volume": 1.161,
+      "road_share": 0.106,
+      "industrial_share": 0.244
+    },
+    {
+      "day_night_class": "warm at night only",
+      "area_km2": 109.905,
+      "share_of_city": 0.253,
+      "ndvi": 0.285,
+      "bare_soil_index": 0.028,
+      "tree_canopy": 0.234,
+      "building_share": 0.2,
+      "built_volume": 1.414,
+      "road_share": 0.168,
+      "industrial_share": 0.127
+    }
+  ],
+  "night_warm_threshold_c": 0.32439327239990234,
+  "priority_top_decile_warm_at_night_share": 0.17805383022774326,
+  "robust_priority_warm_at_night_share": 0.008264462809917356,
+  "hotspot_area_warm_at_night_share": 0.3996990156999918,
+  "hotspot_area_warm_at_night_by_type_share": {
+    "airfield (apron, runways, dry grass)": 0.844,
+    "bare ground / dry field / construction": 0.0,
+    "construction site / brownfield": 0.12,
+    "dense built-up": 0.053,
+    "industrial / commercial / large roofs": 0.429,
+    "mixed": 0.0,
+    "sealed open surface (roads, yards, parking)": 0.742
+  },
+  "caveat": "1 km pixels mix many surfaces; night results describe neighbourhoods, not blocks. MODIS view angles reach 65 degrees, which enlarges and shifts the footprint."
+}

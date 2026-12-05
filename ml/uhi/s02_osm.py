@@ -8,10 +8,13 @@ Yangihayot district, created in November 2020.
 Outputs
     outputs/vectors/districts.geojson   12 polygons, EPSG:4326
     outputs/vectors/city.geojson        their union
-    data/interim/osm/<layer>.parquet    buildings, roads, water, green, industrial, sensitive, reference
+    data/interim/osm/<layer>.parquet    buildings (with height), roads, streets (with names), water, green,
+                                        industrial, sensitive, reference
 """
 from __future__ import annotations
 
+import argparse
+import re
 import warnings
 
 import geopandas as gpd
@@ -34,6 +37,7 @@ ROAD_CLASSES = [
 LAYERS = {
     "buildings": {"building": True},
     "roads": {"highway": ROAD_CLASSES},
+    "streets": {"highway": ROAD_CLASSES + ["pedestrian"]},  # the same lines plus pedestrian streets, with names
     "water": {"natural": ["water"], "waterway": ["river", "canal", "stream", "riverbank", "drain"],
               "landuse": ["reservoir", "basin"]},
     "green": {"leisure": ["park", "garden", "nature_reserve"],
@@ -48,6 +52,32 @@ LAYERS = {
                               "nursing_home", "social_facility"],
                   "highway": ["bus_stop"], "leisure": ["playground"]},
 }
+
+
+# layers that keep a few named tags as columns: {layer: {tag: column}}
+KEEP_TAGS = {
+    "buildings": {"building": "building", "height": "height_tag", "building:levels": "levels_tag"},
+    "streets": {"highway": "highway", "name": "name", "name:en": "name_en", "name:ru": "name_ru",
+                "tunnel": "tunnel", "bridge": "bridge"},
+}
+LEVEL_HEIGHT_M = 3.0
+
+
+def first_number(text) -> float:
+    """'12', '12 m', '4.5', '5;9' -> 12.0, 12.0, 4.5, 5.0; anything else -> NaN."""
+    m = re.search(r"\d+(?:[.,]\d+)?", str(text)) if text is not None else None
+    return float(m.group(0).replace(",", ".")) if m else float("nan")
+
+
+def building_height(height_tag: pd.Series, levels_tag: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Height in metres from OSM tags and where it came from ('osm height', 'osm levels' or 'none')."""
+    h = height_tag.map(first_number)
+    lv = levels_tag.map(first_number)
+    h_ok = h.between(2, 400)
+    lv_ok = lv.between(1, 120)
+    out = h.where(h_ok, (lv * LEVEL_HEIGHT_M).where(lv_ok))
+    source = pd.Series("none", index=h.index).mask(lv_ok, "osm levels").mask(h_ok, "osm height")
+    return out, source
 
 
 def _bbox_geom():
@@ -90,6 +120,18 @@ def extract_layer(name: str, tags: dict) -> gpd.GeoDataFrame:
         for col in ("name", "name:en", "name:ru", "name:uz"):
             gdf[col.replace(":", "_")] = t.map(lambda d, c=col: d.get(c))
         return gdf.drop(columns="tags")
+    if name in KEEP_TAGS:
+        gdf = qosm.convert_pbf_to_geodataframe(
+            PBF, tags_filter=tags, geometry_filter=_bbox_geom(),
+            keep_all_tags=True, explode_tags=False, verbosity_mode="silent",
+        ).reset_index()
+        t = gdf["tags"].map(dict)
+        for tag, col in KEEP_TAGS[name].items():
+            gdf[col] = t.map(lambda d, k=tag: d.get(k))
+        gdf = gdf.drop(columns="tags")
+        if name == "buildings":
+            gdf["height_m"], gdf["height_source"] = building_height(gdf.pop("height_tag"), gdf.pop("levels_tag"))
+        return gdf
     gdf = qosm.convert_pbf_to_geodataframe(
         PBF, tags_filter=tags, geometry_filter=_bbox_geom(),
         keep_all_tags=False, explode_tags=True, verbosity_mode="silent",
@@ -122,9 +164,18 @@ def extract_reference() -> gpd.GeoDataFrame:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--layers", help="comma-separated layer names: extract only these, keep everything else as it is")
+    args, _ = ap.parse_known_args()
     OSM_DIR.mkdir(parents=True, exist_ok=True)
     vec = C.OUT / "vectors"
     vec.mkdir(parents=True, exist_ok=True)
+    if args.layers:
+        for name in args.layers.split(","):
+            gdf = extract_layer(name, LAYERS[name])
+            gdf.to_parquet(OSM_DIR / f"{name}.parquet")
+            print(f"{name}: {len(gdf)} features {gdf.geometry.geom_type.value_counts().to_dict()}")
+        return
 
     districts = extract_districts()
     districts.to_file(vec / "districts.geojson", driver="GeoJSON")

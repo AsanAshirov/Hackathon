@@ -47,7 +47,15 @@ POINT_LAYERS = {  # raster name -> key in the answer
     "anomaly_trend_c_per_decade": "anomaly_trend_c_per_decade",
     "anomaly_change_c": "anomaly_change_since_2013_2017_c",
     "hot_change_class": "hot_change_class",
+    "street_heat_c": "street_level_anomaly_10m_modelled_c",
+    "street_shade": "street_level_shade_share",
+    "street_canopy": "street_level_tree_canopy_share",
+    "afternoon_anomaly_c": "afternoon_anomaly_modis_1km_c",
+    "evening_anomaly_c": "evening_anomaly_modis_1km_c",
+    "night_anomaly_c": "night_anomaly_modis_1km_c",
+    "day_night_class": "day_night_class",
 }
+DAY_NIGHT_CLASS = {0: "neither", 1: "hot by day and warm at night", 2: "hot by day, cools at night", 3: "warm at night only"}
 HOT_CLASS = {0: "not a persistent hotspot", 1: "persistent hot", 2: "persistent very hot"}
 CHANGE_CLASS = {0: "no class", 1: "emerging hotspot", 2: "persistent in both periods", 3: "faded hotspot"}
 
@@ -58,7 +66,11 @@ def _raster(name: str):
     if not path.exists():
         return None
     with rasterio.open(path) as src:
-        return src.read(1), src.transform, src.nodata
+        a = src.read(1)
+        if src.scales[0] != 1:  # scaled integers (the 10 m street-level rasters) -> real values
+            a = np.where(a == src.nodata, np.nan, a.astype("float32") * src.scales[0]).astype("float32")
+            return a, src.transform, None
+        return a, src.transform, src.nodata
 
 
 @lru_cache(maxsize=None)
@@ -103,6 +115,8 @@ def point_profile(lon: float, lat: float) -> dict:
         v["persistent_hotspot_class"] = HOT_CLASS[int(v["persistent_hotspot_class"])]
     if "hot_change_class" in v:
         v["hot_change_class"] = CHANGE_CLASS[int(v["hot_change_class"] or 0)]
+    if "day_night_class" in v:
+        v["day_night_class"] = DAY_NIGHT_CLASS[int(v["day_night_class"] or 0)]
 
     groups = json.loads((C.OUT / "models" / "features.json").read_text())["groups"]
     contrib = {}

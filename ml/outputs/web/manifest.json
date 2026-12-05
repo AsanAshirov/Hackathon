@@ -1941,6 +1941,243 @@
    ]
   },
   {
+   "id": "afternoon_anomaly_c",
+   "title": "Afternoon (about 14:05) LST anomaly, MODIS Aqua, summers 2021-2026",
+   "group": "Day and night",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/afternoon_anomaly_c.png",
+   "geotiff": "../rasters/afternoon_anomaly_c.tif",
+   "legend": [
+    {
+     "value": -6.0,
+     "color": "#053061"
+    },
+    {
+     "value": -4.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -2.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 2.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 4.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 6.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks"
+  },
+  {
+   "id": "evening_anomaly_c",
+   "title": "Evening (about 21:45) LST anomaly, MODIS Terra, summers 2021-2026",
+   "group": "Day and night",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/evening_anomaly_c.png",
+   "geotiff": "../rasters/evening_anomaly_c.tif",
+   "legend": [
+    {
+     "value": -3.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 3.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks"
+  },
+  {
+   "id": "night_anomaly_c",
+   "title": "Night (about 03:00) LST anomaly, MODIS Aqua, summers 2021-2026",
+   "group": "Day and night",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/night_anomaly_c.png",
+   "geotiff": "../rasters/night_anomaly_c.tif",
+   "legend": [
+    {
+     "value": -3.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 3.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks"
+  },
+  {
+   "id": "day_night_class",
+   "title": "Hot by day (Landsat, 11:04) and warm at night (MODIS, about 03:00)",
+   "group": "Day and night",
+   "unit": "class",
+   "type": "categorical",
+   "file": "overlays/day_night_class.png",
+   "geotiff": "../rasters/day_night_class.tif",
+   "legend": [
+    {
+     "value": 1,
+     "label": "Hot by day and warm at night",
+     "color": "#a50026"
+    },
+    {
+     "value": 2,
+     "label": "Hot by day, cools at night",
+     "color": "#fdae61"
+    },
+    {
+     "value": 3,
+     "label": "Warm at night only",
+     "color": "#5e4fa2"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks"
+  },
+  {
+   "id": "street_heat_c",
+   "title": "Street level: modelled 10 m LST anomaly of the space between buildings",
+   "group": "Street level",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/street_heat_c.png",
+   "geotiff": "../rasters/street_heat_c.tif",
+   "legend": [
+    {
+     "value": -8.0,
+     "color": "#30123b"
+    },
+    {
+     "value": -5.333,
+     "color": "#4685fa"
+    },
+    {
+     "value": -2.667,
+     "color": "#1ae4b6"
+    },
+    {
+     "value": 0.0,
+     "color": "#a4fc3c"
+    },
+    {
+     "value": 2.667,
+     "color": "#faba39"
+    },
+    {
+     "value": 5.333,
+     "color": "#e4450a"
+    },
+    {
+     "value": 8.0,
+     "color": "#7a0403"
+    }
+   ],
+   "note": "Modelled from 10 m predictors and tied to the Landsat measurement at 90 m; buildings are cut out",
+   "image_size": [
+    3369,
+    3363
+   ],
+   "resolution_m": 10
+  },
+  {
+   "id": "street_shade",
+   "title": "Street level: share of open ground in shade (15 July, 10:00 / 13:00 / 16:00)",
+   "group": "Street level",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/street_shade.png",
+   "geotiff": "../rasters/street_shade.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffd9"
+    },
+    {
+     "value": 0.167,
+     "color": "#e1f3b2"
+    },
+    {
+     "value": 0.333,
+     "color": "#97d6b9"
+    },
+    {
+     "value": 0.5,
+     "color": "#40b5c4"
+    },
+    {
+     "value": 0.667,
+     "color": "#1f80b8"
+    },
+    {
+     "value": 0.833,
+     "color": "#24419a"
+    },
+    {
+     "value": 1.0,
+     "color": "#081d58"
+    }
+   ],
+   "note": "Geometric shade of trees (1 m canopy heights) and buildings (approximate heights)",
+   "image_size": [
+    3369,
+    3363
+   ],
+   "resolution_m": 10
+  },
+  {
    "id": "ndvi_mean",
    "title": "NDVI (mean of build scenes)",
    "group": "Factors",
@@ -2288,12 +2525,19 @@
    "id": "hotspot_change",
    "file": "../vectors/hotspot_change.geojson",
    "title": "Emerging and faded hotspots since 2013-2017"
+  },
+  {
+   "id": "streets_priority",
+   "file": "../vectors/streets_priority.geojson",
+   "title": "500 street pieces to shade first (hot, sunny, people living along them)"
   }
  ],
  "tables": [
   "archive_by_year.csv",
   "archive_scenes.csv",
+  "day_night_classes.csv",
   "district_anomaly_by_year.csv",
+  "district_day_night.csv",
   "district_rank_spearman.csv",
   "district_stats.csv",
   "district_trends.csv",
@@ -2312,6 +2556,11 @@
   "model_cv.csv",
   "model_summary.json",
   "model_transfer_in_time.csv",
+  "modis_factor_correlation.csv",
+  "modis_overpasses.csv",
+  "modis_pattern_correlation.csv",
+  "modis_summary.json",
+  "modis_vs_landsat.csv",
   "ols_standardised.csv",
   "park_before_after.csv",
   "park_cooling.csv",
@@ -2332,8 +2581,57 @@
   "shap_dependence.json",
   "shap_feature_importance.csv",
   "shap_group_contribution.csv",
+  "street_canopy_response.csv",
+  "street_downscaling_validation.csv",
+  "street_sharpening_slopes.csv",
+  "street_stats_by_district.csv",
+  "street_summary.json",
+  "street_surface_classes.csv",
+  "streets_ranked.csv",
   "technical_check.csv",
   "trend_summary.json",
   "validation_summary.json"
- ]
+ ],
+ "vector_tiles": {
+  "tilejson": "3.0.0",
+  "name": "Tashkent street level",
+  "scheme": "xyz",
+  "format": "pbf",
+  "tiles": [
+   "tiles/{z}/{x}/{y}.pbf"
+  ],
+  "minzoom": 12,
+  "maxzoom": 14,
+  "bounds": [
+   69.1218,
+   41.16355,
+   69.47714,
+   41.4225
+  ],
+  "note": "Not gzipped. Zoom 14 holds every feature; overzoom beyond it. Zooms 12-13 hold larger buildings and main streets.",
+  "vector_layers": [
+   {
+    "id": "buildings",
+    "geometry": "polygon",
+    "fields": {
+     "height_m": "building height in metres (see height_source)",
+     "height_source": "osm height | osm levels | ghsl 100 m mean | default by type",
+     "anomaly_c": "modelled 10 m LST anomaly at the building, deg C vs city median"
+    }
+   },
+   {
+    "id": "streets",
+    "geometry": "line",
+    "fields": {
+     "street": "name (English where OpenStreetMap has one)",
+     "highway": "OpenStreetMap class",
+     "anomaly_c": "modelled 10 m LST anomaly along the piece, deg C vs city median",
+     "heat_class": "cool | mild | warm | hot | very hot",
+     "shade_pct": "share of open ground in shade within ~15 m, %",
+     "canopy_pct": "tree canopy within ~15 m, %",
+     "priority": "shade-first priority 0-100 (absent on roads without pedestrians)"
+    }
+   }
+  ]
+ }
 }
