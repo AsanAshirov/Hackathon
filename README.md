@@ -119,6 +119,10 @@ cd frontend && npm install && cd ..
 .venv/bin/python pipeline/build_dashboard_data.py
 .venv/bin/python -m pytest tests -q
 
+# optional, once: offline copy of the Light / Streets / Dark maps for Tashkent (~65 MB in data/basemap, not committed),
+# so the demo works without internet; without it the dashboard uses the online maps
+.venv/bin/python pipeline/fetch_basemap.py
+
 # demo: one process serves the API and the built frontend
 cd frontend && npm run build && cd ..
 .venv/bin/uvicorn backend.app.main:app --port 8010          # http://localhost:8010

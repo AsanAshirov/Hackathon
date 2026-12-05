@@ -19,3 +19,5 @@ data/rasters/*.npy
 Thumbs.db
 .idea/
 .vscode/
+# offline base map: ~60 MB of third-party tiles, rebuilt by pipeline/fetch_basemap.py
+data/basemap/

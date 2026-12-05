@@ -8,7 +8,12 @@ export type Meta = {
   synthetic: boolean; title: string; city: string;
   bounds: [number, number, number, number];
   raster_bounds: [[number, number], [number, number], [number, number], [number, number]];
-  pixel_m: number; grid_cell_m: number; lst_domain_c: [number, number]; overpass_local_time: string; variable: string;
+  pixel_m: number; grid_cell_m: number; overlays?: { plantable?: string };
+  /** layers served from ml/outputs/web (/ml-web): MODIS 1 km and the modelled 10 m street level */
+  web_layers?: Partial<Record<"street_heat" | "street_shade" | "night" | "evening" | "afternoon" | "day_night", WebLayer>>;
+  street_tiles?: { tiles: string[]; minzoom: number; maxzoom: number };
+  street_level?: { wording: string; limitations: string[]; buildings: number; height_source_share: Record<string, number>; streets_km: number; hot_and_unshaded_km: number };
+  night_overpass?: string | null; lst_domain_c: [number, number]; overpass_local_time: string; variable: string;
   scenes: Scene[]; core_dates: string[]; build_dates: string[]; build_period: string; holdout_date: string; holdout_dates: string[];
   city_stats: { area_km2: number; lst_median_c: number; lst_p90_c: number; green_reference_c: number; hotspot_area_km2: number; hotspot_share: number; hotspot_patches: number; population: number; population_in_hotspots: number };
   hotspot_rule: { anomaly: string; score: string; hot: string; zone: string; grades: Record<string, string> };
@@ -16,6 +21,7 @@ export type Meta = {
 };
 
 export type Action = "act_first" | "survey_non_green" | "monitor" | "low";
+export type WebLayer = { file: string; title: string; unit: string | null; type: string; legend: { value: number; color: string; label?: string }[]; note: string | null; resolution_m: number | null };
 export type CellProps = {
   id: string; district: string; lst: Record<string, number>; lst_core_mean: number; anomaly_urban: number; anomaly_green: number;
   z_core: number; hot_freq: number; persistence: "persistent" | "frequent" | "occasional" | "none";
@@ -24,6 +30,10 @@ export type CellProps = {
   action: Action; action_key: string; action_label: string; action_text: string;
   /** model-implied change of LST (deg C) for +5 / +10 / +20 percentage points of tree canopy */
   wi5: number | null; wi10: number | null; wi20: number | null;
+  /** metres to the nearest canal, river, stream or ariq (OSM); absent in older builds */
+  road_share?: number; water_m?: number | null;
+  /** MODIS night (~03:00) anomaly of the 1 km pixel the cell lies in; information only */
+  night_anomaly?: number | null;
 };
 export type DistrictProps = {
   name: string; area_km2: number; lst_mean: number; lst_median: number; lst_p90: number; anomaly_urban: number; anomaly_green: number;

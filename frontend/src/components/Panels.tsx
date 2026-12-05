@@ -4,7 +4,9 @@ import { rasterUrl } from "../lib/data";
 import { ACTION_COLORS, ACTION_LABELS, TEMP_SEQ, fmt, lstColor, rampColor } from "../lib/colors";
 import { Badge, Note, Section, Stat } from "./ui";
 
-export type Tab = "overview" | "districts" | "drivers" | "priority" | "validation" | "method";
+export type EvidenceTab = "overview" | "districts" | "drivers" | "priority" | "validation" | "method";
+/** Rail entries: the evidence panels in this file plus the three task panels (PlannerPanel, TaskPanels). */
+export type Tab = EvidenceTab | "plant" | "heatwave" | "plot";
 export const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" }, { id: "districts", label: "Districts" }, { id: "drivers", label: "Drivers" },
   { id: "priority", label: "Priority" }, { id: "validation", label: "Validation" }, { id: "method", label: "Method" },
@@ -266,4 +268,4 @@ export function Method({ b }: P) {
   );
 }
 
-export const PANELS: Record<Tab, (p: P) => React.ReactElement> = { overview: Overview, districts: Districts, drivers: Drivers, priority: Priority, validation: Validation, method: Method };
+export const PANELS: Record<EvidenceTab, (p: P) => React.ReactElement> = { overview: Overview, districts: Districts, drivers: Drivers, priority: Priority, validation: Validation, method: Method };

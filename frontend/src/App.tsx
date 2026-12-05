@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
-import MapView, { BASEMAPS, MODE_LABELS, S2_YEARS, type Basemap, type LayerVis, type Mode, type Side, type Tool } from "./components/MapView";
+import MapView, { BASEMAPS, MODE_LABELS, S2_YEARS, setImageryMuted, useImageryMuted, type Basemap, type LayerVis, type Mode, type Side, type Tool } from "./components/MapView";
 import HotspotInspector, { useRankedHotspots, type RankedHotspot } from "./components/HotspotInspector";
 import DistrictDrawer from "./components/DistrictDrawer";
 import AreaPanel from "./components/AreaPanel";
-import { PANELS, TABS, type Tab } from "./components/Panels";
+import { type Tab } from "./components/Panels";
+import Sidebar from "./components/Sidebar";
 import { Legend } from "./components/ui";
 import { getHealth, loadBundle, type Bundle, type Health } from "./lib/data";
 import { districtRing, type Selection } from "./lib/area";
@@ -26,7 +27,9 @@ export default function App() {
   const [err, setErr] = useState<string | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
   const [tab, setTab] = useState<Tab>("overview");
+  const [panelOpen, setPanelOpen] = useState(true);
   const [mode, setMode] = useState<Mode>("lst");
+  const muted = useImageryMuted();
   const [date, setDate] = useState<string>("");
   const [swipe, setSwipe] = useState<Side | null>(null);
   const [inspect, setInspect] = useState<string | null>(null);
@@ -67,10 +70,13 @@ export default function App() {
   };
   const compareDistrict = (name: string) => { const r = districtRing(b, name); if (r) addSelection(r, "district", name); };
 
-  const Panel = PANELS[tab];
   const dates = b.meta.scenes.map((s) => s.date);
   const first = dates[0], latest = b.meta.core_dates[b.meta.core_dates.length - 1];
-  const modes = MODES.concat(b.meta.scenes.some((s) => s.rgb) ? [{ id: "rgb", label: "Landsat RGB" }] : []);
+  const modes = MODES.concat(
+    b.meta.web_layers?.night ? [{ id: "night", label: "Night" }] : [],
+    b.meta.web_layers?.street_heat ? [{ id: "street", label: "Street 10 m" }] : [],
+    b.meta.scenes.some((s) => s.rgb) ? [{ id: "rgb", label: "Landsat RGB" }] : [],
+  );
   const PRESETS: { label: string; left: Side; right: Side }[] = [
     { label: "Imagery ⇆ Heat", left: { basemap: "satellite", mode: "none", date }, right: { basemap: "satellite", mode: "lst", date } },
     { label: `Heat ${first.slice(0, 4)} ⇆ ${latest.slice(0, 4)}`, left: { basemap: "light", mode: "lst", date: first }, right: { basemap: "light", mode: "lst", date: latest } },
@@ -94,6 +100,11 @@ export default function App() {
             {S2_YEARS.map((y) => <option key={y} value={`s2_${y}`}>{y}</option>)}
           </select>
         )}
+        {(kind === "s2" || kind === "satellite") && (
+          <label className="inline-flex shrink-0 items-center gap-1 text-[12px]" title="Grey and lighten the photo so the heat colours stand out">
+            <input type="checkbox" checked={muted} onChange={(e) => setImageryMuted(e.target.checked)} />Muted
+          </label>
+        )}
       </>
     );
   };
@@ -112,27 +123,9 @@ export default function App() {
 
   return (
     <div className="flex h-full bg-ink-50 text-ink-900">
-      {/* sidebar */}
-      <aside className="z-20 flex w-[392px] shrink-0 flex-col border-r border-ink-200 bg-ink-50">
-        <header className="border-b border-ink-200 px-5 pb-3 pt-4">
-          <div className="flex items-center gap-2">
-            <div className="size-6 rounded-md" style={{ background: "conic-gradient(from 200deg, #fae892, #dd744f, #7f3b34, #fae892)" }} />
-            <h1 className="text-[15px] font-semibold tracking-tight">Tashkent Heat Atlas</h1>
-            {b.meta.synthetic && <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-semibold text-amber-900 ring-1 ring-amber-300" title="Placeholder data until the analysis pipeline delivers">SYNTHETIC DATA</span>}
-          </div>
-          <p className="mt-1 text-[12px] text-ink-500">Land surface temperature from Landsat 8/9 — where the city's surfaces overheat, and why.</p>
-          <nav className="mt-3 flex flex-wrap gap-1">
-            {TABS.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={btn(tab === t.id)}>{t.label}</button>)}
-          </nav>
-        </header>
-        <div className="flex-1 overflow-y-auto px-5 py-4">
-          <Panel b={b} date={date} selected={selected} onSelect={select} onFlyTo={flyTo} />
-        </div>
-        <footer className="flex items-center gap-2 border-t border-ink-200 px-5 py-2 text-[10.5px] text-ink-500">
-          <span className={`size-1.5 rounded-full ${b.backend ? "bg-emerald-500" : "bg-amber-500"}`} />
-          {b.backend ? "API connected" : "Static mode (API offline)"} · model: {health?.model.name ?? health?.model.kind ?? "precomputed"}
-        </footer>
-      </aside>
+      <Sidebar b={b} health={health} tab={tab} onTab={setTab} open={panelOpen} onOpen={setPanelOpen}
+               date={date} selected={selected} onSelect={select} onFlyTo={flyTo}
+               tool={tool} onTool={setTool} selections={selections} onCompareDistrict={compareDistrict} onClearSelections={() => setSelections([])} />
 
       {/* map */}
       <main className="relative flex-1">
@@ -224,7 +217,7 @@ export default function App() {
           </div>
         )}
 
-        <div className="absolute bottom-24 left-3 z-10"><Legend meta={b.meta} date={date} mode={mode} /></div>
+        <div className="absolute bottom-24 left-3 z-10"><Legend meta={b.meta} date={date} mode={mode} is3D={is3D} /></div>
 
         {/* right panel: district profile wins, otherwise area comparison */}
         {(inspect || selected || selections.length > 0) && (

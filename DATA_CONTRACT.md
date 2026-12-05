@@ -27,6 +27,9 @@ temperature. Coordinates are WGS84 (EPSG:4326) lon/lat. Dates are `YYYY-MM-DD`.
 | `whatif.json` | tree-canopy scenario curves per district | `tables/scenario_canopy.json` | what-if (also when the API is off) |
 | `validation.json` | stability, hold-out scenes, reference zones, checks | `hot_mask_jaccard.csv`, `district_rank_spearman.csv`, `holdout_metrics.csv`, `validation_summary.json` | Validation tab |
 | `reference_zones.geojson` | the brief's reference zones (one point inside each) | `vectors/reference_zones.geojson` | map markers |
+| `sites.geojson` | 1,924 schools, kindergartens, hospitals, clinics, playgrounds, care homes | `vectors/sensitive_sites.geojson` | Plant and Heatwave tasks |
+| `grid90.json` | 52,631 model cells of 90 m (columns) with residents, land cover, canopy scenarios, distance to water | 30 m rasters (3 x 3 blocks), `pipeline/sources/waterways.geojson` | Plant task at 90 m |
+| `rasters/plantable.png` | 30 m open ground: not building, road, canopy or water, NDVI 0-0.3 | `bldg_frac, road_frac, canopy_frac, ndvi_mean` | Plant task, inside planned cells |
 
 ## `meta.json`
 ```jsonc
@@ -99,6 +102,25 @@ anomaly_green, max_anomaly, surface, districts[], persistence, hot_freq, heat_lo
 city median), `population, ndvi, canopy, priority` (mean score of the 300 m cells it covers), `status`
 (`ACT FIRST` / `REQUIRES SURVEY` / `MONITOR`, from the `action` of those cells), `action_text, lon, lat`
 
+## `sites.geojson` (one Point per site)
+`id` (OSM id), `kind` (`school`, `kindergarten`, `hospital`, `clinic`, `playground`, `college`, `university`,
+`nursing_home`, `social_facility`), `name` (OSM name, may be null), `district`, `cell` (id of the 300 m cell of
+`grid.geojson` that contains the site, null outside the grid), `cell90` (id of its 90 m cell in `grid90.json`),
+`anomaly_c`, `hot_freq`, `canopy` (100 m surroundings, from the pipeline), `rank_in_kind` (1 = hottest of its kind).
+`grid.geojson` cells also carry `water_m`: metres from the cell to the nearest canal, river, stream or ariq.
+
+## `grid90.json` (columns of equal length `n`)
+The lattice the ML model works on: 3 x 3 pixels of the 30 m grid, cells at least half inside the city.
+`row, col` (cell id `n<row:03>_<col:03>`), `lon, lat` (centre), `district` (index into `districts`), `population`
+(sum of `pop_per_cell`), `canopy, building, road` (shares), `anomaly` (mean LST anomaly, deg C), `lst` (core-summer
+mean LST), `wi5, wi10, wi20` (the model's canopy scenarios, deg C), `water_m` (metres to the nearest waterway, -1 =
+no data). Waterways come from OpenStreetMap through `pipeline/fetch_waterways.py` (run once; the file is kept).
+
+## `rasters/plantable.png`
+Same footprint as the LST PNGs (`meta.raster_bounds`, Web Mercator). Green where a 30 m pixel is in the city, at least
+half open ground (1 - building - road - canopy), NDVI 0-0.3 (bare or sparsely grown) and not on a mapped waterway;
+more opaque = more open ground. The map draws it only inside the cells of the current plan. Path in `meta.overlays.plantable`.
+
 ## `drivers.json`
 ```jsonc
 {"source": "...", "unit": "90 m cells", "n": 52631, "n_features": 51, "target": "...",
@@ -136,3 +158,14 @@ city median), `population, ndvi, canopy, priority` (mean score of the 300 m cell
 cell's surroundings and needs the pipeline's 30 m input layers, so the pipeline publishes its re-predictions
 and the API interpolates between them (`backend/app/model_adapter.py`). Districts answer from `whatif.json`
 (with `interval_c` and `trees`), cell sets from the `wi*` properties of `grid.geojson`.
+
+## Layers served from ml/outputs/web (`/ml-web`)
+
+The backend mounts `ml/outputs/web` at `/ml-web`; `build_dashboard_data.py` records the layers in `meta.json` but does not copy them into `data/` (too large).
+
+- `meta.web_layers.{street_heat, street_shade, night, evening, afternoon, day_night}`: `file`, `title`, `unit`, `type`, `legend` (`{value, color, label?}` stops), `note`, `resolution_m`. Every PNG covers `meta.raster_bounds`.
+- `file` is a `/ml-web/...` URL, except `street_heat`: `rasters/street_heat.png` in `data/`, the 10 m street heat re-rendered by the bridge in the dashboard's anomaly colours (−8…+8 °C, as the Anomaly legend) on the 30 m Web-Mercator grid made three times finer (3369 × 3363 px).
+- `meta.street_tiles`: `{tiles: ["/ml-web/tiles/{z}/{x}/{y}.pbf"], minzoom: 12, maxzoom: 14}`. Layers `buildings` (`height_m`, `height_source`, `anomaly_c`) and `streets` (`street`, `highway`, `anomaly_c`, `heat_class`, `shade_pct`, `canopy_pct`, `priority`); see `docs/data_contract.md`.
+- `meta.street_level`: wording, limitations, building count, `height_source_share`, `streets_km`, `hot_and_unshaded_km`.
+- `meta.night_overpass`: local time of the MODIS night overpass.
+- `grid.geojson` cells carry `night_anomaly` (°C vs city median, MODIS ~03:00, 1 km pixel; shown on hover, not used in the priority).

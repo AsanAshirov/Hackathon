@@ -259,5 +259,253 @@
   "Districts, buildings, roads (c) OpenStreetMap contributors, ODbL",
   "ESA WorldCover 2021, GHSL, Meta/WRI canopy height, Copernicus DEM"
  ],
- "source": "ml/outputs (ml/uhi pipeline), converted by pipeline/build_dashboard_data.py"
+ "source": "ml/outputs (ml/uhi pipeline), converted by pipeline/build_dashboard_data.py",
+ "overlays": {
+  "plantable": "rasters/plantable.png"
+ },
+ "web_layers": {
+  "street_heat": {
+   "file": "rasters/street_heat.png",
+   "title": "Street level: modelled 10 m LST anomaly of the space between buildings",
+   "unit": "deg C",
+   "type": "continuous",
+   "legend": [
+    {
+     "value": -8.0,
+     "color": "#053061"
+    },
+    {
+     "value": -5.333,
+     "color": "#4393c3"
+    },
+    {
+     "value": -2.667,
+     "color": "#d1e5f0"
+    },
+    {
+     "value": 0.0,
+     "color": "#f8f8f7"
+    },
+    {
+     "value": 2.667,
+     "color": "#fddbc7"
+    },
+    {
+     "value": 5.333,
+     "color": "#d6604d"
+    },
+    {
+     "value": 8.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "Modelled from 10 m predictors and tied to the Landsat measurement at 90 m; buildings are cut out",
+   "resolution_m": 10
+  },
+  "street_shade": {
+   "file": "/ml-web/overlays/street_shade.png",
+   "title": "Street level: share of open ground in shade (15 July, 10:00 / 13:00 / 16:00)",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffd9"
+    },
+    {
+     "value": 0.167,
+     "color": "#e1f3b2"
+    },
+    {
+     "value": 0.333,
+     "color": "#97d6b9"
+    },
+    {
+     "value": 0.5,
+     "color": "#40b5c4"
+    },
+    {
+     "value": 0.667,
+     "color": "#1f80b8"
+    },
+    {
+     "value": 0.833,
+     "color": "#24419a"
+    },
+    {
+     "value": 1.0,
+     "color": "#081d58"
+    }
+   ],
+   "note": "Geometric shade of trees (1 m canopy heights) and buildings (approximate heights)",
+   "resolution_m": 10
+  },
+  "night": {
+   "file": "/ml-web/overlays/night_anomaly_c.png",
+   "title": "Night (about 03:00) LST anomaly, MODIS Aqua, summers 2021-2026",
+   "unit": "deg C",
+   "type": "continuous",
+   "legend": [
+    {
+     "value": -3.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 3.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks",
+   "resolution_m": null
+  },
+  "evening": {
+   "file": "/ml-web/overlays/evening_anomaly_c.png",
+   "title": "Evening (about 21:45) LST anomaly, MODIS Terra, summers 2021-2026",
+   "unit": "deg C",
+   "type": "continuous",
+   "legend": [
+    {
+     "value": -3.0,
+     "color": "#053061"
+    },
+    {
+     "value": -2.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -1.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 1.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 2.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 3.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks",
+   "resolution_m": null
+  },
+  "afternoon": {
+   "file": "/ml-web/overlays/afternoon_anomaly_c.png",
+   "title": "Afternoon (about 14:05) LST anomaly, MODIS Aqua, summers 2021-2026",
+   "unit": "deg C",
+   "type": "continuous",
+   "legend": [
+    {
+     "value": -6.0,
+     "color": "#053061"
+    },
+    {
+     "value": -4.0,
+     "color": "#3783bb"
+    },
+    {
+     "value": -2.0,
+     "color": "#a7d0e4"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7f6f6"
+    },
+    {
+     "value": 2.0,
+     "color": "#f7b799"
+    },
+    {
+     "value": 4.0,
+     "color": "#c94741"
+    },
+    {
+     "value": 6.0,
+     "color": "#67001f"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks",
+   "resolution_m": null
+  },
+  "day_night": {
+   "file": "/ml-web/overlays/day_night_class.png",
+   "title": "Hot by day (Landsat, 11:04) and warm at night (MODIS, about 03:00)",
+   "unit": "class",
+   "type": "categorical",
+   "legend": [
+    {
+     "value": 1,
+     "label": "Hot by day and warm at night",
+     "color": "#a50026"
+    },
+    {
+     "value": 2,
+     "label": "Hot by day, cools at night",
+     "color": "#fdae61"
+    },
+    {
+     "value": 3,
+     "label": "Warm at night only",
+     "color": "#5e4fa2"
+    }
+   ],
+   "note": "MODIS 1 km pixels: describes neighbourhoods, not blocks",
+   "resolution_m": null
+  }
+ },
+ "street_tiles": {
+  "tiles": [
+   "/ml-web/tiles/{z}/{x}/{y}.pbf"
+  ],
+  "minzoom": 12,
+  "maxzoom": 14
+ },
+ "street_level": {
+  "wording": "modelled from 10 m predictors and constrained to the Landsat measurement at 90 m; not a measurement",
+  "limitations": [
+   "The 10 m values are modelled. No thermal sensor finer than Landsat (100 m) exists to check them against.",
+   "The method is checked one scale step up, where the truth is known; applying it to a further ninefold step is an extrapolation.",
+   "The slopes are fitted on Landsat data that are themselves smoothed by a 100 m sensor: contrasts at 10 m are understated.",
+   "Only 10% of buildings have a height in OpenStreetMap; the rest use the GHSL 100 m mean or a default, so building shadows are approximate. Tree shade comes from 1 m data.",
+   "Shade is geometric (sun position, heights) for a clear 15 July; it is not thermal comfort (no wind, humidity or radiation balance).",
+   "Sentinel-2 is a 2026 summer composite, the Landsat anomaly a 2021-2026 mean: places rebuilt in between are inconsistent."
+  ],
+  "buildings": 257067,
+  "height_source_share": {
+   "ghsl 100 m mean": 0.7726,
+   "default by type": 0.1294,
+   "osm levels": 0.0921,
+   "osm height": 0.0059
+  },
+  "streets_km": 7670.0,
+  "hot_and_unshaded_km": 348.0
+ },
+ "night_overpass": "03:00 (UTC+5)"
 }

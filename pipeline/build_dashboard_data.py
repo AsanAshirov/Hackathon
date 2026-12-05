@@ -14,7 +14,10 @@ This script only reshapes those files into what the frontend reads (see DATA_CON
     whatif.json                   tree-canopy scenarios per district (model-implied association)
     validation.json               stability, hold-out scenes, reference zones, technical checks
     reference_zones.geojson       reference zones of the brief (centroids)
-    meta.json                     scenes, colour domain, city statistics, rule texts
+    sites.geojson                 schools, kindergartens, hospitals, clinics, playgrounds, each with its 300 m and 90 m cell
+    grid90.json                   90 m model cells for the tree planner (columns), with distance to water
+    rasters/plantable.png         30 m open ground that is not building, road, canopy or water
+    meta.json                    scenes, colour domain, city statistics, rule texts
 
 Needs numpy, pillow, shapely and rasterio (requirements.txt). Runs in about 10 seconds.
 """
@@ -24,6 +27,7 @@ import argparse
 import csv
 import json
 import re
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -243,6 +247,7 @@ def main() -> None:
             "robust": bool(p["robust_priority"]), "action": action, "action_key": p["action_key"],
             "action_label": ACTION_SHORT.get(p["action_key"], p["action_key"]), "action_text": p["action"],
             **{f"wi{s}": num(cz[f"wi{s}"][i], 3) for s in SCENARIO_STEPS},
+            "night_anomaly": num(p.get("night_anomaly_c")),  # MODIS ~03:00, 1 km pixel the cell lies in (information only)
         }
         grid_feats.append({"type": "Feature", "properties": props, "geometry": round_coords(f["geometry"])})
     assert len({f["properties"]["id"] for f in grid_feats}) == n, "cell ids are not unique"
@@ -469,6 +474,123 @@ def main() -> None:
         "source": "ml/outputs (ml/uhi pipeline), converted by pipeline/build_dashboard_data.py",
     }
 
+    # ------------------------------------------------------------------ tree planner inputs: water, 90 m cells, plantable ground
+    # Distance to the nearest canal, river, stream or ariq for irrigation (OSM, pipeline/fetch_waterways.py).
+    from shapely import STRtree
+    from shapely.geometry import box
+    ww_path = ROOT / "pipeline" / "sources" / "waterways.geojson"
+    ww = json.loads(ww_path.read_text(encoding="utf-8"))["features"] if ww_path.exists() else []
+    ww_geoms = [shape(O.to_grid(f["geometry"])) for f in ww]
+    ww_tree = STRtree(ww_geoms) if ww_geoms else None
+
+    def water_dist(geoms: list) -> np.ndarray:
+        """Metres from each geometry (grid CRS) to the nearest waterway; 0 where one crosses it; NaN without data."""
+        out = np.full(len(geoms), np.nan)
+        if ww_tree is not None and geoms:
+            (src, _), dist = ww_tree.query_nearest(geoms, return_distance=True, all_matches=False)
+            out[src] = dist
+        return out
+
+    w300 = water_dist([shape(O.to_grid(g["geometry"])) for g in grid_feats])
+    for g, d in zip(grid_feats, w300):
+        g["properties"]["water_m"] = int(round(d)) if np.isfinite(d) else None
+
+    # 90 m cells: the lattice the ML model and its canopy scenarios work on (3 x 3 pixels of the 30 m grid)
+    H3, W3 = O.shape[0] // 3, O.shape[1] // 3
+    left_m, top_m, px_m = O.bounds.left, O.bounds.top, O.transform.a
+
+    def blk(a: np.ndarray, how: str = "mean") -> np.ndarray:
+        b = a[:H3 * 3, :W3 * 3].astype("float64").reshape(H3, 3, W3, 3)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)  # all-NaN blocks outside the city
+            return np.nansum(b, axis=(1, 3)) if how == "sum" else np.nanmean(b, axis=(1, 3))
+
+    zero = lambda name: np.nan_to_num(O.raster(name))  # noqa: E731
+    c90 = {"city": blk(city.astype("float32")), "pop": blk(zero("pop_per_cell"), "sum"), "canopy": blk(zero("canopy_frac")),
+           "bldg": blk(zero("bldg_frac")), "road": blk(zero("road_frac")), "anomaly": blk(O.raster("mean_anomaly_c")),
+           "lst": blk(core_mean), **{f"wi{s}": blk(O.raster(f"scenario_canopy_plus{s}_delta_c")) for s in SCENARIO_STEPS}}
+    d90 = dlab[1:H3 * 3:3, 1:W3 * 3:3]  # district of each cell's centre pixel
+    keep = (c90["city"] >= 0.5) & np.isfinite(c90["wi5"]) & (d90 > 0)
+    rr, cc = np.nonzero(keep)
+    xs, ys = left_m + (cc * 3 + 1.5) * px_m, top_m - (rr * 3 + 1.5) * px_m
+    lons, lats = transform(O.crs, "EPSG:4326", xs.tolist(), ys.tolist())
+    half = 1.5 * px_m
+    w90 = water_dist([box(x - half, y - half, x + half, y + half) for x, y in zip(xs, ys)])
+    r_ = lambda k, nd: [round(float(v), nd) for v in c90[k][rr, cc]]  # noqa: E731
+    grid90 = {
+        "cell_m": 90, "n": int(len(rr)), "districts": [f["properties"]["name"] for f in dfeats],
+        "note": "columns of equal length; cell id = n<row>_<col> on the 90 m lattice of the 30 m UTM grid; water_m -1 = no data",
+        "row": rr.tolist(), "col": cc.tolist(), "lon": [round(v, 5) for v in lons], "lat": [round(v, 5) for v in lats],
+        "district": (d90[rr, cc] - 1).tolist(), "population": r_("pop", 1), "canopy": r_("canopy", 3),
+        "building": r_("bldg", 3), "road": r_("road", 3), "anomaly": r_("anomaly", 2), "lst": r_("lst", 1),
+        **{f"wi{s}": r_(f"wi{s}", 3) for s in SCENARIO_STEPS},
+        "water_m": [int(round(v)) if np.isfinite(v) else -1 for v in w90],
+    }
+
+    # 30 m plantable ground: bare or sparsely vegetated open ground in the city (not building, road, tree canopy or
+    # water, NDVI 0-0.3), the surface the driver model finds hottest; lawns and irrigated fields are left out
+    WATER_HALF_WIDTH = {"river": 15, "canal": 5, "stream": 2, "ditch": 1.5, "drain": 1.5}  # as ml/uhi/s03_layers.py
+    wmask = features.rasterize([(g.buffer(WATER_HALF_WIDTH.get(f["properties"]["waterway"], 2)), 1) for g, f in zip(ww_geoms, ww)],
+                               out_shape=O.shape, transform=O.transform, fill=0, dtype="uint8") > 0 if ww_geoms else np.zeros(O.shape, bool)
+    open_ground = np.clip(1 - zero("bldg_frac") - zero("road_frac") - zero("canopy_frac"), 0, 1)
+    plantable = city & ~wmask & (open_ground >= 0.5) & (np.abs(np.nan_to_num(O.raster("ndvi_mean"), nan=-1) - 0.15) < 0.15)  # NDVI 0-0.3
+    pweb = to_web(np.where(plantable, open_ground, np.nan).astype("float32"))
+    rgba = np.zeros((H, W, 4), np.uint8)
+    rgba[..., :3] = (47, 143, 78)  # vegetation green, as the canopy what-if
+    rgba[..., 3] = np.where(np.isfinite(pweb), (110 + 100 * (np.nan_to_num(pweb) - 0.5) / 0.5).clip(110, 210), 0).astype(np.uint8)
+    Image.fromarray(rgba, "RGBA").save(OUT / "rasters" / "plantable.png", optimize=True)
+    meta["overlays"] = {"plantable": "rasters/plantable.png"}
+
+    # ------------------------------------------------------------------ layers served straight from ml/outputs/web
+    # (the backend mounts that folder at /ml-web): MODIS afternoon / evening / night anomalies (1 km), the modelled
+    # 10 m street-level heat and shade, and the vector tiles of buildings and street pieces. Too large to copy into data/.
+    web = json.loads((args.ml / "web" / "manifest.json").read_text(encoding="utf-8"))
+    web_layers = {}
+    for key, lid in (("street_heat", "street_heat_c"), ("street_shade", "street_shade"), ("night", "night_anomaly_c"),
+                     ("evening", "evening_anomaly_c"), ("afternoon", "afternoon_anomaly_c"), ("day_night", "day_night_class")):
+        l = next((x for x in web["layers"] if x["id"] == lid), None)
+        if l and (args.ml / "web" / l["file"]).exists():
+            web_layers[key] = {"file": "/ml-web/" + l["file"], "title": l["title"], "unit": l.get("unit"), "type": l["type"],
+                               "legend": l["legend"], "note": l.get("note"), "resolution_m": l.get("resolution_m")}
+    # the street-level heat again, in the dashboard's own anomaly colours (the ML overlay uses a rainbow ramp that
+    # clashes with every other layer): same Web-Mercator grid as the 30 m rasters, three times finer
+    sh_path = args.ml / "rasters" / "street_heat_c.tif"
+    if "street_heat" in web_layers and sh_path.exists():
+        with rasterio.open(sh_path) as src:
+            raw = src.read(1)
+            sh = np.where(raw == src.nodata, np.nan, raw * src.scales[0] + src.offsets[0]).astype("float32")
+            tr10 = rasterio.Affine(tr.a / 3, 0, tr.c, 0, tr.e / 3, tr.f)
+            web10 = np.full((H * 3, W * 3), np.nan, "float32")
+            reproject(sh, web10, src_transform=src.transform, src_crs=src.crs, src_nodata=np.nan,
+                      dst_transform=tr10, dst_crs="EPSG:3857", dst_nodata=np.nan, resampling=Resampling.nearest)
+        stops = np.array([[0x05, 0x30, 0x61], [0x43, 0x93, 0xc3], [0xd1, 0xe5, 0xf0], [0xf8, 0xf8, 0xf7],
+                          [0xfd, 0xdb, 0xc7], [0xd6, 0x60, 0x4d], [0x67, 0x00, 0x1f]], float)  # = MODE_LEGEND.anomaly
+        t = np.clip((np.nan_to_num(web10, nan=0) + 8) / 16, 0, 1) * (len(stops) - 1)
+        k = np.minimum(t.astype(int), len(stops) - 2)
+        f = (t - k)[..., None]
+        rgba = np.zeros((H * 3, W * 3, 4), np.uint8)
+        rgba[..., :3] = np.round(stops[k] * (1 - f) + stops[k + 1] * f)
+        rgba[..., 3] = np.where(np.isfinite(web10), 255, 0)
+        Image.fromarray(rgba, "RGBA").save(OUT / "rasters" / "street_heat.png", optimize=True)
+        web_layers["street_heat"]["file"] = "rasters/street_heat.png"
+        web_layers["street_heat"]["legend"] = [{"value": v, "color": "#%02x%02x%02x" % tuple(int(x) for x in c)}
+                                               for v, c in zip(np.linspace(-8, 8, len(stops)).round(3).tolist(), stops)]
+    meta["web_layers"] = web_layers
+    vt = web.get("vector_tiles")
+    if vt and (args.ml / "web" / "tiles").exists():
+        meta["street_tiles"] = {"tiles": ["/ml-web/" + t for t in vt["tiles"]], "minzoom": vt["minzoom"], "maxzoom": vt["maxzoom"]}
+    st = summary.get("street_level")
+    if st:
+        meta["street_level"] = {
+            "wording": st["wording"], "limitations": st["limitations"], "buildings": st["buildings"]["count"],
+            "height_source_share": st["buildings"]["height_source_share"], "streets_km": num(st["streets"]["length_km"], 0),
+            "hot_and_unshaded_km": num(st["streets"]["hot_and_unshaded_km"], 0),
+        }
+    dn = summary.get("day_and_night")
+    if dn:
+        meta["night_overpass"] = next((f"{o['local_time']} (UTC+5)" for o in dn["overpasses"] if o["overpass"] == "aqua_night"), None)
+    print(f"  planner: {len(ww)} waterways, {grid90['n']} cells of 90 m, plantable ground {plantable.sum() * px_m ** 2 / 1e6:.1f} km2")
+
     # ------------------------------------------------------------------ write
     def dump(name: str, obj, **kw) -> None:
         (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False, **kw), encoding="utf-8")
@@ -481,6 +603,28 @@ def main() -> None:
     dump("drivers.json", drivers, indent=1)
     dump("whatif.json", whatif, indent=1)
     dump("validation.json", validation, indent=1)
+    dump("grid90.json", grid90, separators=(",", ":"))
+
+    # ------------------------------------------------------------------ sensitive sites (planner, map)
+    # schools, kindergartens, hospitals, clinics, playgrounds, care homes; each tagged with its 300 m cell
+    from shapely import STRtree
+    from shapely.geometry import Point
+    cell_geoms = [shape(f["geometry"]) for f in grid_feats]
+    tree = STRtree(cell_geoms)
+    sites = []
+    for f in O.vector("sensitive_sites"):
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"][:2]
+        hit = [i for i in tree.query(Point(lon, lat)) if cell_geoms[i].covers(Point(lon, lat))]
+        sites.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}, "properties": {
+            "id": p["feature_id"], "kind": p["kind"],
+            "name": p.get("name_en") or p.get("name") or p.get("name_ru") or p.get("name_uz") or None,
+            "district": p["district"], "cell": grid_feats[hit[0]]["properties"]["id"] if hit else None,
+            "cell90": (lambda x, y: f"n{int((top_m - y) // (3 * px_m)):03d}_{int((x - left_m) // (3 * px_m)):03d}")(*[v[0] for v in transform("EPSG:4326", O.crs, [lon], [lat])]),
+            "anomaly_c": num(p["anomaly_100m_c"]), "hot_freq": num(p["hot_frequency_100m"]),
+            "canopy": num(p["canopy_share_100m"], 3), "rank_in_kind": p["rank_in_kind"],
+        }})
+    dump("sites.geojson", fc(sites), separators=(",", ":"))
 
     acts = {a: actions.count(a) for a in ("act_first", "survey_non_green", "monitor", "low")}
     print(f"\n{len(scenes)} scenes, raster {W} x {H} px, {n} cells {acts}, {len(districts)} districts, {nh} hotspots, "

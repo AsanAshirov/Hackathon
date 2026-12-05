@@ -239,6 +239,27 @@ def reload_data():
 
 
 # ------------------------------------------------------------------ static
+# Offline base map (pipeline/fetch_basemap.py): styles, fonts, icons and the vector tiles of the Tashkent area.
+# A tile outside the saved area is answered empty (204), which MapLibre draws as blank instead of logging an error.
+BASEMAP_DIR = (DATA_DIR / "basemap").resolve()
+from fastapi import Response  # noqa: E402
+
+
+@app.get("/basemap/{path:path}", include_in_schema=False)
+def basemap(path: str):
+    f = (BASEMAP_DIR / path).resolve()
+    if BASEMAP_DIR in f.parents and f.is_file():
+        media = {".pbf": "application/x-protobuf", ".png": "image/png", ".json": "application/json"}.get(f.suffix)
+        return FileResponse(f, media_type=media, headers={"Cache-Control": "public, max-age=86400"})
+    if path.startswith(("tiles/", "ne2/")):
+        return Response(status_code=204)
+    raise HTTPException(404, "not in the offline base map; run pipeline/fetch_basemap.py")
+
+
 app.mount("/data", StaticFiles(directory=DATA_DIR), name="data")
+# MODIS and street-level layers and the building / street vector tiles, read straight from the ML outputs
+ML_WEB_DIR = Path(os.environ.get("ML_WEB_DIR", ROOT / "ml" / "outputs" / "web"))
+if ML_WEB_DIR.exists():
+    app.mount("/ml-web", StaticFiles(directory=ML_WEB_DIR), name="ml-web")
 if DIST_DIR.exists():
     app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="frontend")

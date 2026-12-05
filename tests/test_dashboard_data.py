@@ -131,3 +131,37 @@ def test_what_if_returns_the_scenario_numbers(grid):
     assert api.post("/api/predict", json={"district": "Sergeli", "canopy_pp": 25}).status_code == 422
     assert api.post("/api/predict", json={"district": "Atlantis", "canopy_pp": 5}).status_code == 404
     assert api.post("/api/predict", json={"cell_ids": ["nope"], "canopy_pp": 5}).status_code == 400
+
+
+def test_sensitive_sites_sit_in_grid_cells(grid):
+    sites = [f["properties"] for f in load(DATA / "sites.geojson")["features"]]
+    ml = load(ML / "vectors" / "sensitive_sites.geojson")["features"]
+    assert len(sites) == len(ml)
+    ids = {c["id"] for c in grid}
+    tagged = [s for s in sites if s["cell"]]
+    assert len(tagged) >= 0.99 * len(sites)
+    assert all(s["cell"] in ids for s in tagged)
+    by_id = {f["properties"]["feature_id"]: f["properties"] for f in ml}
+    for s in sites[:50]:
+        assert s["anomaly_c"] == pytest.approx(by_id[s["id"]]["anomaly_100m_c"], abs=0.01)
+
+
+def test_grid90_matches_the_model_cells(grid):
+    g = load(DATA / "grid90.json")
+    n = g["n"]
+    assert n > 40_000 and all(len(g[k]) == n for k in ("row", "col", "lon", "lat", "district", "population", "wi5", "wi10", "wi20", "water_m"))
+    # residents: the 90 m cells hold (almost) everyone the 300 m cells hold
+    assert sum(g["population"]) == pytest.approx(sum(c["population"] for c in grid), rel=0.03)
+    # canopy scenarios: the 90 m values are the model's own, so their mean agrees with the 300 m cell means
+    m90 = sum(g["wi10"]) / n
+    m300 = sum(c["wi10"] for c in grid if c["wi10"] is not None) / sum(1 for c in grid if c["wi10"] is not None)
+    assert m90 == pytest.approx(m300, abs=0.15)
+    assert all(-1 <= w < 20_000 for w in g["water_m"])
+
+
+def test_planner_overlays_exist(grid):
+    meta = load(DATA / "meta.json")
+    assert (DATA / meta["overlays"]["plantable"]).exists()
+    assert all("water_m" in c for c in grid)
+    sites = [f["properties"] for f in load(DATA / "sites.geojson")["features"]]
+    assert sum(1 for s in sites if s["cell90"]) == len(sites)
