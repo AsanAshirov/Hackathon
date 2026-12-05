@@ -1,0 +1,91 @@
+{
+ "norm": {
+  "m2_per_resident": [
+   17.0,
+   19.0
+  ],
+  "floor_with_max_allowance": 10.2,
+  "code": "ShNQ 2.07.01-03*, article 82 (general-use green space, extra-large and large cities on plains and foothills); allowance of up to 30-40 % where housing has private plots",
+  "source": "as quoted by Fayzullaev 2024 (MSc thesis, Akdeniz University, table 2.5)",
+  "verify": "check against the official text on lex.uz before presenting it as the legal norm"
+ },
+ "city": {
+  "population": 3112748.0625,
+  "public_green_ha": 1279.3573591146876,
+  "public_green_m2_per_resident": 4.110057522892403,
+  "public_green_broad_m2_per_resident": 8.374616676861637,
+  "active_green_m2_per_resident": 3.446246419692574,
+  "green_cover_ndvi_m2_per_resident": 26.488394930934113,
+  "public_green_m2_per_resident_at_4m": 3.198393397786719,
+  "gap_to_17_ha": 4012.314347135313,
+  "gap_to_17_ha_broad": 2966.4868309241897,
+  "walk_share_below_17": 0.9649784564971924,
+  "walk_share_below_10_2": 0.9306703209877014
+ },
+ "districts_below_17": [
+  "Olmazor",
+  "Yangihayot",
+  "Mirobod",
+  "Sergeli",
+  "Shayxontohur",
+  "Uchtepa",
+  "Yashnobod",
+  "Yakkasaroy",
+  "Yunusobod",
+  "Chilonzor",
+  "Mirzo Ulug'bek",
+  "Bektemir"
+ ],
+ "districts_below_17_broad": [
+  "Olmazor",
+  "Yangihayot",
+  "Mirobod",
+  "Shayxontohur",
+  "Uchtepa",
+  "Yakkasaroy",
+  "Yunusobod",
+  "Chilonzor",
+  "Mirzo Ulug'bek"
+ ],
+ "districts_below_10_2_even_with_allowance": [
+  "Olmazor",
+  "Yangihayot",
+  "Mirobod",
+  "Sergeli",
+  "Shayxontohur",
+  "Uchtepa",
+  "Yashnobod",
+  "Yakkasaroy",
+  "Yunusobod",
+  "Chilonzor",
+  "Mirzo Ulug'bek",
+  "Bektemir"
+ ],
+ "green_vs_heat_across_districts": {
+  "hot_share": {
+   "rho": -0.4825174825174825,
+   "p": 0.11210929146889187
+  },
+  "anomaly_median_c": {
+   "rho": -0.6293706293706295,
+   "p": 0.02831967129576001
+  }
+ },
+ "thesis_comparison": {
+  "thesis_city": {
+   "ndvi_green_m2_per_resident": 14.5,
+   "osm_green_m2_per_resident": 8.87,
+   "osm_active_m2_per_resident": 3.51,
+   "population_2022": 2860600
+  },
+  "spearman_green_cover_vs_thesis": {
+   "rho": 0.9230769230769231,
+   "p": 1.8621951098680993e-05
+  },
+  "spearman_public_green_vs_thesis": {
+   "rho": 0.6433566433566434,
+   "p": 0.024003191200713647
+  },
+  "note": "the thesis used 2022 population (2.86 M) and its own 2022 NDVI; here 2025 official population (3.11 M) and NDVI of 2021-2026"
+ }
+}

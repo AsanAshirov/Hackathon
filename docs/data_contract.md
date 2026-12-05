@@ -154,6 +154,43 @@ to be shown in the application as they are.
 | `modis_summary.json`, `modis_overpasses.csv`, `modis_vs_landsat.csv`, `modis_pattern_correlation.csv`, `modis_factor_correlation.csv`, `district_day_night.csv`, `day_night_classes.csv` | Second sensor; afternoon and night |
 | `street_summary.json`, `streets_ranked.csv` (named streets, at least 400 m, by shade-first priority), `street_stats_by_district.csv`, `street_canopy_response.csv`, `street_surface_classes.csv`, `street_downscaling_validation.csv` (the scale-step test of the sharpening), `street_sharpening_slopes.csv` (slopes of the detail model with their leave-one-district-out range) | Street level |
 
+Additions from the literature review (steps 15-19; methodology section 15):
+
+| File | Use |
+|---|---|
+| `emissivity_sensitivity.csv`, `emissivity_sensitivity_districts.csv`, `emissivity_summary.json` | Metal-roof emissivity scenarios: hotspot area, share kept, district ranking, field-check candidates |
+| `cool_surfaces.csv`, `cool_surfaces.json`, `hotspot_levers.csv` | Cool roofs / cool paving / trees by scope; first lever per hotspot patch (patch = label of `persistent_hotspot` > 0, 8-connected) |
+| `vulnerability_by_district.csv`, `rule_3_30_300_by_district.csv`, `vulnerability_summary.json` | Age shares, vulnerability-weighted priority, 3-30-300 by district |
+| `drivers_experiment.csv`, `drivers_experiment.json` | Model with sky view factor and shadows, three validation schemes |
+| `utfvi_classes.csv`, `literature_benchmarks.csv`, `benchmarks_summary.json` | UTFVI classes; our numbers next to published ones, with sources |
+
+Rasters (30 m, EPSG:32642): `emissivity_lst_shift_c`, `emissivity_hot_frequency`, `qa_reject_share`,
+`cool_roofs_delta_c`, `cool_paving_delta_c`, `cool_roofs_model_delta_c`, `sky_view_factor`, `utfvi`.
+Vector: `vulnerability_grid.geojson`, the 300 m priority cells with `vulnerability_score`, `S`,
+`children_u5`, `elderly_65plus`, `sensitive_sites`, `rule3_share`, `rule30_share`, `rule300_share`,
+`canopy_nbhd`. Report: `reports/research_additions.md`.
+
+Second review (steps 20-21; methodology section 16). Step 9's `park_cooling.csv` is unchanged; the
+new park tables are called `park_cards*`.
+
+| File | Use |
+|---|---|
+| `park_cards.csv` | One row per green space of >= 0.5 ha (`park_id`): `name`, `kind` (park / woodland / cemetery), `district`, `card` (cools / no measurable cooling / unresolved), `action`, `area_ha`, `width_m`, `lsi`, `fd`, `canopy_share`, `shade_13_share`, `shade_day_share`, `shaded_ha_13`, `refuge_class`, `water_share`, `ndvi_mean`, `ndvi_trend_per_decade`, `greenness_falling`, `resolved`, `cools`, `park_anomaly_c`, `contrast_c` with `contrast_ci_low/high` (rings within 300 m minus park), `cooling_intensity_c`, `cooling_distance_m`, `gradient_c_per_100m` (only where `cools`), `profile_shape`, `residents_300m`, `residents_in_reach` |
+| `park_cards_profiles.csv` | Mean anomaly of the park (ring 0) and of 30 m rings out to 510 m, per park |
+| `park_cards_by_size.csv`, `park_cards_by_canopy.csv`, `park_cards_by_ndvi.csv` | Share of measurable parks that cool and median cooling, by class |
+| `park_cards_access_by_district.csv` | Share of residents within 300 m of any 1 ha green, of a cooling park, of a shaded refuge; within 800 m of a shaded refuge; inside a measured reach |
+| `park_cards_summary.json` | All headline numbers, regressions, size-threshold fit, literature values |
+| `park_refuges.csv` | Heatwave refuges ranked by shaded ground at 13:00 (`refuge_class`: shaded refuge >= 50 % shade, part shade >= 25 %, open) |
+| `sensitive_sites_nearest_refuge.csv` | Each school, kindergarten, clinic, hospital (`feature_id` as in `sensitive_sites.geojson`): nearest shaded park, `distance_m`, `within_10_min_walk` (<= 800 m) |
+| `green_norm_by_district.csv`, `green_norm_summary.json` | Public / broad / active green and NDVI green cover per resident, gap to 17 m2 in ha, flags against 17 and 10.2 m2, the thesis's 2022 values, walkable shares |
+
+Rasters: `park_cooling_reach_c` (cooling intensity of the park whose measured reach covers the pixel),
+`green_per_resident_800m` (m2 of public green within 800 m per resident within 800 m).
+Vector: `park_cards.geojson` (the park polygons with the columns of `park_cards.csv`).
+Web: `web/measure_notes.json`. For each layer id of `manifest.json`: `measures`, `time`, `kind`
+(measured / modelled / index) and `not_shown`. It also holds a park note and the labelling rule; the
+dashboard can show these as each layer's caption. Report: `reports/parks_and_green_norm.md`.
+
 ## 5. Point and district queries from Python
 
 ```python

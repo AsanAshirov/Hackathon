@@ -1,0 +1,391 @@
+{
+ "units": {
+  "n": 427,
+  "area_ha": 1479.3636360912187,
+  "kinds": {
+   "woodland": 297,
+   "cemetery": 72,
+   "park": 58
+  },
+  "definition": "OSM park/garden/nature_reserve/forest/recreation_ground/village_green/cemetery/wood, touching polygons merged, >= 0.5 ha, inside the 12 districts"
+ },
+ "scenes": [
+  "20260720",
+  "20260728",
+  "20260821",
+  "20260813",
+  "20250725",
+  "20240722",
+  "20230712",
+  "20220701",
+  "20210730"
+ ],
+ "resolved": {
+  "n": 128,
+  "area_ha": 1142.3394528312792,
+  "unresolved_n": 299,
+  "rule": "largest inscribed circle >= 100 m (Landsat thermal footprint), >= 4 interior pixels, >= 5 clear scenes"
+ },
+ "cooling": {
+  "n_cool": 81,
+  "share_of_resolved": 0.6328125,
+  "median_intensity_c": 3.8139438805877037,
+  "iqr_intensity_c": [
+   2.42867130470393,
+   5.075062364126984
+  ],
+  "median_distance_m": 243.10271718158583,
+  "iqr_distance_m": [
+   163.10753628075753,
+   300.0
+  ],
+  "reach_beyond_300m": 30,
+  "median_contrast_resolved_c": 1.452702505694037
+ },
+ "tvoe": {
+  "fit": "dTmax = 0.3926 ln(area_ha) + 3.5734",
+  "a": 0.39256827159428836,
+  "b": 3.5734299124792086,
+  "r2": 0.015855867312865885,
+  "p": 0.26265764396644226,
+  "n": 81,
+  "tvoe_ha": null,
+  "note": "TVoE = a: where the slope a / area falls to 1 deg C per ha (Yu et al. 2017; Zhengzhou 0.83 ha). It depends on the units chosen, so it is reported next to the size-class table, not instead of it. No threshold is given when the fit is not significant (p >= 0.05)."
+ },
+ "spearman": {
+  "area_ha": {
+   "contrast_c": {
+    "rho": 0.2060691723127632,
+    "p": 0.019614545256878786,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.16393405600722674,
+    "p": 0.14363491605893078,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": -0.2698902095938424,
+    "p": 0.014823654127711628,
+    "n": 81
+   }
+  },
+  "canopy_share": {
+   "contrast_c": {
+    "rho": 0.6567879051455777,
+    "p": 3.8314373185933985e-17,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.464747064137308,
+    "p": 1.2375171051888022e-05,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": 0.05488899526072218,
+    "p": 0.6264780640038917,
+    "n": 81
+   }
+  },
+  "shade_day_share": {
+   "contrast_c": {
+    "rho": 0.6530168467313678,
+    "p": 6.643767117535003e-17,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.4444896115627822,
+    "p": 3.223683701860075e-05,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": 0.0666525784933305,
+    "p": 0.554381391962643,
+    "n": 81
+   }
+  },
+  "ndvi_mean": {
+   "contrast_c": {
+    "rho": 0.7844945980589634,
+    "p": 6.419954004036137e-28,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.5565718157181571,
+    "p": 6.842215780196786e-08,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": -0.020432706639496034,
+    "p": 0.8563244073018418,
+    "n": 81
+   }
+  },
+  "lsi": {
+   "contrast_c": {
+    "rho": 0.28502678080937555,
+    "p": 0.001110226226024005,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.2240289069557362,
+    "p": 0.044372493488447406,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": 0.009109533419537085,
+    "p": 0.935670065600356,
+    "n": 81
+   }
+  },
+  "fd": {
+   "contrast_c": {
+    "rho": 0.15069355429408532,
+    "p": 0.08952884310925775,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.11508581752484191,
+    "p": 0.3062711235696512,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": 0.13730361631203034,
+    "p": 0.2215849288367221,
+    "n": 81
+   }
+  },
+  "water_share": {
+   "contrast_c": {
+    "rho": 0.4191762049244738,
+    "p": 8.45072822782829e-07,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.2376525678741828,
+    "p": 0.03265188308209317,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": -0.08315401459842797,
+    "p": 0.4604939966831155,
+    "n": 81
+   }
+  },
+  "width_m": {
+   "contrast_c": {
+    "rho": 0.1436435634499176,
+    "p": 0.1057489300912328,
+    "n": 128
+   },
+   "cooling_intensity_c": {
+    "rho": 0.12710027100271,
+    "p": 0.2581747319801644,
+    "n": 81
+   },
+   "cooling_distance_m": {
+    "rho": -0.2428513527646057,
+    "p": 0.028925084611698345,
+    "n": 81
+   }
+  }
+ },
+ "regression": {
+  "target": "contrast_c (rings within 300 m minus park), resolved parks",
+  "structure": {
+   "n": 128,
+   "r2": 0.5226553693440202,
+   "standardised_beta": {
+    "canopy_share": 0.6372877495377026,
+    "water_share": 0.17383705012484332,
+    "ln_area_ha": 0.20997125754924342,
+    "lsi": 0.010481579314558863
+   }
+  },
+  "with_current_greenness": {
+   "n": 128,
+   "r2": 0.6596263929340244,
+   "standardised_beta": {
+    "canopy_share": 0.03588845105817438,
+    "water_share": 0.1318648280171063,
+    "ndvi_mean": 0.7076812238585711,
+    "ln_area_ha": 0.19210720798861813,
+    "lsi": 0.020027510119141338
+   }
+  },
+  "note": "canopy share comes from a canopy-height map that predates parks planted after about 2020; NDVI is the mean of the 2021-2026 build scenes"
+ },
+ "by_size": [
+  {
+   "size_class": "0.5-1 ha",
+   "parks": 1,
+   "share_that_cool": 1.0,
+   "median_contrast_c": 0.639,
+   "median_cooling_intensity_c": 1.013,
+   "median_cooling_distance_m": 252.538,
+   "median_canopy_share": 0.364,
+   "median_area_ha": 0.876
+  },
+  {
+   "size_class": "1-2 ha",
+   "parks": 15,
+   "share_that_cool": 0.6,
+   "median_contrast_c": 0.435,
+   "median_cooling_intensity_c": 2.184,
+   "median_cooling_distance_m": 300.0,
+   "median_canopy_share": 0.206,
+   "median_area_ha": 1.596
+  },
+  {
+   "size_class": "2-5 ha",
+   "parks": 50,
+   "share_that_cool": 0.6,
+   "median_contrast_c": 1.962,
+   "median_cooling_intensity_c": 4.316,
+   "median_cooling_distance_m": 248.818,
+   "median_canopy_share": 0.332,
+   "median_area_ha": 3.065
+  },
+  {
+   "size_class": "5-10 ha",
+   "parks": 36,
+   "share_that_cool": 0.583,
+   "median_contrast_c": 0.52,
+   "median_cooling_intensity_c": 3.257,
+   "median_cooling_distance_m": 288.847,
+   "median_canopy_share": 0.253,
+   "median_area_ha": 7.065
+  },
+  {
+   "size_class": "10-50 ha",
+   "parks": 23,
+   "share_that_cool": 0.739,
+   "median_contrast_c": 2.658,
+   "median_cooling_intensity_c": 4.469,
+   "median_cooling_distance_m": 171.801,
+   "median_canopy_share": 0.379,
+   "median_area_ha": 14.529
+  },
+  {
+   "size_class": ">= 50 ha",
+   "parks": 3,
+   "share_that_cool": 1.0,
+   "median_contrast_c": 5.898,
+   "median_cooling_intensity_c": 6.84,
+   "median_cooling_distance_m": 232.513,
+   "median_canopy_share": 0.653,
+   "median_area_ha": 87.082
+  }
+ ],
+ "by_canopy": [
+  {
+   "canopy_class": "< 30 %",
+   "parks": 59,
+   "share_that_cool": 0.288,
+   "median_contrast_c": -0.517,
+   "median_cooling_intensity_c": 1.809,
+   "median_cooling_distance_m": 235.343,
+   "median_canopy_share": 0.108,
+   "median_area_ha": 4.676
+  },
+  {
+   "canopy_class": "30-50 %",
+   "parks": 19,
+   "share_that_cool": 0.737,
+   "median_contrast_c": 1.715,
+   "median_cooling_intensity_c": 2.719,
+   "median_cooling_distance_m": 298.261,
+   "median_canopy_share": 0.364,
+   "median_area_ha": 5.452
+  },
+  {
+   "canopy_class": "50-75 %",
+   "parks": 32,
+   "share_that_cool": 1.0,
+   "median_contrast_c": 3.147,
+   "median_cooling_intensity_c": 4.3,
+   "median_cooling_distance_m": 227.854,
+   "median_canopy_share": 0.614,
+   "median_area_ha": 5.717
+  },
+  {
+   "canopy_class": ">= 75 %",
+   "parks": 18,
+   "share_that_cool": 1.0,
+   "median_contrast_c": 3.003,
+   "median_cooling_intensity_c": 4.877,
+   "median_cooling_distance_m": 286.363,
+   "median_canopy_share": 0.825,
+   "median_area_ha": 3.535
+  }
+ ],
+ "by_ndvi": [
+  {
+   "ndvi_class": "NDVI < 0.30",
+   "parks": 33,
+   "share_that_cool": 0.091,
+   "median_contrast_c": -1.263,
+   "median_cooling_intensity_c": 1.308,
+   "median_cooling_distance_m": 300.0,
+   "median_canopy_share": 0.093,
+   "median_area_ha": 4.533
+  },
+  {
+   "ndvi_class": "0.30-0.40",
+   "parks": 24,
+   "share_that_cool": 0.417,
+   "median_contrast_c": 0.059,
+   "median_cooling_intensity_c": 1.012,
+   "median_cooling_distance_m": 228.713,
+   "median_canopy_share": 0.199,
+   "median_area_ha": 6.013
+  },
+  {
+   "ndvi_class": "0.40-0.50",
+   "parks": 17,
+   "share_that_cool": 0.824,
+   "median_contrast_c": 2.356,
+   "median_cooling_intensity_c": 3.237,
+   "median_cooling_distance_m": 292.407,
+   "median_canopy_share": 0.344,
+   "median_area_ha": 5.048
+  },
+  {
+   "ndvi_class": ">= 0.50",
+   "parks": 54,
+   "share_that_cool": 1.0,
+   "median_contrast_c": 3.025,
+   "median_cooling_intensity_c": 4.583,
+   "median_cooling_distance_m": 231.914,
+   "median_canopy_share": 0.663,
+   "median_area_ha": 4.61
+  }
+ ],
+ "access_city": {
+  "population": 3112748.0,
+  "share_300m_any_green_1ha": 0.3096,
+  "share_300m_cooling_park": 0.1077,
+  "share_300m_shaded_refuge": 0.186,
+  "share_800m_shaded_refuge": 0.504,
+  "share_in_measured_reach": 0.0768
+ },
+ "refuges": {
+  "classes": {
+   "shaded refuge": 235,
+   "open: hot for people at midday": 62,
+   "part shade": 58
+  },
+  "sensitive_sites": 1924,
+  "sites_within_800m_of_shaded_park": 0.6528066528066528,
+  "median_site_distance_m": 545.0
+ },
+ "greenness_falling": 70,
+ "literature": {
+  "zhengzhou": "Cai et al. 2023 (HSSC 10:420): 28 parks, mean dTmax 3.22 deg C, mean LdTmax 194.02 m, TVoE 0.83 ha",
+  "mexicali": "Garcia-Haro et al. 2025 (Remote Sens. 17:3296): 435 parks, mean daytime dTmax 0.81 deg C, mean Lmax 120.15 m, up to 35 % of parks without cooling",
+  "krakow": "Glowienka & Kucza 2025 (Remote Sens. 17:3608): park interiors ~2-3 deg C cooler than adjacent areas, bootstrap CIs",
+  "tashkent": "Mukhamedjanov et al. 2024 (IRSPSD 12:9): best cooling when tree canopy shades > 75 % of the area",
+  "perth": "Grace et al. 2025 (Land 14:1686): surface 10-15 deg C cooler, air no different except the largest park",
+  "taipei": "Hung et al. 2026 (Urban Sci. 10:504): MRT 44.65 deg C inside 12 parks vs 42.74 deg C outside"
+ }
+}

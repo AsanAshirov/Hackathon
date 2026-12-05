@@ -1,0 +1,68 @@
+{
+ "r2": {
+  "leave-one-district-out": {
+   "+ all three": 0.8525,
+   "+ shadows at overpass and day shade": 0.8537,
+   "+ sky view factor": 0.8506,
+   "published (24 factors + context)": 0.8322
+  },
+  "random 5-fold": {
+   "+ all three": 0.9421,
+   "+ shadows at overpass and day shade": 0.9413,
+   "+ sky view factor": 0.9413,
+   "published (24 factors + context)": 0.9333
+  },
+  "spatial blocks 3 km (5-fold)": {
+   "+ all three": 0.8851,
+   "+ shadows at overpass and day shade": 0.8832,
+   "+ sky view factor": 0.8834,
+   "published (24 factors + context)": 0.8674
+  }
+ },
+ "rmse": {
+  "leave-one-district-out": {
+   "+ all three": 1.2171,
+   "+ shadows at overpass and day shade": 1.2122,
+   "+ sky view factor": 1.2249,
+   "published (24 factors + context)": 1.2985
+  },
+  "random 5-fold": {
+   "+ all three": 0.7625,
+   "+ shadows at overpass and day shade": 0.768,
+   "+ sky view factor": 0.7677,
+   "published (24 factors + context)": 0.8184
+  },
+  "spatial blocks 3 km (5-fold)": {
+   "+ all three": 1.0741,
+   "+ shadows at overpass and day shade": 1.0833,
+   "+ sky view factor": 1.0822,
+   "published (24 factors + context)": 1.1542
+  }
+ },
+ "shap_share_new_factors": {
+  "svf": 0.0174,
+  "svf_r150": 0.0222,
+  "shadow_overpass": 0.0182,
+  "shadow_overpass_r150": 0.0638,
+  "shade_day": 0.0152,
+  "shade_day_r150": 0.0598
+ },
+ "shap_rank_new_factors": {
+  "svf": 14,
+  "svf_r150": 11,
+  "shadow_overpass": 13,
+  "shadow_overpass_r150": 3,
+  "shade_day": 16,
+  "shade_day_r150": 5
+ },
+ "correlation_with_anomaly": {
+  "svf": 0.27933151153448915,
+  "svf_r150": 0.3245841047626449,
+  "shadow_overpass": -0.3661182898372625,
+  "shadow_overpass_r150": -0.4532037171008589,
+  "shade_day": -0.5515082618190357,
+  "shade_day_r150": -0.5753242739858239
+ },
+ "ndmi_note": "NDMI = (B5-B6)/(B5+B6) = -NDBI for Landsat 8/9: no new information",
+ "seed": 42
+}

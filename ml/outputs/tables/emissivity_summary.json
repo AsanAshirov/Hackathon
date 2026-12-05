@@ -1,0 +1,236 @@
+{
+ "method": "Dalenberg 2026 eq. 7 / Nichol et al. 2025 scenarios, applied to the product's own radiance layers",
+ "reproduction_check": [
+  {
+   "date": "2021-07-30",
+   "n": 485650,
+   "mean_diff_c": 0.1273,
+   "p99_abs_diff_c": 0.139
+  },
+  {
+   "date": "2022-07-01",
+   "n": 485526,
+   "mean_diff_c": 0.1283,
+   "p99_abs_diff_c": 0.1397
+  },
+  {
+   "date": "2024-07-22",
+   "n": 486333,
+   "mean_diff_c": 0.1294,
+   "p99_abs_diff_c": 0.1415
+  },
+  {
+   "date": "2025-07-25",
+   "n": 486335,
+   "mean_diff_c": 0.1305,
+   "p99_abs_diff_c": 0.1415
+  },
+  {
+   "date": "2026-07-28",
+   "n": 486330,
+   "mean_diff_c": 0.1278,
+   "p99_abs_diff_c": 0.1389
+  },
+  {
+   "date": "2026-08-13",
+   "n": 486334,
+   "mean_diff_c": 0.1279,
+   "p99_abs_diff_c": 0.1391
+  },
+  {
+   "date": "2023-07-12",
+   "n": 486335,
+   "mean_diff_c": 0.1855,
+   "p99_abs_diff_c": 0.2037
+  },
+  {
+   "date": "2026-07-20",
+   "n": 486333,
+   "mean_diff_c": 0.1823,
+   "p99_abs_diff_c": 0.1987
+  },
+  {
+   "date": "2026-08-21",
+   "n": 486325,
+   "mean_diff_c": 0.1772,
+   "p99_abs_diff_c": 0.1939
+  }
+ ],
+ "scenarios": [
+  {
+   "roofs": "large roofs (>= 2000 m2)",
+   "metal": "galvanised or oxidised steel",
+   "eps_metal": 0.83,
+   "pixels_with_roof_share": 0.0339,
+   "mean_lst_shift_city_c": 0.4414,
+   "mean_lst_shift_roof_pixels_c": 8.7607,
+   "max_lst_shift_c": 12.9164,
+   "hotspot_area_published_km2": 22.1274,
+   "hotspot_area_scenario_km2": 27.0333,
+   "added_km2": 8.5527,
+   "removed_km2": 3.6468,
+   "jaccard_with_published": 0.6024,
+   "share_of_published_kept": 0.8352,
+   "people_in_hotspots_published": 66091.3203,
+   "people_in_hotspots_scenario": 48342.3008,
+   "district_rank_spearman": 0.993
+  },
+  {
+   "roofs": "large roofs (>= 2000 m2)",
+   "metal": "oxidised iron",
+   "eps_metal": 0.74,
+   "pixels_with_roof_share": 0.0339,
+   "mean_lst_shift_city_c": 0.7647,
+   "mean_lst_shift_roof_pixels_c": 15.3759,
+   "max_lst_shift_c": 22.7334,
+   "hotspot_area_published_km2": 22.1274,
+   "hotspot_area_scenario_km2": 30.1554,
+   "added_km2": 12.6828,
+   "removed_km2": 4.6548,
+   "jaccard_with_published": 0.5019,
+   "share_of_published_kept": 0.7896,
+   "people_in_hotspots_published": 66091.3203,
+   "people_in_hotspots_scenario": 44135.5664,
+   "district_rank_spearman": 0.979
+  },
+  {
+   "roofs": "all roofs",
+   "metal": "galvanised or oxidised steel",
+   "eps_metal": 0.83,
+   "pixels_with_roof_share": 0.24,
+   "mean_lst_shift_city_c": 2.1139,
+   "mean_lst_shift_roof_pixels_c": 7.4531,
+   "max_lst_shift_c": 12.9164,
+   "hotspot_area_published_km2": 22.1274,
+   "hotspot_area_scenario_km2": 30.3039,
+   "added_km2": 20.5506,
+   "removed_km2": 12.3741,
+   "jaccard_with_published": 0.2285,
+   "share_of_published_kept": 0.4408,
+   "people_in_hotspots_published": 66091.3203,
+   "people_in_hotspots_scenario": 189954.7188,
+   "district_rank_spearman": 0.8811
+  },
+  {
+   "roofs": "all roofs",
+   "metal": "oxidised iron",
+   "eps_metal": 0.74,
+   "pixels_with_roof_share": 0.24,
+   "mean_lst_shift_city_c": 3.5749,
+   "mean_lst_shift_roof_pixels_c": 12.9037,
+   "max_lst_shift_c": 22.7334,
+   "hotspot_area_published_km2": 22.1274,
+   "hotspot_area_scenario_km2": 43.7787,
+   "added_km2": 35.9559,
+   "removed_km2": 14.3046,
+   "jaccard_with_published": 0.1347,
+   "share_of_published_kept": 0.3535,
+   "people_in_hotspots_published": 66091.3203,
+   "people_in_hotspots_scenario": 316013.25,
+   "district_rank_spearman": 0.8182
+  }
+ ],
+ "main_scenario": {
+  "roofs": "large roofs (>= 2000 m2)",
+  "eps_metal": 0.74
+ },
+ "new_hotspot_candidates_main_scenario": [
+  {
+   "area_ha": 16.6,
+   "district": "Yangihayot",
+   "lon": 69.24056,
+   "lat": 41.20352
+  },
+  {
+   "area_ha": 14.0,
+   "district": "Olmazor",
+   "lon": 69.25243,
+   "lat": 41.36463
+  },
+  {
+   "area_ha": 10.8,
+   "district": "Sergeli",
+   "lon": 69.26022,
+   "lat": 41.20143
+  },
+  {
+   "area_ha": 10.2,
+   "district": "Olmazor",
+   "lon": 69.25924,
+   "lat": 41.35982
+  },
+  {
+   "area_ha": 10.1,
+   "district": "Sergeli",
+   "lon": 69.31203,
+   "lat": 41.2354
+  },
+  {
+   "area_ha": 10.0,
+   "district": "Chilonzor",
+   "lon": 69.16759,
+   "lat": 41.24687
+  },
+  {
+   "area_ha": 9.4,
+   "district": "Chilonzor",
+   "lon": 69.19221,
+   "lat": 41.24775
+  },
+  {
+   "area_ha": 8.5,
+   "district": "Olmazor",
+   "lon": 69.25092,
+   "lat": 41.35808
+  },
+  {
+   "area_ha": 8.5,
+   "district": "Yashnobod",
+   "lon": 69.35166,
+   "lat": 41.26152
+  },
+  {
+   "area_ha": 7.7,
+   "district": "Sergeli",
+   "lon": 69.25326,
+   "lat": 41.21241
+  },
+  {
+   "area_ha": 7.7,
+   "district": "Bektemir",
+   "lon": 69.35202,
+   "lat": 41.23025
+  },
+  {
+   "area_ha": 7.6,
+   "district": "Yashnobod",
+   "lon": 69.34715,
+   "lat": 41.25836
+  },
+  {
+   "area_ha": 7.6,
+   "district": "Chilonzor",
+   "lon": 69.18208,
+   "lat": 41.23267
+  },
+  {
+   "area_ha": 7.6,
+   "district": "Shayxontohur",
+   "lon": 69.24427,
+   "lat": 41.31616
+  },
+  {
+   "area_ha": 7.6,
+   "district": "Yakkasaroy",
+   "lon": 69.24831,
+   "lat": 41.27337
+  }
+ ],
+ "qa_pixel": {
+  "reject_share_large_roof_pixels": 0.002654255219723733,
+  "reject_share_other_pixels": 0.000218289529983857,
+  "pixels_rejected_half_the_time_or_more": 0,
+  "of_which_large_roofs": 0
+ },
+ "reading": "Lower roof emissivity raises LST on roofs only, and with it the city median each anomaly is measured against. So the map gains hotspots over large roofs and loses some marginal ones elsewhere; the core of the published map and the district ranking hold (see share kept and Spearman)."
+}

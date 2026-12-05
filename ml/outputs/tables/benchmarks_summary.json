@@ -1,0 +1,244 @@
+{
+ "utfvi": {
+  "mean_lst_k": 318.04417710828113,
+  "classes": [
+   {
+    "utfvi_class": "none",
+    "area_km2": 178.2189,
+    "share": 0.4122,
+    "share_in_persistent_hotspots": 0.0
+   },
+   {
+    "utfvi_class": "weak",
+    "area_km2": 100.0845,
+    "share": 0.2315,
+    "share_in_persistent_hotspots": 0.0
+   },
+   {
+    "utfvi_class": "middle",
+    "area_km2": 102.0429,
+    "share": 0.236,
+    "share_in_persistent_hotspots": 0.0015
+   },
+   {
+    "utfvi_class": "strong",
+    "area_km2": 39.0735,
+    "share": 0.0904,
+    "share_in_persistent_hotspots": 0.2845
+   },
+   {
+    "utfvi_class": "stronger",
+    "area_km2": 8.6922,
+    "share": 0.0201,
+    "share_in_persistent_hotspots": 0.7757
+   },
+   {
+    "utfvi_class": "strongest",
+    "area_km2": 4.2057,
+    "share": 0.0097,
+    "share_in_persistent_hotspots": 0.9777
+   }
+  ],
+  "strongest_vs_hotspots": {
+   "share_of_hotspots_in_strongest": 0.18583746847799562,
+   "jaccard": 0.1850546780072904,
+   "threshold_above_mean_c": 6.360883542165623
+  },
+  "by_district": {
+   "Bektemir": 0.009729643512241806,
+   "Chilonzor": 5.972288580984233e-05,
+   "Mirobod": 0.0,
+   "Mirzo Ulug'bek": 0.0007208296516765103,
+   "Olmazor": 0.0022194293659919245,
+   "Sergeli": 0.04752200418123364,
+   "Shayxontohur": 0.007487995701957624,
+   "Uchtepa": 0.00012852231468688752,
+   "Yakkasaroy": 0.0,
+   "Yangihayot": 0.00710738329102748,
+   "Yashnobod": 0.010195896064639888,
+   "Yunusobod": 0.0013187682704354133
+  }
+ },
+ "muslimbekov_2026": {
+  "our_dates": [
+   "2025-07-25",
+   "2025-08-10"
+  ],
+  "urban_c": 50.01240158081055,
+  "rural_c": 41.605464935302734,
+  "urban_px": 45840,
+  "rural_px": 36136,
+  "suhi_c": 8.406936645507812,
+  "published": {
+   "urban_c": 47.71,
+   "rural_c": 40.23,
+   "suhi_c": 7.48,
+   "period": "June-August 2025 composite"
+  }
+ },
+ "bulgakova_2026": {
+  "our_scenes": [
+   {
+    "date": "2021-07-30",
+    "lst_c": 41.716,
+    "ndvi": 0.258
+   },
+   {
+    "date": "2022-07-01",
+    "lst_c": 43.666,
+    "ndvi": 0.275
+   },
+   {
+    "date": "2023-07-12",
+    "lst_c": 48.852,
+    "ndvi": 0.264
+   },
+   {
+    "date": "2024-07-22",
+    "lst_c": 46.234,
+    "ndvi": 0.278
+   },
+   {
+    "date": "2025-07-25",
+    "lst_c": 48.29,
+    "ndvi": 0.25
+   }
+  ],
+  "our_mean_lst_c": 45.75151824951172,
+  "our_mean_ndvi": 0.26498669683933257,
+  "published": {
+   "mean_lst_2017_2025_c": 45.8,
+   "mean_ndvi_2017_2025": 0.13,
+   "mean_lst_1990_2002_c": 36.7,
+   "air_temperature_change_c": 2.1,
+   "lst_change_c": 9.1
+  }
+ },
+ "landcover_mean_anomaly_c": {
+  "tree cover": -5.701878981156782,
+  "grassland": 1.250218478116122,
+  "cropland": -0.6536188992587003,
+  "built-up": 0.3674371892755682,
+  "bare / sparse": 1.4388302889737217,
+  "water": -7.187164653431285
+ },
+ "model_cv_rows": [
+  {
+   "model": "LightGBM: cell features only",
+   "n_features": 24,
+   "scheme": "random 5-fold",
+   "r2": 0.8547,
+   "rmse": 1.2083,
+   "mae": 0.9113,
+   "r2_fold_mean": 0.8546,
+   "r2_fold_sd": 0.003,
+   "rmse_fold_mean": 1.2083,
+   "rmse_fold_sd": 0.0084,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: cell features only",
+   "n_features": 24,
+   "scheme": "spatial blocks 3 km (5-fold)",
+   "r2": 0.7939,
+   "rmse": 1.439,
+   "mae": 1.0857,
+   "r2_fold_mean": 0.7886,
+   "r2_fold_sd": 0.0143,
+   "rmse_fold_mean": 1.4357,
+   "rmse_fold_sd": 0.0963,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: cell features only",
+   "n_features": 24,
+   "scheme": "leave-one-district-out",
+   "r2": 0.7595,
+   "rmse": 1.5542,
+   "mae": 1.1772,
+   "r2_fold_mean": 0.7303,
+   "r2_fold_sd": 0.0656,
+   "rmse_fold_mean": 1.5283,
+   "rmse_fold_sd": 0.185,
+   "n_folds": 12
+  },
+  {
+   "model": "LightGBM: no Landsat indices (independent data only)",
+   "n_features": 37,
+   "scheme": "random 5-fold",
+   "r2": 0.8696,
+   "rmse": 1.1443,
+   "mae": 0.8484,
+   "r2_fold_mean": 0.8696,
+   "r2_fold_sd": 0.0024,
+   "rmse_fold_mean": 1.1443,
+   "rmse_fold_sd": 0.0099,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: no Landsat indices (independent data only)",
+   "n_features": 37,
+   "scheme": "spatial blocks 3 km (5-fold)",
+   "r2": 0.6689,
+   "rmse": 1.8238,
+   "mae": 1.3052,
+   "r2_fold_mean": 0.6574,
+   "r2_fold_sd": 0.0472,
+   "rmse_fold_mean": 1.8204,
+   "rmse_fold_sd": 0.1128,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: no Landsat indices (independent data only)",
+   "n_features": 37,
+   "scheme": "leave-one-district-out",
+   "r2": 0.5209,
+   "rmse": 2.1937,
+   "mae": 1.526,
+   "r2_fold_mean": 0.5025,
+   "r2_fold_sd": 0.2752,
+   "rmse_fold_mean": 2.0221,
+   "rmse_fold_sd": 0.59,
+   "n_folds": 12
+  },
+  {
+   "model": "LightGBM: cell + neighbourhood context",
+   "n_features": 51,
+   "scheme": "random 5-fold",
+   "r2": 0.9333,
+   "rmse": 0.8183,
+   "mae": 0.6161,
+   "r2_fold_mean": 0.9333,
+   "r2_fold_sd": 0.001,
+   "rmse_fold_mean": 0.8182,
+   "rmse_fold_sd": 0.0085,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: cell + neighbourhood context",
+   "n_features": 51,
+   "scheme": "spatial blocks 3 km (5-fold)",
+   "r2": 0.8685,
+   "rmse": 1.1493,
+   "mae": 0.8545,
+   "r2_fold_mean": 0.8645,
+   "r2_fold_sd": 0.0094,
+   "rmse_fold_mean": 1.148,
+   "rmse_fold_sd": 0.0532,
+   "n_folds": 5
+  },
+  {
+   "model": "LightGBM: cell + neighbourhood context",
+   "n_features": 51,
+   "scheme": "leave-one-district-out",
+   "r2": 0.8311,
+   "rmse": 1.3025,
+   "mae": 0.9633,
+   "r2_fold_mean": 0.8129,
+   "r2_fold_sd": 0.0608,
+   "rmse_fold_mean": 1.2577,
+   "rmse_fold_sd": 0.1834,
+   "n_folds": 12
+  }
+ ]
+}

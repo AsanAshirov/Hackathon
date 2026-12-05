@@ -1,0 +1,421 @@
+{
+ "groups": {
+  "LST by date": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night"
+  },
+  "Anomaly by date": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured"
+  },
+  "Composite": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local, mean of several dates",
+   "kind": "measured"
+  },
+  "Hotspots": {
+   "measures": "Places whose surface is hot on most clear summer mornings (11:04).",
+   "time": "about 11:04 local",
+   "kind": "measured"
+  },
+  "Quality": {
+   "measures": "How reliable the surface temperature is at each place.",
+   "kind": "measured"
+  },
+  "Priority": {
+   "measures": "Where surface heat, residents and missing green coincide.",
+   "kind": "index"
+  },
+  "Drivers": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled"
+  },
+  "Scenario": {
+   "measures": "Model-implied change of the surface temperature at 11:04.",
+   "kind": "modelled",
+   "not_shown": "change of air temperature or of felt heat"
+  },
+  "Change": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured"
+  },
+  "Day and night": {
+   "measures": "Surface temperature from MODIS (1 km) in the afternoon, evening and night.",
+   "kind": "measured",
+   "not_shown": "air temperature"
+  },
+  "Street level": {
+   "measures": "Modelled 10 m surface temperature between buildings at 11:04, and shade from trees and buildings at 10:00, 13:00 and 16:00. Shade is what people feel.",
+   "kind": "modelled"
+  },
+  "Factors": {
+   "measures": "Inputs of the model.",
+   "kind": "measured"
+  }
+ },
+ "parks": {
+  "measures": "Park cooling is measured on the surface at 11:04: how much cooler the park is than the streets around it and how far that reaches.",
+  "felt_heat": "A cooler surface is not the same as cooler air. Studies that measured both found parks 10-15 deg C cooler at the surface but barely cooler in the air except the largest (Perth), and radiant heat higher inside parks without shade (Taipei). For people on hot days, shade counts: refuges are ranked by shaded ground at 13:00.",
+  "unresolved": "Parks narrower than 100 m are smaller than Landsat's thermal pixel; their cooling cannot be measured from space and they are never shown as non-cooling."
+ },
+ "label_rule": "Every temperature on the map says 'surface' and the time of day; anything at 10 m says 'modelled'.",
+ "layers": {
+  "lst_c_20210730": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2021-07-30"
+  },
+  "anomaly_c_20210730": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2021-07-30"
+  },
+  "lst_c_20220701": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2022-07-01"
+  },
+  "anomaly_c_20220701": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2022-07-01"
+  },
+  "lst_c_20230712": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2023-07-12"
+  },
+  "anomaly_c_20230712": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2023-07-12"
+  },
+  "lst_c_20240722": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2024-07-22"
+  },
+  "anomaly_c_20240722": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2024-07-22"
+  },
+  "lst_c_20250725": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2025-07-25"
+  },
+  "anomaly_c_20250725": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2025-07-25"
+  },
+  "lst_c_20250810": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2025-08-10"
+  },
+  "anomaly_c_20250810": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2025-08-10"
+  },
+  "lst_c_20260720": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2026-07-20"
+  },
+  "anomaly_c_20260720": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2026-07-20"
+  },
+  "lst_c_20260728": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2026-07-28"
+  },
+  "anomaly_c_20260728": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2026-07-28"
+  },
+  "lst_c_20260813": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2026-08-13"
+  },
+  "anomaly_c_20260813": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2026-08-13"
+  },
+  "lst_c_20260821": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2026-08-21"
+  },
+  "anomaly_c_20260821": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2026-08-21"
+  },
+  "lst_c_20260829": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local (Landsat 8/9 overpass)",
+   "kind": "measured",
+   "not_shown": "air temperature, afternoon peak, night",
+   "title": "Land surface temperature, 2026-08-29"
+  },
+  "anomaly_c_20260829": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel. Shown as the difference from the city median of the same date.",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "LST anomaly vs city median, 2026-08-29"
+  },
+  "lst_c_core2026_mean": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local, mean of several dates",
+   "kind": "measured",
+   "title": "Mean LST, summer 2026 (4 scenes)"
+  },
+  "mean_anomaly_c": {
+   "measures": "Land surface temperature: how hot the ground, roofs and tree crowns are, seen from space by Landsat at about 11:04 local time on clear summer days. It is not the air temperature people feel.",
+   "time": "about 11:04 local, mean of several dates",
+   "kind": "measured",
+   "title": "Mean LST anomaly vs city median (9 scenes, 2021-2026)"
+  },
+  "hot_frequency": {
+   "measures": "Places whose surface is hot on most clear summer mornings (11:04).",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "Hot frequency: share of clear dates with z >= 1"
+  },
+  "persistent_hotspot": {
+   "measures": "Places whose surface is hot on most clear summer mornings (11:04).",
+   "time": "about 11:04 local",
+   "kind": "measured",
+   "title": "Persistent hotspots (hot on >= 75 % of dates, >= 1 ha)"
+  },
+  "anomaly_sd_c": {
+   "measures": "How reliable the surface temperature is at each place.",
+   "kind": "measured",
+   "title": "Between-date variability of the anomaly (uncertainty)"
+  },
+  "n_clear_obs": {
+   "measures": "How reliable the surface temperature is at each place.",
+   "kind": "measured",
+   "title": "Number of clear observations"
+  },
+  "priority_score": {
+   "measures": "Where surface heat, residents and missing green coincide.",
+   "kind": "index",
+   "title": "People-weighted cooling priority (300 m cells)"
+  },
+  "model_prediction_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "Model-fitted LST anomaly (LightGBM)"
+  },
+  "model_residual_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "Model residual: observed minus out-of-block prediction"
+  },
+  "dominant_warming_factor": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "Dominant warming factor group (TreeSHAP)"
+  },
+  "shap_bare_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: bare soil & albedo"
+  },
+  "shap_builtup_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: built-up"
+  },
+  "shap_roads_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: roads"
+  },
+  "shap_terrain_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: terrain"
+  },
+  "shap_vegetation_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: vegetation"
+  },
+  "shap_water_c": {
+   "measures": "What explains the surface temperature (statistical model).",
+   "kind": "modelled",
+   "title": "SHAP contribution: water"
+  },
+  "scenario_canopy_plus5_delta_c": {
+   "measures": "Model-implied change of the surface temperature at 11:04.",
+   "kind": "modelled",
+   "not_shown": "change of air temperature or of felt heat",
+   "title": "What-if: +5 pp tree canopy (model-implied change)"
+  },
+  "scenario_canopy_plus10_delta_c": {
+   "measures": "Model-implied change of the surface temperature at 11:04.",
+   "kind": "modelled",
+   "not_shown": "change of air temperature or of felt heat",
+   "title": "What-if: +10 pp tree canopy (model-implied change)"
+  },
+  "scenario_canopy_plus20_delta_c": {
+   "measures": "Model-implied change of the surface temperature at 11:04.",
+   "kind": "modelled",
+   "not_shown": "change of air temperature or of felt heat",
+   "title": "What-if: +20 pp tree canopy (model-implied change)"
+  },
+  "anomaly_trend_c_per_decade": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Trend of the LST anomaly, 2013-2026 (Theil-Sen)"
+  },
+  "anomaly_trend_significant_c_per_decade": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Trend of the LST anomaly, significant pixels only (FDR 0.05)"
+  },
+  "anomaly_change_c": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Anomaly change: 2022-2026 minus 2013-2017"
+  },
+  "ndvi_change": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "NDVI change: 2022-2026 minus 2013-2017"
+  },
+  "hot_frequency_2013_2017": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Hot frequency 2013-2017"
+  },
+  "hot_frequency_2022_2026": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Hot frequency 2022-2026"
+  },
+  "hot_change_class": {
+   "measures": "Change of the surface temperature anomaly at about 11:00, 2013-2026.",
+   "kind": "measured",
+   "title": "Emerging, persistent and faded hotspots"
+  },
+  "afternoon_anomaly_c": {
+   "measures": "Surface temperature from MODIS (1 km) in the afternoon, evening and night.",
+   "kind": "measured",
+   "not_shown": "air temperature",
+   "title": "Afternoon (about 14:05) LST anomaly, MODIS Aqua, summers 2021-2026"
+  },
+  "evening_anomaly_c": {
+   "measures": "Surface temperature from MODIS (1 km) in the afternoon, evening and night.",
+   "kind": "measured",
+   "not_shown": "air temperature",
+   "title": "Evening (about 21:45) LST anomaly, MODIS Terra, summers 2021-2026"
+  },
+  "night_anomaly_c": {
+   "measures": "Surface temperature from MODIS (1 km) in the afternoon, evening and night.",
+   "kind": "measured",
+   "not_shown": "air temperature",
+   "title": "Night (about 03:00) LST anomaly, MODIS Aqua, summers 2021-2026"
+  },
+  "day_night_class": {
+   "measures": "Surface temperature from MODIS (1 km) in the afternoon, evening and night.",
+   "kind": "measured",
+   "not_shown": "air temperature",
+   "title": "Hot by day (Landsat, 11:04) and warm at night (MODIS, about 03:00)"
+  },
+  "street_heat_c": {
+   "measures": "Modelled 10 m surface temperature between buildings at 11:04, and shade from trees and buildings at 10:00, 13:00 and 16:00. Shade is what people feel.",
+   "kind": "modelled",
+   "title": "Street level: modelled 10 m LST anomaly of the space between buildings"
+  },
+  "street_shade": {
+   "measures": "Modelled 10 m surface temperature between buildings at 11:04, and shade from trees and buildings at 10:00, 13:00 and 16:00. Shade is what people feel.",
+   "kind": "modelled",
+   "title": "Street level: share of open ground in shade (15 July, 10:00 / 13:00 / 16:00)"
+  },
+  "ndvi_mean": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "NDVI (mean of build scenes)"
+  },
+  "ndbi_mean": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "NDBI (mean of build scenes)"
+  },
+  "bsi_mean": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Bare soil index (mean of build scenes)"
+  },
+  "albedo_mean": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Shortwave albedo (mean of build scenes)"
+  },
+  "canopy_frac": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Tree canopy share (Meta/WRI canopy height >= 3 m)"
+  },
+  "bldg_frac": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Building footprint share (OSM)"
+  },
+  "road_frac": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Road surface share (OSM, assumed widths)"
+  },
+  "pop_per_cell": {
+   "measures": "Inputs of the model.",
+   "kind": "measured",
+   "title": "Residents per 30 m cell (official 2025 totals, dasymetric)"
+  }
+ }
+}
