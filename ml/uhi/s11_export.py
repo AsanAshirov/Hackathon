@@ -1,4 +1,4 @@
-"""Step 10 - hand-over package for the web map.
+"""Step 11 - hand-over package for the web map.
 
     outputs/web/overlays/*.png     RGBA images warped to Web Mercator (EPSG:3857); every image shares
                                    the same geographic bounds, so one Leaflet/MapLibre imageOverlay
@@ -152,6 +152,33 @@ def main() -> None:
         add(key, f"What-if: +{d} pp tree canopy (model-implied change)", "Scenario", "deg C",
             continuous_png(key, read(key), "BuGn_r", -4, 0),
             note="Association learned across the city; late-morning surface temperature; not a forecast")
+    trend_file = TABLES / "trend_summary.json"
+    if trend_file.exists():  # step 10 is optional (large download)
+        tr = json.loads(trend_file.read_text())
+        span = f"{tr['years'][0]}-{tr['years'][-1]}"
+        e, l = tr["early_period"], tr["late_period"]
+        add("anomaly_trend_c_per_decade", f"Trend of the LST anomaly, {span} (Theil-Sen)", "Change", "deg C per decade",
+            continuous_png("anomaly_trend_c_per_decade", read("anomaly_trend_c_per_decade"), "RdBu_r", -4, 4),
+            note="Relative to the city median of each scene: movement within the city's ranking, not absolute warming")
+        sig = read("anomaly_trend_significant")
+        add("anomaly_trend_significant_c_per_decade", f"Trend of the LST anomaly, significant pixels only (FDR {tr['pixel_trend']['fdr']})",
+            "Change", "deg C per decade",
+            continuous_png("anomaly_trend_significant_c_per_decade",
+                           np.where(sig == 1, read("anomaly_trend_c_per_decade"), np.nan), "RdBu_r", -4, 4),
+            geotiff="../rasters/anomaly_trend_c_per_decade.tif")
+        add("anomaly_change_c", f"Anomaly change: {l[0]}-{l[1]} minus {e[0]}-{e[1]}", "Change", "deg C",
+            continuous_png("anomaly_change_c", read("anomaly_change_c"), "RdBu_r", -6, 6))
+        add("ndvi_change", f"NDVI change: {l[0]}-{l[1]} minus {e[0]}-{e[1]}", "Change", "index",
+            continuous_png("ndvi_change", read("ndvi_change"), "BrBG", -0.3, 0.3))
+        for per_ in (e, l):
+            key = f"hot_frequency_{per_[0]}_{per_[1]}"
+            add(key, f"Hot frequency {per_[0]}-{per_[1]}", "Change", "share 0-1", continuous_png(key, read(key), "YlOrRd", 0, 1))
+        cls = read("hot_change_class")
+        add("hot_change_class", "Emerging, persistent and faded hotspots", "Change", "class",
+            categorical_png("hot_change_class", np.where(cls > 0, cls, np.nan),
+                            {1: (f"Emerging (hot since {l[0]}, not in {e[0]}-{e[1]})", "#d7191c"),
+                             2: ("Persistent in both periods", "#7b3294"),
+                             3: (f"Faded (hot in {e[0]}-{e[1]}, not since {l[0]})", "#2b83ba")}), kind="categorical")
     add("ndvi_mean", "NDVI (mean of build scenes)", "Factors", "index", continuous_png("ndvi_mean", read("ndvi_mean"), "YlGn", 0, 0.7))
     add("ndbi_mean", "NDBI (mean of build scenes)", "Factors", "index", continuous_png("ndbi_mean", read("ndbi_mean"), "PuOr", -0.3, 0.3))
     add("bsi_mean", "Bare soil index (mean of build scenes)", "Factors", "index", continuous_png("bsi_mean", read("bsi_mean"), "YlOrBr", -0.2, 0.3))
@@ -226,6 +253,14 @@ def main() -> None:
                       residents_in_top_decile=int(pr["population_in_top_decile"]), actions_in_top_decile=pr["actions_in_top_decile"]),
         scenario=dict(label=sc["label"], city=sc["curves"]["city"],
                       within_block_slope_c_per_10pp=round(sc["within_block_regression"]["slope_c_per_10pp"], 2)),
+        trends=None if not trend_file.exists() else dict(
+            scenes=tr["scenes"], years=[tr["years"][0], tr["years"][-1]],
+            area_km2=tr["change"]["area_km2"],
+            significant_warming_share_pct=round(tr["pixel_trend"]["share_significant_warming"] * 100, 1),
+            significant_cooling_share_pct=round(tr["pixel_trend"]["share_significant_cooling"] * 100, 1),
+            park=dict(name=tr["park"]["zone"], phases=tr["park"]["phases"],
+                      difference_in_differences_c=tr["park"].get("difference_in_differences_c")),
+            caveat=tr["caveat"]),
         limitations=[
             "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",
             "The thermal band is acquired at 100 m and resampled to 30 m by USGS; objects smaller than ~1 ha are blended.",
@@ -247,7 +282,8 @@ def main() -> None:
             dict(id="sensitive_sites", file="../vectors/sensitive_sites.geojson", title="Schools, kindergartens, hospitals: heat within 100 m"),
             dict(id="reference_zones", file="../vectors/reference_zones.geojson", title="Reference zones of the brief (validation)"),
             dict(id="city", file="../vectors/city.geojson", title="City boundary"),
-        ],
+        ] + ([dict(id="hotspot_change", file="../vectors/hotspot_change.geojson",
+                   title="Emerging and faded hotspots since 2013-2017")] if trend_file.exists() else []),
         tables=sorted(p.name for p in TABLES.glob("*")),
     )
     (WEB / "manifest.json").write_text(json.dumps(manifest, indent=1, default=float))

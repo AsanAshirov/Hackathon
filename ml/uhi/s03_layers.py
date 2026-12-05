@@ -118,6 +118,15 @@ def osm_layers() -> None:
 
     i = polys(gpd.read_parquet(OSM / "industrial.parquet")).to_crs(C.CRS)
     save("industrial_frac", cover_fraction(i.geometry))
+    special_land_use()
+
+
+def special_land_use() -> None:
+    """Airfield and construction land: used only to label hotspots and to pick an action,
+    never as model features (both are subsets of industrial_frac)."""
+    i = polys(gpd.read_parquet(OSM / "industrial.parquet")).to_crs(C.CRS)
+    save("airfield_frac", cover_fraction(i.geometry[i["aeroway"].notna()]))
+    save("construction_frac", cover_fraction(i.geometry[i["landuse"].isin(["construction", "brownfield"])]))
 
 
 def districts_layer() -> None:

@@ -5,10 +5,11 @@
     python -m uhi.pipeline --only 9
 
 Steps
-    0 download ancillary data      4 LST, hotspots, persistence      8 canopy scenarios
-    1 Landsat windows              5 90 m analysis table             9 validation report
-    2 OSM districts and layers     6 correlation, OLS, LightGBM+SHAP 10 web export
-    3 layers on the 30 m grid      7 priority index                  11 figures
+    0 download ancillary data      5 90 m analysis table              10 trends 2013-2026 (large download)
+    1 Landsat windows              6 correlation, OLS, LightGBM+SHAP  11 web export
+    2 OSM districts and layers     7 priority index                   12 figures
+    3 layers on the 30 m grid      8 canopy scenarios
+    4 LST, hotspots, persistence   9 validation report
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import time
 
 STEPS = {
     0: "s00_download", 1: "s01_landsat", 2: "s02_osm", 3: "s03_layers", 4: "s04_hotspots", 5: "s05_features",
-    6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_export", 11: "s11_figures",
+    6: "s06_model", 7: "s07_priority", 8: "s08_scenarios", 9: "s09_validation", 10: "s10_trends", 11: "s11_export", 12: "s12_figures",
 }
 
 

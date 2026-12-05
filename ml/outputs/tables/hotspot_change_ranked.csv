@@ -1,0 +1,293 @@
+change_id,change,district,area_ha,hot_frequency_early,hot_frequency_late,anomaly_change_c,ndvi_change,ndbi_change,albedo_change,trend_c_per_decade,building_share_today,large_roof_share_today,industrial_share_today,likely_reason,lon,lat
+1,emerging,Yangihayot,36.63,0.117,0.888,7.319,-0.361,0.179,0.025,7.165,0.149,0.127,0.878,vegetation or cropland lost: new development or cleared land,69.21438,41.18211
+2,emerging,Olmazor,35.28,0.091,0.866,2.186,-0.033,-0.007,-0.021,2.378,0.307,0.0,0.0,no clear spectral change: verify on site,69.21341,41.37816
+3,emerging,Yashnobod,29.79,0.054,0.83,6.264,-0.203,0.125,0.051,6.634,0.0,0.0,0.077,vegetation or cropland lost: new development or cleared land,69.41174,41.31019
+4,emerging,Shayxontohur,17.28,0.081,0.895,2.017,-0.027,-0.003,-0.021,2.034,0.365,0.0,0.001,no clear spectral change: verify on site,69.2104,41.33439
+5,emerging,Shayxontohur,13.59,0.119,0.874,2.506,-0.098,0.068,-0.036,2.247,0.493,0.004,0.02,vegetation or cropland lost: new development or cleared land,69.18673,41.33254
+6,emerging,Bektemir,13.5,0.024,0.871,9.453,-0.05,0.174,0.054,9.642,0.069,0.035,0.76,vegetation or cropland lost: new development or cleared land,69.34078,41.24221
+7,emerging,Yangihayot,13.32,0.0,0.957,13.143,-0.58,0.395,0.024,13.442,0.473,0.453,0.136,vegetation or cropland lost: new development or cleared land,69.20207,41.19118
+8,emerging,Yashnobod,12.15,0.012,0.854,9.322,-0.407,0.245,0.019,9.606,0.164,0.08,0.963,vegetation or cropland lost: new development or cleared land,69.41251,41.31926
+9,emerging,Sergeli,11.97,0.021,0.868,6.172,-0.085,-0.042,-0.049,5.892,0.585,0.555,0.977,vegetation or cropland lost: new development or cleared land,69.25278,41.21594
+10,emerging,Yashnobod,11.34,0.142,0.804,4.823,-0.22,0.126,0.048,4.925,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.38782,41.29543
+11,emerging,Yashnobod,10.8,0.024,0.791,4.237,-0.247,0.165,0.055,4.031,0.002,0.0,0.981,vegetation or cropland lost: new development or cleared land,69.36404,41.30523
+12,emerging,Yangihayot,10.62,0.23,0.801,11.138,-0.376,0.329,0.057,10.407,0.365,0.365,0.517,vegetation or cropland lost: new development or cleared land,69.25439,41.16784
+13,emerging,Bektemir,10.17,0.025,0.929,7.719,-0.022,0.14,0.043,7.45,0.034,0.0,0.665,surface became more built-up or bare,69.36162,41.25592
+14,emerging,Sergeli,9.81,0.059,0.938,4.371,-0.077,0.052,-0.004,4.532,0.497,0.401,0.987,vegetation or cropland lost: new development or cleared land,69.23886,41.22543
+15,emerging,Shayxontohur,9.09,0.099,0.851,1.591,-0.019,-0.006,-0.016,1.746,0.245,0.0,0.111,no clear spectral change: verify on site,69.18443,41.34349
+16,emerging,Shayxontohur,9.0,0.0,0.831,2.298,-0.044,0.002,-0.013,2.46,0.216,0.0,0.0,no clear spectral change: verify on site,69.20569,41.31873
+17,emerging,Yangihayot,8.01,0.212,0.98,6.56,-0.24,-0.014,0.014,5.142,0.576,0.547,0.935,vegetation or cropland lost: new development or cleared land,69.23952,41.21029
+18,emerging,Yashnobod,7.83,0.053,0.846,7.04,-0.295,0.19,0.025,7.423,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.40043,41.30754
+19,emerging,Uchtepa,7.83,0.027,0.899,2.288,-0.017,-0.032,-0.022,2.502,0.292,0.0,0.0,no clear spectral change: verify on site,69.15308,41.27692
+20,emerging,Uchtepa,7.65,0.04,0.918,2.73,-0.038,0.008,-0.023,2.786,0.286,0.002,0.0,no clear spectral change: verify on site,69.15846,41.27989
+21,emerging,Uchtepa,6.84,0.043,0.85,1.801,-0.034,0.002,-0.01,1.944,0.282,0.0,0.0,no clear spectral change: verify on site,69.14575,41.28504
+22,emerging,Yashnobod,5.76,0.095,0.945,5.832,-0.148,0.147,-0.009,5.75,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.4693,41.34065
+23,emerging,Sergeli,5.58,0.112,0.848,4.522,-0.247,0.148,-0.015,3.892,0.242,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.28418,41.23438
+24,emerging,Uchtepa,5.4,0.011,0.813,1.907,-0.053,0.01,-0.015,1.935,0.417,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.18929,41.31808
+25,emerging,Yangihayot,5.22,0.039,0.964,6.5,-0.051,-0.027,-0.114,5.735,0.354,0.297,0.724,vegetation or cropland lost: new development or cleared land,69.24925,41.18082
+26,emerging,Sergeli,4.86,0.061,0.884,6.156,-0.104,0.098,0.017,5.165,0.0,0.0,0.947,vegetation or cropland lost: new development or cleared land,69.25772,41.19661
+27,emerging,Olmazor,4.68,0.113,0.894,3.39,-0.084,0.04,-0.014,3.192,0.425,0.228,0.996,vegetation or cropland lost: new development or cleared land,69.24584,41.36918
+28,emerging,Yangihayot,4.68,0.124,0.833,7.471,-0.352,0.189,0.034,7.913,0.068,0.042,1.0,vegetation or cropland lost: new development or cleared land,69.21117,41.18563
+29,emerging,Yashnobod,4.59,0.053,0.98,9.99,0.014,-0.072,-0.152,9.105,0.622,0.577,1.0,no clear spectral change: verify on site,69.31957,41.29874
+30,emerging,Sergeli,4.41,0.126,0.92,4.743,0.0,-0.086,-0.038,4.658,0.936,0.936,1.0,no clear spectral change: verify on site,69.27315,41.20806
+31,emerging,Yunusobod,4.32,0.094,0.878,2.098,-0.024,-0.021,-0.02,1.915,0.229,0.0,0.0,no clear spectral change: verify on site,69.27649,41.38519
+32,emerging,Bektemir,4.32,0.044,0.94,8.854,0.043,0.112,0.062,7.937,0.0,0.0,0.0,surface became more built-up or bare,69.29038,41.22004
+33,emerging,Yangihayot,4.32,0.0,0.886,11.12,-0.449,0.38,0.053,10.703,0.217,0.166,0.292,vegetation or cropland lost: new development or cleared land,69.19348,41.19039
+34,emerging,Sergeli,4.23,0.118,0.806,4.262,-0.237,0.157,-0.005,3.957,0.226,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.28595,41.23114
+35,emerging,Shayxontohur,4.14,0.054,0.803,1.752,-0.025,0.004,-0.012,1.887,0.328,0.0,0.0,no clear spectral change: verify on site,69.17239,41.3331
+36,emerging,Yashnobod,4.14,0.089,0.985,5.905,-0.039,-0.044,-0.029,5.562,0.454,0.424,1.0,no clear spectral change: verify on site,69.32656,41.29885
+37,emerging,Yashnobod,3.96,0.101,0.946,4.138,-0.195,0.069,-0.017,4.502,0.274,0.239,0.998,vegetation or cropland lost: new development or cleared land,69.34934,41.30352
+38,emerging,Sergeli,3.96,0.084,0.911,2.54,-0.146,0.099,-0.011,2.755,0.229,0.183,0.381,vegetation or cropland lost: new development or cleared land,69.24315,41.2238
+39,emerging,Olmazor,3.78,0.047,0.88,4.478,-0.028,-0.04,-0.009,4.637,0.499,0.296,1.0,no clear spectral change: verify on site,69.2587,41.35496
+40,emerging,Yashnobod,3.78,0.033,0.889,5.46,-0.009,-0.023,-0.061,5.311,0.419,0.304,0.739,no clear spectral change: verify on site,69.3346,41.25843
+41,emerging,Yashnobod,3.69,0.103,0.967,3.767,-0.163,0.125,-0.017,3.681,0.215,0.192,0.968,vegetation or cropland lost: new development or cleared land,69.31941,41.30171
+42,emerging,Sergeli,3.69,0.045,0.87,4.943,-0.263,0.156,0.013,4.102,0.134,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.28437,41.23681
+43,emerging,Uchtepa,3.6,0.011,0.819,1.987,-0.047,0.01,-0.029,2.11,0.265,0.0,0.0,no clear spectral change: verify on site,69.18901,41.31389
+44,emerging,Mirobod,3.51,0.027,0.868,3.119,-0.191,0.051,-0.034,3.075,0.377,0.368,0.311,vegetation or cropland lost: new development or cleared land,69.29481,41.28921
+45,emerging,Yunusobod,3.42,0.068,0.822,1.62,-0.033,-0.004,-0.015,1.799,0.268,0.0,0.0,no clear spectral change: verify on site,69.26453,41.37657
+46,emerging,Sergeli,3.15,0.01,0.916,8.656,-0.001,-0.033,-0.104,8.927,0.581,0.567,1.0,no clear spectral change: verify on site,69.25256,41.20473
+47,emerging,Yangihayot,3.15,0.018,0.822,13.538,-0.359,0.456,0.067,13.985,0.013,0.0,0.121,vegetation or cropland lost: new development or cleared land,69.24635,41.16934
+48,emerging,Chilonzor,3.06,0.165,0.923,3.95,-0.018,-0.054,-0.056,4.384,0.592,0.571,1.0,no clear spectral change: verify on site,69.18309,41.24783
+49,emerging,Bektemir,3.06,0.088,0.848,5.399,-0.064,0.075,0.039,4.66,0.04,0.0,0.194,vegetation or cropland lost: new development or cleared land,69.34922,41.24663
+50,emerging,Yashnobod,2.97,0.0,0.798,7.769,-0.381,0.236,0.041,8.282,0.021,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.37945,41.30518
+51,emerging,Bektemir,2.97,0.115,0.854,2.94,-0.093,0.075,0.0,2.81,0.188,0.0,0.831,vegetation or cropland lost: new development or cleared land,69.35374,41.22216
+52,emerging,Olmazor,2.88,0.082,0.874,2.256,-0.065,0.037,-0.016,2.351,0.248,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.21576,41.38261
+53,emerging,Olmazor,2.88,0.024,0.863,2.539,-0.044,0.011,-0.023,2.737,0.426,0.0,0.0,no clear spectral change: verify on site,69.22292,41.37841
+54,emerging,Yunusobod,2.88,0.09,0.876,2.578,-0.005,0.059,-0.018,2.578,0.3,0.0,0.0,surface became more built-up or bare,69.27058,41.3648
+55,emerging,Uchtepa,2.88,0.095,0.869,1.438,-0.033,0.008,-0.005,1.598,0.517,0.0,0.0,no clear spectral change: verify on site,69.14309,41.29504
+56,emerging,Yashnobod,2.79,0.102,0.806,4.752,-0.293,0.174,0.046,5.027,0.0,0.0,0.448,vegetation or cropland lost: new development or cleared land,69.38126,41.30747
+57,emerging,Chilonzor,2.79,0.12,0.89,1.607,-0.017,-0.052,-0.016,1.775,0.201,0.0,0.0,no clear spectral change: verify on site,69.2357,41.2907
+58,emerging,Uchtepa,2.7,0.114,0.877,1.435,-0.03,-0.005,-0.011,1.595,0.381,0.0,0.0,no clear spectral change: verify on site,69.14792,41.29233
+59,emerging,Yangihayot,2.7,0.073,0.904,8.025,-0.39,0.261,0.006,8.133,0.43,0.372,0.0,vegetation or cropland lost: new development or cleared land,69.19267,41.21835
+60,emerging,Olmazor,2.61,0.133,0.854,1.784,-0.033,0.001,-0.011,1.998,0.325,0.0,0.0,no clear spectral change: verify on site,69.22612,41.37125
+61,emerging,Chilonzor,2.61,0.038,0.853,2.156,-0.032,0.012,-0.011,2.386,0.183,0.0,0.0,no clear spectral change: verify on site,69.17177,41.23204
+62,emerging,Olmazor,2.52,0.187,0.901,3.736,-0.026,0.017,-0.06,3.838,0.289,0.192,1.0,no clear spectral change: verify on site,69.23121,41.38907
+63,emerging,Shayxontohur,2.52,0.111,0.845,1.908,-0.018,-0.05,-0.02,2.063,0.559,0.0,0.0,no clear spectral change: verify on site,69.18283,41.34727
+64,emerging,Olmazor,2.43,0.0,0.839,3.326,-0.05,0.054,-0.04,3.565,0.368,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.22721,41.37435
+65,emerging,Sergeli,2.43,0.121,0.966,4.243,-0.129,0.139,0.022,3.952,0.397,0.247,0.871,vegetation or cropland lost: new development or cleared land,69.21422,41.24142
+66,emerging,Shayxontohur,2.34,0.107,0.855,1.524,-0.049,0.002,-0.021,1.687,0.476,0.0,0.0,no clear spectral change: verify on site,69.19373,41.33537
+67,emerging,Chilonzor,2.34,0.009,0.894,3.617,0.006,-0.018,-0.03,3.785,0.372,0.024,0.156,no clear spectral change: verify on site,69.17286,41.24136
+68,emerging,Shayxontohur,2.25,0.028,0.864,2.021,-0.038,-0.007,-0.029,2.162,0.209,0.0,0.0,no clear spectral change: verify on site,69.22626,41.30666
+69,emerging,Yashnobod,2.25,0.042,0.858,6.034,-0.346,0.207,0.028,5.538,0.134,0.066,0.164,vegetation or cropland lost: new development or cleared land,69.36284,41.28199
+70,emerging,Olmazor,2.16,0.067,0.87,2.477,-0.028,-0.003,-0.015,2.687,0.316,0.0,0.0,no clear spectral change: verify on site,69.22863,41.37057
+71,emerging,Yunusobod,2.07,0.052,0.814,4.426,0.11,0.078,-0.015,4.388,0.342,0.232,1.0,surface became more built-up or bare,69.30356,41.36202
+72,emerging,Sergeli,2.07,0.082,0.804,1.879,-0.047,-0.033,-0.041,2.119,0.268,0.0,0.0,no clear spectral change: verify on site,69.22403,41.231
+73,emerging,Sergeli,2.07,0.127,0.835,5.444,-0.285,0.153,0.055,5.708,0.062,0.062,0.923,vegetation or cropland lost: new development or cleared land,69.2739,41.21697
+74,emerging,Mirzo Ulug'bek,1.98,0.019,0.901,3.545,-0.026,0.187,-0.037,3.406,0.503,0.285,0.0,surface became more built-up or bare,69.31991,41.3313
+75,emerging,Uchtepa,1.98,0.01,0.812,1.924,-0.039,-0.008,-0.011,2.09,0.201,0.0,0.0,no clear spectral change: verify on site,69.15475,41.30219
+76,emerging,Yashnobod,1.98,0.037,0.905,2.026,-0.213,0.047,-0.027,2.202,0.438,0.107,0.0,vegetation or cropland lost: new development or cleared land,69.34578,41.27448
+77,emerging,Bektemir,1.98,0.064,0.883,6.293,-0.287,0.103,-0.042,5.704,0.0,0.0,1.0,vegetation or cropland lost: new development or cleared land,69.32449,41.20604
+78,emerging,Shayxontohur,1.89,0.011,0.937,4.254,-0.026,-0.026,-0.041,3.618,0.652,0.652,0.09,no clear spectral change: verify on site,69.20469,41.34426
+79,emerging,Yashnobod,1.89,0.062,0.827,7.134,-0.426,0.263,0.061,6.821,0.366,0.336,1.0,vegetation or cropland lost: new development or cleared land,69.40749,41.31941
+80,emerging,Chilonzor,1.89,0.024,0.929,3.823,-0.017,-0.032,-0.065,3.609,0.501,0.43,1.0,no clear spectral change: verify on site,69.18808,41.24241
+81,emerging,Chilonzor,1.89,0.0,0.905,3.569,-0.007,-0.008,-0.02,3.802,0.312,0.157,1.0,no clear spectral change: verify on site,69.18128,41.24215
+82,emerging,Sergeli,1.89,0.115,0.895,3.328,-0.081,0.082,-0.006,3.043,0.008,0.0,0.156,vegetation or cropland lost: new development or cleared land,69.26292,41.19984
+83,emerging,Yangihayot,1.89,0.077,0.78,8.579,-0.38,0.248,0.019,9.589,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.20438,41.18577
+84,emerging,Yunusobod,1.8,0.115,0.857,1.847,-0.005,-0.044,-0.011,2.169,0.226,0.0,0.0,no clear spectral change: verify on site,69.2595,41.37618
+85,emerging,Mirzo Ulug'bek,1.8,0.154,0.935,2.81,-0.001,-0.043,-0.074,2.954,0.319,0.261,1.0,no clear spectral change: verify on site,69.32337,41.34251
+86,emerging,Chilonzor,1.8,0.019,0.881,1.826,-0.074,0.03,-0.013,1.982,0.157,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.22156,41.29694
+87,emerging,Yashnobod,1.8,0.137,0.774,4.186,-0.14,0.088,0.035,4.332,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.38028,41.29369
+88,emerging,Uchtepa,1.8,0.069,0.85,2.235,-0.029,-0.006,-0.028,2.27,0.082,0.0,0.0,no clear spectral change: verify on site,69.14433,41.29112
+89,emerging,Uchtepa,1.8,0.067,0.829,1.74,-0.048,0.0,-0.006,1.944,0.139,0.0,0.0,no clear spectral change: verify on site,69.1454,41.28936
+90,emerging,Yangihayot,1.8,0.098,0.902,2.914,-0.02,-0.012,-0.069,2.666,0.221,0.138,0.983,no clear spectral change: verify on site,69.25198,41.19338
+91,emerging,Sergeli,1.71,0.059,0.897,3.437,-0.125,0.072,-0.026,3.631,0.0,0.0,1.0,vegetation or cropland lost: new development or cleared land,69.23393,41.24652
+92,emerging,Sergeli,1.71,0.053,0.825,3.747,-0.235,0.113,-0.008,3.672,0.297,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.28742,41.23856
+93,emerging,Chilonzor,1.71,0.043,0.878,1.925,-0.053,0.0,-0.01,2.162,0.14,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.17052,41.23555
+94,emerging,Bektemir,1.71,0.091,0.895,4.363,-0.088,0.091,0.045,4.042,0.047,0.004,0.009,vegetation or cropland lost: new development or cleared land,69.31297,41.22971
+95,emerging,Olmazor,1.62,0.0,0.874,5.73,-0.05,-0.05,-0.056,5.994,0.64,0.537,1.0,no clear spectral change: verify on site,69.26016,41.35996
+96,emerging,Chilonzor,1.62,0.075,0.863,1.467,-0.018,-0.041,-0.045,1.68,0.247,0.0,0.0,no clear spectral change: verify on site,69.23354,41.28962
+97,emerging,Yashnobod,1.62,0.002,0.855,4.543,-0.087,-0.021,-0.014,4.501,0.801,0.801,1.0,vegetation or cropland lost: new development or cleared land,69.38825,41.27813
+98,emerging,Sergeli,1.62,0.177,0.868,2.745,-0.165,0.121,-0.032,2.666,0.358,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.21687,41.23304
+99,emerging,Sergeli,1.62,0.058,0.806,3.332,-0.092,0.117,0.065,3.148,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.26937,41.20321
+100,emerging,Olmazor,1.53,0.127,0.834,1.654,-0.051,0.003,-0.016,1.729,0.26,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.21716,41.37221
+101,emerging,Mirzo Ulug'bek,1.44,0.08,0.804,4.143,-0.131,0.071,0.034,3.934,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.45236,41.40598
+102,emerging,Olmazor,1.44,0.005,0.865,3.177,-0.01,-0.017,-0.001,3.381,0.623,0.549,0.91,no clear spectral change: verify on site,69.24921,41.35891
+103,emerging,Yunusobod,1.44,0.096,0.948,3.309,-0.087,0.038,0.004,2.63,0.293,0.293,0.984,vegetation or cropland lost: new development or cleared land,69.3065,41.33823
+104,emerging,Shayxontohur,1.44,0.007,0.805,1.468,-0.035,-0.003,-0.012,1.62,0.22,0.0,0.0,no clear spectral change: verify on site,69.19959,41.3163
+105,emerging,Uchtepa,1.44,0.0,0.808,2.113,-0.015,-0.011,-0.027,2.278,0.283,0.0,0.0,no clear spectral change: verify on site,69.17054,41.3127
+106,emerging,Uchtepa,1.44,0.0,0.827,2.69,-0.023,0.0,-0.019,2.968,0.483,0.0,0.0,no clear spectral change: verify on site,69.14667,41.29531
+107,emerging,Sergeli,1.44,0.062,0.83,4.383,-0.231,0.13,0.005,3.756,0.056,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.28096,41.23614
+108,emerging,Yangihayot,1.44,0.038,0.773,6.928,-0.45,0.194,0.111,6.567,0.604,0.599,0.806,vegetation or cropland lost: new development or cleared land,69.20599,41.18739
+109,emerging,Yangihayot,1.35,0.108,0.91,3.651,-0.037,-0.076,-0.041,3.752,0.6,0.43,1.0,no clear spectral change: verify on site,69.23386,41.17734
+110,emerging,Yunusobod,1.26,0.003,0.806,1.803,-0.024,-0.015,-0.034,1.979,0.464,0.0,0.0,no clear spectral change: verify on site,69.26744,41.34373
+111,emerging,Yashnobod,1.26,0.124,0.787,4.272,-0.247,0.142,0.035,4.814,0.0,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.40401,41.30658
+112,emerging,Yashnobod,1.26,0.047,0.792,2.737,-0.209,0.114,0.041,2.858,0.0,0.0,1.0,vegetation or cropland lost: new development or cleared land,69.37103,41.30493
+113,emerging,Sergeli,1.26,0.0,0.799,6.33,-0.34,0.194,0.009,6.17,0.329,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.24946,41.23716
+114,emerging,Bektemir,1.26,0.049,0.854,3.504,0.005,-0.04,-0.059,3.748,0.573,0.476,0.988,no clear spectral change: verify on site,69.3164,41.23416
+115,emerging,Yangihayot,1.26,0.063,0.801,7.386,-0.396,0.205,0.013,7.399,0.276,0.276,1.0,vegetation or cropland lost: new development or cleared land,69.20224,41.18807
+116,emerging,Yunusobod,1.17,0.003,0.826,2.733,-0.073,0.041,-0.011,2.768,0.207,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.27064,41.38074
+117,emerging,Shayxontohur,1.17,0.112,0.816,1.554,-0.025,-0.013,-0.021,1.618,0.293,0.0,0.0,no clear spectral change: verify on site,69.18224,41.32849
+118,emerging,Yashnobod,1.17,0.0,0.825,5.873,-0.276,0.176,0.039,6.117,0.009,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.39631,41.30701
+119,emerging,Sergeli,1.17,0.0,0.828,6.283,-0.258,0.204,-0.039,6.206,0.397,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.22655,41.23613
+120,emerging,Yangihayot,1.17,0.065,0.807,4.323,-0.041,0.053,-0.003,4.56,0.0,0.0,0.0,surface became more built-up or bare,69.26087,41.17998
+121,emerging,Shayxontohur,1.08,0.18,0.837,1.058,0.029,0.043,-0.026,1.188,0.382,0.171,0.072,surface became more built-up or bare,69.18767,41.34943
+122,emerging,Uchtepa,1.08,0.0,0.814,2.527,-0.044,0.01,-0.007,2.736,0.174,0.0,0.0,no clear spectral change: verify on site,69.16909,41.30433
+123,emerging,Uchtepa,1.08,0.103,0.903,1.496,-0.016,-0.044,-0.017,1.635,0.31,0.0,0.0,no clear spectral change: verify on site,69.16022,41.26853
+124,emerging,Olmazor,0.99,0.135,0.789,1.405,-0.059,0.021,-0.071,1.52,0.227,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.18679,41.35551
+125,emerging,Uchtepa,0.99,0.003,0.81,2.18,-0.043,0.03,-0.02,2.329,0.197,0.0,0.0,surface became more built-up or bare,69.17177,41.30365
+126,emerging,Yashnobod,0.99,0.168,0.805,6.215,-0.354,0.246,0.02,6.471,0.152,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.3814,41.30071
+127,emerging,Uchtepa,0.99,0.024,0.873,4.393,-0.195,0.141,-0.043,4.024,0.391,0.0,0.0,vegetation or cropland lost: new development or cleared land,69.13785,41.27586
+128,emerging,Sergeli,0.99,0.203,0.86,3.4,-0.105,0.174,-0.021,3.746,0.407,0.391,0.0,vegetation or cropland lost: new development or cleared land,69.22561,41.22343
+129,emerging,Bektemir,0.99,0.136,0.831,1.606,-0.053,-0.008,-0.016,1.788,0.371,0.361,1.0,vegetation or cropland lost: new development or cleared land,69.31687,41.2216
+130,faded,Yashnobod,37.17,0.903,0.067,-5.281,-0.077,0.041,0.048,-4.795,0.359,0.3,0.818,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.34678,41.2599
+131,faded,Sergeli,30.96,0.943,0.046,-4.023,-0.044,0.003,0.034,-3.928,0.114,0.054,0.655,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.28159,41.21547
+132,faded,Bektemir,30.42,0.937,0.053,-4.776,-0.026,-0.018,0.012,-4.61,0.186,0.046,0.473,no clear spectral change: verify on site,69.30648,41.21824
+133,faded,Mirobod,20.61,0.961,0.04,-5.757,-0.016,0.042,0.074,-5.378,0.241,0.16,0.791,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.29392,41.29124
+134,faded,Mirzo Ulug'bek,18.54,0.922,0.04,-5.413,0.016,0.016,0.065,-5.507,0.341,0.295,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.39209,41.3512
+135,faded,Bektemir,16.2,0.859,0.069,-3.281,0.028,-0.029,-0.01,-3.498,0.229,0.0,0.0,no clear spectral change: verify on site,69.36986,41.23981
+136,faded,Bektemir,16.2,0.883,0.02,-4.144,-0.021,0.005,0.019,-4.108,0.293,0.066,0.228,no clear spectral change: verify on site,69.32691,41.22401
+137,faded,Olmazor,15.39,0.893,0.004,-6.293,-0.096,0.063,0.053,-6.341,0.425,0.265,0.934,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24597,41.35391
+138,faded,Yashnobod,14.85,0.954,0.021,-5.246,-0.072,0.024,0.003,-5.334,0.167,0.005,0.292,no clear spectral change: verify on site,69.30875,41.2831
+139,faded,Mirobod,13.77,0.961,0.0,-7.209,-0.067,0.063,0.074,-6.999,0.409,0.298,0.588,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.289,41.27247
+140,faded,Sergeli,13.68,0.957,0.035,-5.475,-0.009,0.025,0.058,-5.421,0.274,0.152,0.929,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.2601,41.21052
+141,faded,Yashnobod,13.14,0.914,0.084,-3.314,-0.04,0.007,0.039,-3.293,0.212,0.096,0.485,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.35177,41.2546
+142,faded,Yashnobod,12.42,0.941,0.019,-5.961,-0.041,-0.039,0.062,-5.455,0.321,0.258,0.858,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.29961,41.30162
+143,faded,Yashnobod,11.16,0.949,0.032,-4.801,-0.056,0.048,0.08,-4.501,0.344,0.221,0.975,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.33393,41.26829
+144,faded,Mirzo Ulug'bek,10.89,0.91,0.077,-3.523,-0.041,0.011,0.039,-3.51,0.161,0.105,0.68,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30846,41.33524
+145,faded,Yashnobod,10.89,0.946,0.0,-4.626,0.014,-0.022,-0.016,-4.666,0.154,0.0,0.0,no clear spectral change: verify on site,69.32973,41.2879
+146,faded,Sergeli,10.44,0.895,0.076,-3.181,-0.013,-0.002,0.011,-3.113,0.206,0.142,0.644,no clear spectral change: verify on site,69.27048,41.21049
+147,faded,Mirobod,10.17,0.972,0.039,-4.88,-0.065,0.03,0.038,-4.264,0.312,0.123,0.817,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30401,41.26527
+148,faded,Yashnobod,10.08,0.968,0.025,-5.33,-0.079,0.061,0.057,-4.954,0.298,0.227,0.923,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.35381,41.3008
+149,faded,Chilonzor,9.99,0.933,0.078,-2.922,-0.104,0.052,0.045,-2.904,0.162,0.018,0.957,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.20852,41.25198
+150,faded,Mirzo Ulug'bek,9.9,0.933,0.018,-7.617,-0.089,0.089,0.1,-7.13,0.498,0.491,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.40048,41.34429
+151,faded,Yashnobod,9.63,0.876,0.052,-3.634,-0.033,0.001,0.02,-2.372,0.154,0.09,0.587,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32251,41.29455
+152,faded,Chilonzor,9.63,0.922,0.005,-7.377,-0.05,0.07,0.049,-6.952,0.343,0.281,0.761,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.18972,41.25066
+153,faded,Sergeli,9.36,0.902,0.02,-5.953,-0.075,-0.029,0.011,-6.146,0.193,0.037,0.034,no clear spectral change: verify on site,69.26155,41.21647
+154,faded,Yunusobod,9.27,0.867,0.053,-4.043,-0.02,-0.018,0.005,-4.156,0.082,0.008,0.452,no clear spectral change: verify on site,69.30893,41.35875
+155,faded,Bektemir,9.27,0.927,0.005,-6.009,0.009,0.012,0.057,-5.921,0.224,0.132,0.494,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.34776,41.24164
+156,faded,Bektemir,9.09,0.902,0.03,-6.475,-0.036,0.005,0.061,-5.865,0.285,0.219,0.894,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.36806,41.25508
+157,faded,Chilonzor,8.91,0.956,0.01,-7.098,-0.051,0.033,0.08,-6.953,0.264,0.203,0.066,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.18292,41.25229
+158,faded,Yashnobod,8.64,0.893,0.082,-3.404,-0.082,-0.001,0.007,-3.281,0.114,0.037,0.747,no clear spectral change: verify on site,69.33034,41.30236
+159,faded,Mirobod,8.46,0.948,0.051,-2.999,-0.047,0.015,0.003,-2.958,0.286,0.071,0.212,no clear spectral change: verify on site,69.2979,41.28029
+160,faded,Yashnobod,8.37,0.943,0.066,-3.939,-0.008,-0.006,0.032,-4.059,0.251,0.159,0.978,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30451,41.2954
+161,faded,Yangihayot,7.38,0.954,0.033,-5.02,-0.015,-0.096,0.04,-5.172,0.199,0.106,0.935,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.231,41.1787
+162,faded,Yashnobod,7.29,0.833,0.032,-4.026,-0.022,-0.043,0.016,-4.342,0.134,0.102,0.296,no clear spectral change: verify on site,69.33859,41.30423
+163,faded,Bektemir,7.11,0.873,0.0,-3.485,0.005,-0.005,0.01,-3.726,0.126,0.0,0.0,no clear spectral change: verify on site,69.29607,41.21259
+164,faded,Bektemir,6.93,0.909,0.025,-4.394,0.017,0.003,0.012,-4.569,0.203,0.124,0.375,no clear spectral change: verify on site,69.37644,41.24898
+165,faded,Sergeli,6.66,0.955,0.07,-2.897,-0.028,0.001,0.018,-2.862,0.101,0.023,0.884,no clear spectral change: verify on site,69.25261,41.26472
+166,faded,Yashnobod,6.39,0.915,0.003,-7.081,-0.053,0.022,0.087,-6.942,0.446,0.41,0.981,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.33469,41.27681
+167,faded,Sergeli,6.21,0.957,0.03,-4.447,-0.004,0.01,0.039,-4.337,0.2,0.103,0.608,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.25295,41.25945
+168,faded,Yashnobod,6.03,0.941,0.032,-4.477,-0.114,0.059,-0.015,-4.046,0.26,0.0,0.108,no clear spectral change: verify on site,69.30951,41.29282
+169,faded,Yakkasaroy,5.94,0.931,0.046,-6.694,-0.067,0.053,0.063,-6.814,0.638,0.541,0.963,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24691,41.27297
+170,faded,Yunusobod,5.76,0.952,0.069,-6.224,-0.052,-0.008,0.016,-6.189,0.204,0.089,0.705,no clear spectral change: verify on site,69.24303,41.38513
+171,faded,Mirzo Ulug'bek,5.67,0.956,0.029,-4.509,-0.028,0.033,0.016,-4.169,0.265,0.176,0.647,no clear spectral change: verify on site,69.32772,41.35047
+172,faded,Yangihayot,5.67,0.923,0.149,-1.903,-0.016,-0.012,-0.001,-1.996,0.062,0.0,1.0,no clear spectral change: verify on site,69.24347,41.19043
+173,faded,Sergeli,5.58,0.975,0.109,-5.565,-0.024,0.019,0.026,-4.996,0.419,0.358,0.92,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.27876,41.26614
+174,faded,Yashnobod,5.58,0.971,0.124,-5.438,-0.097,0.096,0.045,-3.889,0.356,0.26,0.653,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.35109,41.26257
+175,faded,Chilonzor,5.22,0.946,0.034,-4.033,-0.081,0.081,0.059,-4.078,0.32,0.227,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.18108,41.23391
+176,faded,Yangihayot,4.95,0.9,0.076,-4.088,-0.058,-0.001,0.035,-4.417,0.211,0.07,0.955,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24466,41.19664
+177,faded,Yashnobod,4.86,0.91,0.042,-3.156,-0.061,0.063,0.031,-3.028,0.343,0.187,0.999,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32962,41.26466
+178,faded,Bektemir,4.86,0.845,0.099,-1.941,-0.028,0.012,-0.002,-1.886,0.372,0.243,0.468,no clear spectral change: verify on site,69.32698,41.23832
+179,faded,Bektemir,4.68,0.835,0.122,-2.727,-0.035,-0.014,-0.038,-2.859,0.232,0.0,0.005,no clear spectral change: verify on site,69.36746,41.24401
+180,faded,Yashnobod,4.59,0.883,0.073,-2.763,-0.066,0.034,0.023,-2.722,0.192,0.102,0.712,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32715,41.27305
+181,faded,Bektemir,4.5,0.877,0.038,-3.504,-0.022,0.017,0.044,-3.47,0.297,0.213,0.881,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.31814,41.22497
+182,faded,Yangihayot,4.5,0.976,0.036,-6.101,0.022,-0.076,0.026,-6.082,0.018,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.27041,41.19523
+183,faded,Olmazor,4.32,0.807,0.125,-3.129,-0.044,-0.011,0.071,-3.267,0.531,0.519,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.25031,41.36431
+184,faded,Olmazor,4.32,0.944,0.028,-4.328,0.018,-0.013,-0.021,-4.287,0.195,0.0,0.0,no clear spectral change: verify on site,69.23679,41.34623
+185,faded,Bektemir,4.32,0.946,0.073,-6.182,-0.078,-0.034,0.016,-6.234,0.0,0.0,0.097,no clear spectral change: verify on site,69.30955,41.22432
+186,faded,Uchtepa,4.23,0.957,0.047,-3.638,-0.031,0.002,-0.002,-3.352,0.249,0.063,0.0,no clear spectral change: verify on site,69.18587,41.31295
+187,faded,Yashnobod,4.23,0.979,0.134,-2.809,-0.083,0.033,0.015,-2.719,0.293,0.033,0.825,no clear spectral change: verify on site,69.31501,41.28186
+188,faded,Chilonzor,4.23,0.9,0.129,-8.459,-0.121,0.22,0.065,-3.949,0.683,0.671,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.1915,41.24687
+189,faded,Yashnobod,4.05,0.899,0.095,-2.848,-0.104,0.071,0.044,-2.76,0.103,0.0,0.988,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.3435,41.24908
+190,faded,Yangihayot,4.05,0.909,0.115,-3.057,-0.116,-0.02,0.044,-3.236,0.222,0.215,0.867,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.2375,41.19517
+191,faded,Yashnobod,3.96,0.916,0.0,-6.154,-0.093,0.033,0.095,-5.884,0.252,0.179,0.926,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32664,41.27805
+192,faded,Olmazor,3.87,0.975,0.043,-4.954,-0.028,0.022,0.073,-4.645,0.326,0.292,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24635,41.36013
+193,faded,Sergeli,3.78,0.971,0.044,-4.187,0.051,-0.052,-0.01,-4.164,0.144,0.0,0.759,"greening: new park, planting or irrigation",69.24829,41.25676
+194,faded,Sergeli,3.6,0.972,0.079,-4.034,0.11,-0.107,-0.017,-4.017,0.03,0.0,0.165,"greening: new park, planting or irrigation",69.26404,41.21213
+195,faded,Yunusobod,3.51,0.844,0.14,-1.925,0.01,-0.014,-0.001,-2.044,0.032,0.0,0.981,no clear spectral change: verify on site,69.25526,41.36957
+196,faded,Yunusobod,3.51,0.889,0.096,-2.541,0.001,0.025,0.032,-2.481,0.219,0.157,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30609,41.36498
+197,faded,Mirzo Ulug'bek,3.51,0.977,0.051,-4.636,-0.051,-0.029,0.076,-4.146,0.462,0.449,0.957,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32518,41.3448
+198,faded,Olmazor,3.42,0.867,0.042,-4.777,-0.087,0.006,0.052,-4.77,0.151,0.0,0.269,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.2551,41.352
+199,faded,Bektemir,3.33,0.935,0.018,-6.038,0.03,-0.057,-0.003,-5.265,0.0,0.0,0.0,no clear spectral change: verify on site,69.29789,41.21786
+200,faded,Bektemir,3.24,0.827,0.092,-1.992,-0.033,0.008,0.015,-1.805,0.272,0.105,0.57,no clear spectral change: verify on site,69.31299,41.23242
+201,faded,Bektemir,3.15,0.895,0.063,-3.964,-0.061,0.048,0.068,-3.611,0.368,0.264,0.997,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32802,41.23115
+202,faded,Bektemir,3.15,0.849,0.03,-3.089,-0.06,0.069,0.033,-3.092,0.385,0.245,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.36468,41.22605
+203,faded,Sergeli,3.15,0.858,0.13,-2.009,-0.007,-0.008,0.004,-2.041,0.003,0.0,0.166,no clear spectral change: verify on site,69.26992,41.20618
+204,faded,Yangihayot,3.15,0.941,0.082,-4.0,-0.149,0.054,0.014,-4.066,0.447,0.402,0.0,no clear spectral change: verify on site,69.25247,41.1804
+205,faded,Yashnobod,3.06,0.947,0.055,-3.399,-0.007,-0.008,0.006,-3.957,0.124,0.039,0.462,no clear spectral change: verify on site,69.30542,41.29932
+206,faded,Yakkasaroy,3.06,0.943,0.126,-1.622,-0.011,-0.011,0.016,-1.365,0.073,0.052,0.779,no clear spectral change: verify on site,69.22789,41.26004
+207,faded,Chilonzor,2.97,0.931,0.095,-3.279,-0.078,0.033,0.026,-3.306,0.318,0.0,0.78,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.21229,41.25359
+208,faded,Bektemir,2.97,0.942,0.074,-3.59,-0.011,-0.114,0.06,-3.518,0.265,0.2,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.39253,41.24528
+209,faded,Yashnobod,2.88,0.942,0.0,-8.566,-0.124,0.144,0.099,-7.034,0.702,0.702,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.33194,41.29924
+210,faded,Mirobod,2.88,0.923,0.059,-2.895,-0.05,0.016,0.001,-3.073,0.196,0.0,0.353,no clear spectral change: verify on site,69.29946,41.28893
+211,faded,Yashnobod,2.88,0.957,0.082,-3.042,-0.053,0.023,0.017,-3.037,0.033,0.008,0.84,no clear spectral change: verify on site,69.31611,41.28632
+212,faded,Bektemir,2.88,0.898,0.057,-2.493,-0.08,0.001,0.024,-2.577,0.072,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30725,41.23013
+213,faded,Yashnobod,2.79,0.902,0.064,-1.863,0.004,-0.011,0.002,-1.567,0.047,0.0,0.366,no clear spectral change: verify on site,69.29663,41.29691
+214,faded,Yashnobod,2.7,0.895,0.167,-2.721,-0.074,0.002,0.062,-3.002,0.0,0.0,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.40262,41.31361
+215,faded,Uchtepa,2.7,0.831,0.0,-12.142,-0.115,0.06,0.215,-7.778,0.641,0.577,0.866,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.18106,41.29201
+216,faded,Sergeli,2.7,0.894,0.078,-3.013,-0.04,0.008,0.032,-2.889,0.179,0.066,0.756,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.25835,41.26579
+217,faded,Bektemir,2.7,0.865,0.049,-3.156,-0.022,-0.006,0.012,-3.128,0.069,0.0,0.309,no clear spectral change: verify on site,69.32067,41.22915
+218,faded,Bektemir,2.61,0.883,0.058,-2.295,-0.093,0.036,0.028,-2.345,0.137,0.0,0.58,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.3629,41.26105
+219,faded,Bektemir,2.61,0.838,0.117,-2.465,-0.028,0.028,0.035,-2.386,0.334,0.196,0.17,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.3325,41.2333
+220,faded,Chilonzor,2.52,0.879,0.092,-1.911,-0.145,0.071,0.03,-1.711,0.31,0.239,0.687,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.16662,41.24853
+221,faded,Yangihayot,2.43,0.953,0.155,-3.776,-0.021,-0.0,0.034,-3.993,0.293,0.293,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.23387,41.18112
+222,faded,Yunusobod,2.34,0.886,0.07,-3.993,-0.079,0.017,0.031,-4.037,0.197,0.129,0.33,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24087,41.38297
+223,faded,Chilonzor,2.34,0.904,0.114,-1.956,-0.091,0.033,-0.005,-1.754,0.154,0.149,0.938,no clear spectral change: verify on site,69.1948,41.24402
+224,faded,Bektemir,2.34,0.859,0.089,-3.685,0.055,-0.055,-0.007,-4.27,0.017,0.0,0.0,"greening: new park, planting or irrigation",69.30079,41.22677
+225,faded,Sergeli,2.34,0.979,0.065,-4.04,-0.093,0.027,0.066,-3.782,0.207,0.203,0.916,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.23382,41.21693
+226,faded,Yakkasaroy,2.25,0.885,0.073,-2.534,0.008,-0.051,-0.009,-2.531,0.153,0.089,0.718,no clear spectral change: verify on site,69.2182,41.25547
+227,faded,Sergeli,2.25,0.912,0.078,-3.021,-0.052,0.088,-0.014,-2.498,0.48,0.459,0.96,no clear spectral change: verify on site,69.2597,41.19971
+228,faded,Mirzo Ulug'bek,2.16,0.936,0.121,-2.45,-0.053,0.003,0.05,-2.559,0.347,0.22,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32122,41.34251
+229,faded,Mirobod,2.16,0.804,0.013,-2.803,-0.001,0.035,0.024,-2.803,0.218,0.197,0.862,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.28728,41.28842
+230,faded,Yashnobod,2.16,0.917,0.064,-3.18,0.021,-0.056,0.005,-3.032,0.148,0.008,0.0,no clear spectral change: verify on site,69.37145,41.28386
+231,faded,Yakkasaroy,2.16,0.939,0.092,-3.296,-0.115,0.088,0.041,-3.251,0.403,0.233,0.458,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.26109,41.27889
+232,faded,Yakkasaroy,2.16,0.902,0.013,-4.682,-0.033,-0.028,0.021,-4.67,0.23,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.26608,41.27442
+233,faded,Sergeli,2.16,0.843,0.0,-4.831,-0.018,-0.01,0.012,-4.707,0.218,0.17,0.99,no clear spectral change: verify on site,69.24252,41.24772
+234,faded,Yashnobod,2.07,0.905,0.0,-4.056,-0.052,0.041,0.047,-3.903,0.249,0.153,0.955,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.34162,41.26639
+235,faded,Mirobod,2.07,0.957,0.099,-2.383,-0.008,-0.005,0.027,-2.362,0.036,0.0,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.31318,41.25484
+236,faded,Sergeli,2.07,0.926,0.057,-2.87,0.002,-0.027,-0.003,-2.799,0.264,0.122,1.0,no clear spectral change: verify on site,69.24521,41.24893
+237,faded,Bektemir,2.07,0.913,0.133,-3.532,-0.1,0.003,0.029,-3.484,0.258,0.168,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.35935,41.23417
+238,faded,Yashnobod,1.98,0.928,0.043,-4.525,-0.066,0.046,0.036,-4.289,0.275,0.02,0.316,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32616,41.25413
+239,faded,Sergeli,1.98,0.932,0.066,-3.055,-0.074,0.044,0.047,-3.051,0.284,0.202,0.985,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.25308,41.24688
+240,faded,Yangihayot,1.98,0.93,0.137,-3.094,0.004,-0.036,-0.001,-3.248,0.033,0.0,0.407,no clear spectral change: verify on site,69.2292,41.17383
+241,faded,Yashnobod,1.8,0.913,0.173,-3.214,-0.099,0.055,0.017,-2.444,0.139,0.135,0.472,no clear spectral change: verify on site,69.36519,41.31874
+242,faded,Bektemir,1.8,0.833,0.115,-2.776,0.049,-0.041,-0.031,-2.728,0.065,0.0,0.0,no clear spectral change: verify on site,69.35166,41.23433
+243,faded,Olmazor,1.62,0.936,0.0,-7.375,-0.031,0.033,0.131,-6.798,0.653,0.569,0.974,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.22924,41.39191
+244,faded,Shayxontohur,1.62,0.84,0.028,-4.341,-0.034,-0.057,0.03,-4.354,0.387,0.248,0.332,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.26594,41.32725
+245,faded,Yashnobod,1.62,0.878,0.032,-2.487,-0.032,0.011,0.0,-2.318,0.119,0.0,0.0,no clear spectral change: verify on site,69.36392,41.31469
+246,faded,Yakkasaroy,1.62,0.893,0.037,-1.693,0.006,0.008,-0.001,-1.69,0.068,0.0,0.247,no clear spectral change: verify on site,69.27183,41.27684
+247,faded,Sergeli,1.62,0.865,0.129,-2.675,-0.071,-0.003,-0.033,-2.105,0.282,0.0,0.0,no clear spectral change: verify on site,69.28711,41.24964
+248,faded,Bektemir,1.62,0.829,0.058,-4.582,-0.031,-0.015,-0.045,-4.139,0.13,0.0,0.0,no clear spectral change: verify on site,69.37087,41.24575
+249,faded,Olmazor,1.53,0.894,0.007,-4.014,-0.051,0.084,0.049,-3.725,0.279,0.111,0.789,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24097,41.36027
+250,faded,Sergeli,1.53,0.896,0.085,-3.567,-0.069,0.068,0.055,-3.147,0.585,0.459,0.886,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.24004,41.25542
+251,faded,Sergeli,1.53,0.932,0.01,-3.933,-0.08,0.063,0.059,-3.403,0.366,0.288,0.704,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.29571,41.25205
+252,faded,Yangihayot,1.53,0.941,0.148,-2.525,-0.003,0.018,0.086,-2.517,0.461,0.302,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.23995,41.18179
+253,faded,Olmazor,1.44,0.865,0.07,-2.718,0.12,-0.106,-0.014,-2.553,0.007,0.007,0.0,"greening: new park, planting or irrigation",69.17461,41.35931
+254,faded,Uchtepa,1.44,0.899,0.128,-5.787,-0.042,0.017,0.062,-5.845,0.422,0.344,0.991,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.15156,41.31584
+255,faded,Sergeli,1.44,0.849,0.074,-1.957,-0.059,0.039,0.002,-1.978,0.201,0.0,0.222,no clear spectral change: verify on site,69.21758,41.22926
+256,faded,Sergeli,1.44,0.875,0.099,-2.19,0.007,-0.01,0.003,-2.205,0.135,0.0,0.0,no clear spectral change: verify on site,69.29721,41.22611
+257,faded,Sergeli,1.44,0.921,0.192,-2.288,0.09,-0.082,-0.007,-2.256,0.054,0.0,0.927,"greening: new park, planting or irrigation",69.25725,41.21323
+258,faded,Sergeli,1.44,0.844,0.031,-2.973,-0.01,-0.022,-0.03,-2.964,0.021,0.021,1.0,no clear spectral change: verify on site,69.27065,41.2082
+259,faded,Olmazor,1.35,0.908,0.0,-5.243,-0.06,0.102,0.079,-5.189,0.731,0.683,0.935,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.22879,41.36557
+260,faded,Olmazor,1.35,0.808,0.019,-1.655,0.014,-0.037,-0.008,-1.775,0.174,0.0,0.041,no clear spectral change: verify on site,69.23458,41.32948
+261,faded,Shayxontohur,1.35,0.941,0.118,-1.814,-0.012,-0.0,-0.0,-1.82,0.343,0.102,0.865,no clear spectral change: verify on site,69.23887,41.32704
+262,faded,Shayxontohur,1.35,0.885,0.053,-1.749,0.002,-0.002,0.009,-1.743,0.341,0.104,0.998,no clear spectral change: verify on site,69.23349,41.32583
+263,faded,Yashnobod,1.35,0.949,0.0,-5.474,-0.146,0.084,0.113,-3.922,0.159,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.32517,41.30629
+264,faded,Bektemir,1.35,0.905,0.146,-2.127,-0.044,0.0,0.001,-2.253,0.22,0.0,0.0,no clear spectral change: verify on site,69.3681,41.22955
+265,faded,Bektemir,1.35,0.869,0.034,-2.362,0.021,-0.006,-0.009,-2.439,0.37,0.193,0.0,no clear spectral change: verify on site,69.33851,41.21775
+266,faded,Yangihayot,1.35,0.854,0.014,-3.867,0.046,-0.085,0.007,-4.114,0.122,0.059,0.202,no clear spectral change: verify on site,69.25857,41.18647
+267,faded,Mirzo Ulug'bek,1.26,0.852,0.101,-1.781,0.096,-0.064,-0.023,-1.912,0.089,0.0,0.018,"greening: new park, planting or irrigation",69.39224,41.34607
+268,faded,Mirzo Ulug'bek,1.26,0.83,0.153,-1.43,0.022,-0.031,-0.021,-1.537,0.423,0.0,0.0,no clear spectral change: verify on site,69.39097,41.34351
+269,faded,Shayxontohur,1.26,0.923,0.027,-2.878,-0.047,0.04,0.051,-2.374,0.516,0.339,0.718,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.19051,41.33956
+270,faded,Yashnobod,1.26,0.84,0.007,-2.869,-0.075,0.012,0.018,-3.103,0.111,0.006,0.688,no clear spectral change: verify on site,69.33345,41.27897
+271,faded,Yashnobod,1.17,0.82,0.002,-5.621,-0.022,-0.043,0.029,-5.601,0.0,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.42461,41.30488
+272,faded,Yakkasaroy,1.17,0.84,0.0,-3.032,0.006,0.015,-0.047,-3.368,0.299,0.13,0.049,no clear spectral change: verify on site,69.26807,41.27874
+273,faded,Uchtepa,1.17,0.828,0.148,-1.138,-0.046,0.016,0.004,-0.996,0.122,0.0,0.331,no clear spectral change: verify on site,69.14771,41.27855
+274,faded,Uchtepa,1.17,0.867,0.114,-2.014,0.01,-0.03,0.035,-2.045,0.303,0.201,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.16901,41.27298
+275,faded,Yashnobod,1.17,0.861,0.072,-2.073,-0.047,0.078,0.01,-1.866,0.299,0.271,0.818,no clear spectral change: verify on site,69.31891,41.27185
+276,faded,Bektemir,1.17,0.891,0.136,-2.702,0.039,-0.06,-0.008,-2.7,0.169,0.15,0.831,no clear spectral change: verify on site,69.36579,41.26428
+277,faded,Chilonzor,1.17,0.902,0.05,-4.697,0.004,0.014,0.032,-4.793,0.532,0.395,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.16915,41.2592
+278,faded,Sergeli,1.17,0.873,0.086,-3.179,-0.019,0.028,0.025,-2.341,0.111,0.071,0.729,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.21407,41.25115
+279,faded,Bektemir,1.17,0.858,0.114,-2.078,-0.076,0.039,-0.017,-1.763,0.404,0.0,0.0,no clear spectral change: verify on site,69.35684,41.23229
+280,faded,Sergeli,1.17,0.893,0.147,-3.846,-0.081,0.064,0.079,-2.225,0.603,0.603,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.26491,41.20646
+281,faded,Shayxontohur,1.08,0.907,0.091,-1.703,0.005,-0.021,0.029,-1.61,0.056,0.0,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.23636,41.32542
+282,faded,Yashnobod,1.08,0.824,0.128,-3.341,-0.205,-0.047,0.08,-3.538,0.0,0.0,1.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.40263,41.31577
+283,faded,Mirobod,1.08,0.918,0.072,-2.092,-0.064,0.021,0.019,-2.053,0.206,0.157,0.0,no clear spectral change: verify on site,69.29318,41.28651
+284,faded,Bektemir,1.08,0.988,0.096,-2.752,-0.002,0.026,0.051,-1.932,0.227,0.0,0.049,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.36109,41.25781
+285,faded,Bektemir,1.08,0.901,0.052,-2.306,0.027,0.002,-0.001,-2.331,0.035,0.0,0.0,no clear spectral change: verify on site,69.29429,41.21436
+286,faded,Sergeli,1.08,0.897,0.157,-1.572,-0.088,0.042,0.007,-1.39,0.13,0.0,0.764,no clear spectral change: verify on site,69.25364,41.20675
+287,faded,Yangihayot,1.08,0.894,0.14,-2.854,0.12,-0.101,-0.023,-2.948,0.065,0.056,0.331,"greening: new park, planting or irrigation",69.22443,41.19154
+288,faded,Yashnobod,0.99,0.938,0.093,-2.348,-0.038,0.043,0.044,-2.327,0.078,0.0,0.0,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.31074,41.28606
+289,faded,Chilonzor,0.99,0.846,0.04,-3.243,0.022,-0.029,0.002,-2.777,0.169,0.0,0.0,no clear spectral change: verify on site,69.23208,41.28233
+290,faded,Sergeli,0.99,0.839,0.152,-1.227,-0.019,0.002,0.005,-1.322,0.114,0.0,0.975,no clear spectral change: verify on site,69.27269,41.26833
+291,faded,Mirobod,0.99,0.881,0.023,-2.13,-0.113,0.13,0.054,-1.794,0.369,0.0,0.278,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.30772,41.25418
+292,faded,Chilonzor,0.99,0.92,0.163,-2.118,-0.012,0.001,0.03,-1.938,0.129,0.0,0.949,"brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)",69.17127,41.24758

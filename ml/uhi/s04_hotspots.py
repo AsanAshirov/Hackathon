@@ -113,27 +113,42 @@ def getis_ord_gi_star(x: np.ndarray, radius: int = 2) -> np.ndarray:
 
 
 def air_temperature(date: str, hour_utc: int = 6) -> dict:
-    """Air temperature at Tashkent airport (WMO 38457) from the Meteostat hourly bulk file."""
-    path = C.RAW / "weather" / "meteostat_hourly_38457.csv.gz"
-    if not path.exists():
-        return {}
-    df = _weather(path)
+    """Air temperature at Tashkent airport (WMO 38457) from the Meteostat hourly files.
+
+    The source of the value is returned with it: 'metar' / 'synop' / 'isd_lite' are station
+    observations, 'dwd_mosmix' and similar are model output and must not be read as measurements.
+    """
+    df = _weather()
     day = df[df["date"] == date]
-    if day.empty:
+    if day.empty or day["temp"].notna().sum() == 0:
         return {}
-    at = day[day["hour"] == hour_utc]["temp"]
-    return dict(air_temp_overpass_c=float(at.iloc[0]) if len(at) and pd.notna(at.iloc[0]) else None,
+    at = day[day["hour"] == hour_utc]
+    ok = len(at) and pd.notna(at["temp"].iloc[0])
+    return dict(air_temp_overpass_c=float(at["temp"].iloc[0]) if ok else None,
+                air_temp_source=str(at["source"].iloc[0]) if ok else None,
                 air_temp_day_max_c=float(day["temp"].max()))
 
 
 _WEATHER = {}
 
 
-def _weather(path) -> pd.DataFrame:
-    if "df" not in _WEATHER:
+def _weather() -> pd.DataFrame:
+    """Per-year files (with a source column) take precedence over the multi-year bulk file."""
+    if "df" in _WEATHER:
+        return _WEATHER["df"]
+    folder, parts = C.RAW / "weather", []
+    for path in sorted(folder.glob("meteostat_hourly_38457_*.csv.gz")):
+        d = pd.read_csv(path, usecols=["year", "month", "day", "hour", "temp", "temp_source"])
+        d["date"] = pd.to_datetime(d[["year", "month", "day"]]).dt.strftime("%Y-%m-%d")
+        parts.append(d.rename(columns=dict(temp_source="source"))[["date", "hour", "temp", "source"]])
+    bulk = folder / "meteostat_hourly_38457.csv.gz"
+    if bulk.exists():
         cols = ["date", "hour", "temp", "dwpt", "rhum", "prcp", "snow", "wdir", "wspd", "wpgt", "pres", "tsun", "coco"]
-        with gzip.open(path, "rt") as f:
-            _WEATHER["df"] = pd.read_csv(f, names=cols, usecols=["date", "hour", "temp"])
+        with gzip.open(bulk, "rt") as f:
+            d = pd.read_csv(f, names=cols, usecols=["date", "hour", "temp"])
+        parts.append(d.assign(source="meteostat bulk (source not given)"))
+    df = pd.concat(parts) if parts else pd.DataFrame(columns=["date", "hour", "temp", "source"])
+    _WEATHER["df"] = df.dropna(subset=["temp"]).drop_duplicates(["date", "hour"], keep="first")
     return _WEATHER["df"]
 
 
@@ -242,7 +257,8 @@ def main() -> None:
     idx = np.arange(1, n_patch + 1)
     mean_of = lambda a: ndimage.mean(np.nan_to_num(a), lab, idx)  # noqa: E731
     feat = {k: mean_of(load_layer(k)) for k in ("wc_built", "wc_bare", "wc_crop", "wc_grass", "wc_tree", "bldg_frac",
-                                               "bldg_large_frac", "industrial_frac", "road_frac", "canopy_frac")}
+                                               "bldg_large_frac", "industrial_frac", "road_frac", "canopy_frac",
+                                               "airfield_frac", "construction_frac")}
     ndvi_mean = np.nanmean(np.stack([scenes[i].ndvi for i in core]), 0)
     bsi_mean = np.nanmean(np.stack([scenes[i].bsi for i in core]), 0)
     geoms = {int(v): shape(g) for g, v in features.shapes(lab.astype("int32"), mask=pers, connectivity=8,
@@ -256,8 +272,12 @@ def main() -> None:
     recs = []
     for j, k in enumerate(idx):
         f = {name: float(v[j]) for name, v in feat.items()}
-        if f["industrial_frac"] >= 0.5 or f["bldg_large_frac"] >= 0.25:
-            kind = "industrial / large roofs"
+        if f["airfield_frac"] >= 0.5:
+            kind = "airfield (apron, runways, dry grass)"
+        elif f["construction_frac"] >= 0.5:
+            kind = "construction site / brownfield"
+        elif f["industrial_frac"] >= 0.5 or f["bldg_large_frac"] >= 0.25:
+            kind = "industrial / commercial / large roofs"
         elif f["wc_built"] >= 0.5 and f["bldg_frac"] >= 0.20:
             kind = "dense built-up"
         elif f["wc_built"] >= 0.5:
@@ -296,6 +316,7 @@ def main() -> None:
     print(hs.groupby("surface_type")["area_ha"].agg(["count", "sum"]).round(1).to_string())
 
     # ---- district statistics ------------------------------------------------------------
+    airfield = load_layer("airfield_frac") >= 0.5
     drows = []
     for i in sorted(scenes, key=lambda i: scenes[i].date):
         sc, s = scenes[i], std[i]
@@ -327,6 +348,9 @@ def main() -> None:
             vs_green_ref_c=float(np.mean([np.nanmedian(scenes[i].lst[sel]) - std[i]["green_median"] for i in build])),
             hot_area_ha=float(pers[sel].sum() * 0.09), hot_share=float(pers[sel].mean()),
             very_hot_area_ha=float((cls[sel] == 2).sum() * 0.09),
+            # the airfield is one 4 km2 hotspot inside Sergeli; shown separately so that it does not hide the rest
+            hot_area_excl_airfield_ha=float((pers & ~airfield)[sel].sum() * 0.09),
+            hot_share_excl_airfield=float((pers & ~airfield)[sel].sum() / max((sel & ~airfield).sum(), 1)),
             mean_hot_frequency=float(np.nanmean(freq[sel])),
             population=float(np.nansum(pop[district == did])), population_in_hotspots=float(np.nansum(pop[sel & pers])),
             canopy_share=float(np.nanmean(canopy[district == did])), ndvi_mean=float(np.nanmean(ndvi_mean[sel])),
@@ -416,12 +440,23 @@ def main() -> None:
         sup.filter(RuntimeWarning)
         z90 = block_reduce(np.where(city & land_any, mean_z, np.nan), f, np.nanmean)
     gi = getis_ord_gi_star(z90, radius=2)
-    gi_hot = gi >= 1.96
     pers90 = block_reduce(pers.astype("float32"), f, np.mean) >= 0.5
     ok90 = np.isfinite(z90)
-    srows.append(dict(rule="Getis-Ord Gi* >= 1.96 (90 m grid, 450 m window)", area_km2=gi_hot.sum() * (30 * f) ** 2 / 1e6,
-                      share_of_land=gi_hot.sum() / ok90.sum(), jaccard_vs_primary=jaccard(gi_hot, pers90, ok90),
-                      primary_inside_alternative=float(gi_hot[pers90 & ok90].mean())))
+    # With strong spatial autocorrelation the conventional 95 % threshold flags a third of the city,
+    # so stricter thresholds, a false-discovery-rate threshold and an equal-area threshold are reported too.
+    pvals = stats.norm.sf(gi[ok90])
+    order = np.sort(pvals)
+    passed = order <= 0.05 * np.arange(1, order.size + 1) / order.size
+    z_fdr = float(stats.norm.isf(order[np.nonzero(passed)[0].max()])) if passed.any() else np.inf
+    z_area = float(np.nanquantile(gi[ok90], 1 - pers90[ok90].mean()))
+    for label, thr_gi in [("Getis-Ord Gi* >= 1.96 (p < 0.05)", 1.96), ("Getis-Ord Gi* >= 2.58 (p < 0.01)", 2.58),
+                          ("Getis-Ord Gi* >= 3.29 (p < 0.001)", 3.29),
+                          (f"Getis-Ord Gi* >= {z_fdr:.2f} (FDR 0.05)", z_fdr),
+                          (f"Getis-Ord Gi* >= {z_area:.2f} (same area as the primary rule)", z_area)]:
+        gi_hot = gi >= thr_gi
+        srows.append(dict(rule=label + ", 90 m grid, 450 m window", area_km2=gi_hot.sum() * (30 * f) ** 2 / 1e6,
+                          share_of_land=gi_hot.sum() / ok90.sum(), jaccard_vs_primary=jaccard(gi_hot, pers90, ok90),
+                          primary_inside_alternative=float(gi_hot[pers90 & ok90].mean())))
     gi30 = np.kron(gi, np.ones((f, f)))
     gi_full = np.full(GRID.shape, np.nan, "float32")
     gi_full[:gi30.shape[0], :gi30.shape[1]] = gi30

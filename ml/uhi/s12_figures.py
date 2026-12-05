@@ -1,4 +1,4 @@
-"""Step 11 - static figures for the README, the methodology and the slides (outputs/figures)."""
+"""Step 12 - static figures for the README, the methodology and the slides (outputs/figures)."""
 from __future__ import annotations
 
 import json
@@ -89,14 +89,14 @@ def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw=dict(width_ratios=[1.5, 1]))
     piv.plot.barh(ax=axes[0], color=["#bdbdbd", "#3182bd", "#08519c"], width=0.8)
     axes[0].set_xlabel("R2 (out-of-fold)"), axes[0].set_ylabel("")
-    axes[0].set_title("Same model, three validation schemes: random CV is optimistic")
+    axes[0].set_title("Three validation schemes: random CV is optimistic", fontsize=10)
     axes[0].legend(fontsize=8, loc="lower right")
     for c in axes[0].containers:
         axes[0].bar_label(c, fmt="%.2f", fontsize=7, padding=2)
     g = g.sort_values("share")
     axes[1].barh(g["group"], g["share"] * 100, color="#d95f0e")
     axes[1].set_xlabel("share of mean |SHAP|, %")
-    axes[1].set_title("What the model associates with the LST anomaly")
+    axes[1].set_title("Factor groups, share of mean |SHAP|", fontsize=10)
     for y, v in enumerate(g["share"] * 100):
         axes[1].text(v + 0.5, y, f"{v:.0f}%", va="center", fontsize=8)
     fig.tight_layout()
@@ -157,6 +157,51 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(FIG / "shap_dependence.png", dpi=150)
     plt.close(fig)
+    # 7. change since 2013 (only if step 10 has been run)
+    if (TABLES / "trend_summary.json").exists():
+        tr = json.loads((TABLES / "trend_summary.json").read_text())
+        e, l = tr["early_period"], tr["late_period"]
+        fig, axes = plt.subplots(1, 3, figsize=(19, 6.2), gridspec_kw=dict(width_ratios=[1, 1, 0.9]))
+        sig = read("anomaly_trend_significant")
+        im = axes[0].imshow(np.where(sig == 1, read("anomaly_trend_c_per_decade"), np.nan), extent=EXTENT, cmap="RdBu_r", vmin=-4, vmax=4)
+        base_map(axes[0], d, f"Significant trend of the LST anomaly {tr['years'][0]}-{tr['years'][-1]}, deg C per decade")
+        fig.colorbar(im, ax=axes[0], fraction=0.035, pad=0.01)
+        cls = read("hot_change_class")
+        from matplotlib.colors import ListedColormap
+        from matplotlib.patches import Patch
+        axes[1].imshow(np.where(cls > 0, cls, np.nan), extent=EXTENT, cmap=ListedColormap(["#d7191c", "#7b3294", "#2b83ba"]),
+                       vmin=0.5, vmax=3.5, interpolation="nearest")
+        base_map(axes[1], d, f"Hotspots: {e[0]}-{e[1]} versus {l[0]}-{l[1]}", labels=False)
+        a = tr["change"]["area_km2"]
+        axes[1].legend(handles=[Patch(color="#d7191c", label=f"emerging, {a['emerging']:.1f} km2"),
+                                Patch(color="#7b3294", label=f"persistent, {a['persistent']:.1f} km2"),
+                                Patch(color="#2b83ba", label=f"faded, {a['faded']:.1f} km2")], loc="lower right", fontsize=8)
+        pk = pd.read_csv(TABLES / "park_before_after.csv", parse_dates=["date"])
+        axes[2].axhline(0, color="black", linewidth=0.7)
+        axes[2].axvspan(pd.Timestamp("2021-05-01"), pd.Timestamp("2021-08-31"), color="#fdae61", alpha=0.5, label="construction, May-Aug 2021")
+        axes[2].plot(pk["date"], pk["anomaly_mean_c"], "o-", color="#1a9641", markersize=3.5, label="park")
+        axes[2].plot(pk["date"], pk["ring_anomaly_mean_c"], "o-", color="#888888", markersize=3, label="ring 300-900 m around it")
+        axes[2].set_ylabel("LST anomaly vs city median, deg C")
+        axes[2].set_title("Yangi O'zbekiston Park: before, during and after", fontsize=10)
+        axes[2].legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(FIG / "change_since_2013.png", dpi=150)
+        plt.close(fig)
+
+        dy = pd.read_csv(TABLES / "district_anomaly_by_year.csv")
+        fig, ax = plt.subplots(figsize=(11, 5))
+        piv = dy.pivot(index="year", columns="district", values="anomaly_median_c")
+        order = piv.iloc[-3:].mean().sort_values(ascending=False).index
+        cmap_ = plt.get_cmap("tab20")
+        for k, name in enumerate(order):
+            ax.plot(piv.index, piv[name], "o-", markersize=3, color=cmap_(k), label=name)
+        ax.axhline(0, color="black", linewidth=0.7)
+        ax.set_ylabel("district median LST anomaly vs city median, deg C")
+        ax.set_title("District anomalies by year (mean of all clear summer scenes of the year)")
+        ax.legend(fontsize=7, ncol=2, loc="center left", bbox_to_anchor=(1.0, 0.5))
+        fig.tight_layout()
+        fig.savefig(FIG / "district_anomaly_by_year.png", dpi=150)
+        plt.close(fig)
     print("figures:", sorted(p.name for p in FIG.glob("*.png")))
 
 

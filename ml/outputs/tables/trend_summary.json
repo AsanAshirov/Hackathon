@@ -1,0 +1,295 @@
+{
+  "scenes": 87,
+  "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "first_date": "2013-06-06",
+  "last_date": "2026-08-29",
+  "scenes_per_year": {
+    "2013": 5,
+    "2014": 6,
+    "2015": 6,
+    "2016": 4,
+    "2017": 5,
+    "2018": 4,
+    "2019": 5,
+    "2020": 5,
+    "2021": 4,
+    "2022": 6,
+    "2023": 8,
+    "2024": 10,
+    "2025": 10,
+    "2026": 9
+  },
+  "early_period": [
+    2013,
+    2017
+  ],
+  "late_period": [
+    2022,
+    2026
+  ],
+  "scenes_early": 26,
+  "scenes_late": 43,
+  "baseline": {
+    "definition": "land with |NDVI change| <= 0.03, |NDBI change| <= 0.03 and |albedo change| <= 0.015 between the periods",
+    "stable_share_of_city": 0.10571725251112916,
+    "stable_area_km2": 46.2726,
+    "city_median_rise_vs_unchanged_land_c": 0.6727677583694458,
+    "explanation": "The city median rises as vegetated land is built over, which makes every unchanged place look cooler in anomaly terms. Trends are therefore measured against unchanged land."
+  },
+  "pixel_trend": {
+    "method": "Theil-Sen slope of the yearly mean anomaly, Mann-Kendall test, Benjamini-Hochberg FDR",
+    "fdr": 0.05,
+    "min_years": 8,
+    "pixels": 486335,
+    "share_significant_warming": 0.2947289419844346,
+    "share_significant_cooling": 0.1696320437558473,
+    "area_significant_warming_km2": 129.0033,
+    "area_significant_cooling_km2": 74.2482,
+    "trend_p05_p50_p95_c_per_decade": [
+      -3.0492519855499265,
+      0.36838364601135254,
+      3.980198764801025
+    ],
+    "against_moving_city_median": {
+      "share_significant_warming": 0.1662578263953859,
+      "share_significant_cooling": 0.2885829726423145,
+      "area_significant_warming_km2": 72.7713,
+      "area_significant_cooling_km2": 126.3132,
+      "trend_p05_p50_p95_c_per_decade": [
+        -3.7571388006210324,
+        -0.3349609375,
+        3.2852255821228025
+      ]
+    }
+  },
+  "change": {
+    "definition": "hot frequency <= 25 % in 2013-2017 and >= 75 % in 2022-2026 (emerging); the reverse (faded); >= 75 % in both (persistent); patches >= 1 ha",
+    "area_km2": {
+      "emerging": 5.5386,
+      "persistent": 11.0115,
+      "faded": 7.9245
+    },
+    "patches": {
+      "emerging": 129,
+      "faded": 163
+    },
+    "classes": [
+      {
+        "change": "emerging",
+        "area_km2": 5.539,
+        "anomaly_change_c": 4.947,
+        "ndvi_change": -0.148,
+        "ndbi_change": 0.085,
+        "albedo_change": -0.0,
+        "share_industrial_land": 0.376,
+        "share_large_roofs": 0.157,
+        "share_construction_land": 0.051,
+        "building_share_today": 0.262,
+        "canopy_share_today": 0.053
+      },
+      {
+        "change": "persistent",
+        "area_km2": 11.012,
+        "anomaly_change_c": -0.676,
+        "ndvi_change": -0.026,
+        "ndbi_change": 0.003,
+        "albedo_change": 0.002,
+        "share_industrial_land": 0.842,
+        "share_large_roofs": 0.157,
+        "share_construction_land": 0.014,
+        "building_share_today": 0.181,
+        "canopy_share_today": 0.011
+      },
+      {
+        "change": "faded",
+        "area_km2": 7.924,
+        "anomaly_change_c": -4.442,
+        "ndvi_change": -0.04,
+        "ndbi_change": 0.014,
+        "albedo_change": 0.033,
+        "share_industrial_land": 0.612,
+        "share_large_roofs": 0.2,
+        "share_construction_land": 0.049,
+        "building_share_today": 0.249,
+        "canopy_share_today": 0.036
+      }
+    ],
+    "emerging_by_reason_ha": {
+      "no clear spectral change: verify on site": 200.9,
+      "surface became more built-up or bare": 24.7,
+      "vegetation or cropland lost: new development or cleared land": 328.3
+    },
+    "faded_by_reason_ha": {
+      "brighter surface: new or re-roofed buildings, new paving (metal roofs read too cold: verify)": 480.0,
+      "greening: new park, planting or irrigation": 14.9,
+      "no clear spectral change: verify on site": 297.5
+    },
+    "pixel_correlation_anomaly_change_vs_ndvi_change": -0.31935759247582374
+  },
+  "city": {
+    "ndvi_city_mean": {
+      "slope_per_decade": -0.06972513596216849,
+      "p_value": 3.947712157037554e-05,
+      "n_years": 14
+    },
+    "ndvi_city_mean_early": 0.31289812942345935,
+    "ndvi_city_mean_late": 0.2533745249029663,
+    "robust_sigma": {
+      "slope_per_decade": 0.06461212038993858,
+      "p_value": 0.667174486232646,
+      "n_years": 14
+    },
+    "p95_minus_p05": {
+      "slope_per_decade": -0.07717217339409643,
+      "p_value": 0.7471887597172815,
+      "n_years": 14
+    }
+  },
+  "park": {
+    "zone": "Yangi O'zbekiston Park",
+    "area_ha": 81.63,
+    "control": "ring 300-900 m around the park, without green spaces and water",
+    "control_area_ha": 351.53999999999996,
+    "phases": {
+      "up to 2020": {
+        "scenes": 40,
+        "park_anomaly_c": -3.7174672704190015,
+        "ring_anomaly_c": -1.7622550807893276,
+        "park_minus_ring_c": -1.955212189629674,
+        "ndvi": 0.5047627195715905
+      },
+      "2021 (construction)": {
+        "scenes": 4,
+        "park_anomaly_c": 2.653184175491333,
+        "ring_anomaly_c": -0.18992909789085388,
+        "park_minus_ring_c": 2.843113273382187,
+        "ndvi": 0.13830198347568512
+      },
+      "2022 onwards": {
+        "scenes": 43,
+        "park_anomaly_c": -5.270426212355148,
+        "ring_anomaly_c": -0.7793599078756606,
+        "park_minus_ring_c": -4.491066304479488,
+        "ndvi": 0.4592073171637779
+      }
+    },
+    "by_year": [
+      {
+        "year": 2013,
+        "anomaly_mean_c": -4.428,
+        "ring_anomaly_mean_c": -2.231,
+        "park_minus_ring_c": -2.196,
+        "ndvi_mean": 0.523
+      },
+      {
+        "year": 2014,
+        "anomaly_mean_c": -5.018,
+        "ring_anomaly_mean_c": -2.005,
+        "park_minus_ring_c": -3.012,
+        "ndvi_mean": 0.561
+      },
+      {
+        "year": 2015,
+        "anomaly_mean_c": -5.207,
+        "ring_anomaly_mean_c": -2.222,
+        "park_minus_ring_c": -2.985,
+        "ndvi_mean": 0.551
+      },
+      {
+        "year": 2016,
+        "anomaly_mean_c": -3.675,
+        "ring_anomaly_mean_c": -1.47,
+        "park_minus_ring_c": -2.205,
+        "ndvi_mean": 0.51
+      },
+      {
+        "year": 2017,
+        "anomaly_mean_c": -3.024,
+        "ring_anomaly_mean_c": -1.423,
+        "park_minus_ring_c": -1.6,
+        "ndvi_mean": 0.488
+      },
+      {
+        "year": 2018,
+        "anomaly_mean_c": -3.063,
+        "ring_anomaly_mean_c": -1.64,
+        "park_minus_ring_c": -1.423,
+        "ndvi_mean": 0.455
+      },
+      {
+        "year": 2019,
+        "anomaly_mean_c": -2.763,
+        "ring_anomaly_mean_c": -1.643,
+        "park_minus_ring_c": -1.121,
+        "ndvi_mean": 0.479
+      },
+      {
+        "year": 2020,
+        "anomaly_mean_c": -1.865,
+        "ring_anomaly_mean_c": -1.241,
+        "park_minus_ring_c": -0.624,
+        "ndvi_mean": 0.44
+      },
+      {
+        "year": 2021,
+        "anomaly_mean_c": 2.653,
+        "ring_anomaly_mean_c": -0.19,
+        "park_minus_ring_c": 2.843,
+        "ndvi_mean": 0.138
+      },
+      {
+        "year": 2022,
+        "anomaly_mean_c": -4.855,
+        "ring_anomaly_mean_c": -0.104,
+        "park_minus_ring_c": -4.75,
+        "ndvi_mean": 0.439
+      },
+      {
+        "year": 2023,
+        "anomaly_mean_c": -5.233,
+        "ring_anomaly_mean_c": -0.591,
+        "park_minus_ring_c": -4.642,
+        "ndvi_mean": 0.453
+      },
+      {
+        "year": 2024,
+        "anomaly_mean_c": -4.875,
+        "ring_anomaly_mean_c": -0.605,
+        "park_minus_ring_c": -4.27,
+        "ndvi_mean": 0.459
+      },
+      {
+        "year": 2025,
+        "anomaly_mean_c": -6.021,
+        "ring_anomaly_mean_c": -0.73,
+        "park_minus_ring_c": -5.291,
+        "ndvi_mean": 0.457
+      },
+      {
+        "year": 2026,
+        "anomaly_mean_c": -5.186,
+        "ring_anomaly_mean_c": -1.644,
+        "park_minus_ring_c": -3.541,
+        "ndvi_mean": 0.481
+      }
+    ],
+    "difference_in_differences_c": -2.5358541148498137,
+    "change_since_construction_c": -7.334179577861675
+  },
+  "caveat": "Anomalies are measured against spectrally unchanged land in the same scene. They describe how the surface temperature of a place changed relative to places that did not change, at about 11:04 local time; they are not air-temperature or climate trends."
+}

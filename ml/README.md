@@ -1,0 +1,99 @@
+# ML and data pipeline
+
+Everything that turns raw Landsat digital numbers into the maps, tables and numbers shown in the
+application lives here. The web application only reads `ml/outputs/`.
+
+- Methods and their justification: [`../docs/methodology.md`](../docs/methodology.md)
+- Results of every verification stage: [`outputs/reports/validation_report.md`](outputs/reports/validation_report.md)
+- Change since 2013: [`outputs/reports/trend_report.md`](outputs/reports/trend_report.md)
+- What each output file contains: [`../docs/data_contract.md`](../docs/data_contract.md)
+
+## Run it
+
+Python 3.12, no accounts, no API keys. All sources are open and are downloaded by the code.
+
+```bash
+cd ml
+python -m venv ../.venv && ../.venv/Scripts/activate      # Linux/macOS: source ../.venv/bin/activate
+pip install -r requirements.txt
+
+python -m uhi.pipeline                # everything, about 1.5 h on a laptop, ~2.5 GB of downloads
+python -m uhi.pipeline --to 9         # without the 2013-2026 archive: ~25 min, ~0.7 GB
+python -m uhi.pipeline --from 4       # recompute from cached data
+python -m pytest                      # 37 tests: formulas, masks, statistics, delivered outputs
+```
+
+The repository already contains the results in `outputs/`, so the map and the tests work on a
+fresh clone without running the pipeline.
+
+### Check an unseen scene (the organisers' temporal check)
+
+```bash
+python -m uhi.s01_landsat --discover 2026 2026                      # list scene ids
+python -m uhi.score_scene --item LC09_L2SP_154031_20260805_02_T1    # any Landsat 8/9 scene of path 154 / row 031
+```
+
+The scene is downloaded, converted with the same scale factor and QA_PIXEL bitmask, standardised
+against its own city median and compared with the published hotspot map. Result:
+`outputs/unseen/<item id>/metrics.json` (share of hotspot pixels that are hot again, lift over
+chance, Jaccard, district rank correlation), plus the LST raster and district statistics.
+
+### Ask the outputs about a place
+
+```bash
+python -m uhi.query 69.2812 41.2579       # lon lat -> every layer value, hotspot, priority cell, factor contributions
+python -m uhi.query Sergeli               # district profile
+```
+
+`uhi.query.point_profile(lon, lat)` and `district_profile(name)` return plain dictionaries and need
+only `outputs/`; they are meant to be called from a backend.
+
+## Steps
+
+| # | Module | What it does | Main outputs |
+|---|---|---|---|
+| 0 | `s00_download` | OSM extract, GHSL, WorldPop, canopy height, station weather | `data/raw/` |
+| 1 | `s01_landsat` | Study-area windows of 11 Landsat 8/9 C2 L2 scenes from the Planetary Computer; raw DN kept | `data/raw/landsat/` |
+| 2 | `s02_osm` | 12 districts from OSM relations, buildings, roads, water, green, land use, schools and hospitals, reference zones | `outputs/vectors/districts.geojson` |
+| 3 | `s03_layers` | All ancillary data on the 30 m Landsat grid; population from official district totals | `data/interim/layers/` |
+| 4 | `s04_hotspots` | LST in deg C with cloud mask, per-scene anomaly and robust z, persistent hotspots, district statistics, stability, hold-out test | `rasters/lst_c_*.tif`, `vectors/hotspots.geojson`, `tables/district_stats.csv` |
+| 5 | `s05_features` | 90 m analysis table: 51 factors (cell + 150/250/500 m context) | `data/interim/grid90.parquet` |
+| 6 | `s06_model` | Correlations with block-bootstrap CIs, OLS + VIF, LightGBM under three validation schemes, TreeSHAP | `tables/model_cv.csv`, `rasters/shap_*_c.tif` |
+| 7 | `s07_priority` | People-weighted priority index (300 m), weight sensitivity, action classes, schools and hospitals | `vectors/priority_grid.geojson` |
+| 8 | `s08_scenarios` | What-if: +5 / +10 / +20 pp tree canopy, with spread and a model-free check | `tables/scenario_canopy.csv` |
+| 9 | `s09_validation` | Technical, spatial, temporal checks and comparison with published numbers | `reports/validation_report.md` |
+| 10 | `s10_trends` | Every clear summer scene since 2013: Theil-Sen trend, emerging and faded hotspots, park before/after | `reports/trend_report.md`, `vectors/hotspot_change.geojson` |
+| 11 | `s11_export` | PNG overlays in Web Mercator, manifest, headline numbers | `outputs/web/` |
+| 12 | `s12_figures` | Figures for the README and slides | `outputs/figures/` |
+
+Shared code: `config.py` (all constants and thresholds in one place), `grid.py` (analysis grid snapped
+to the Landsat pixel lattice), `scene.py` (DN to physical units, masks, indices),
+`validation_zones.py` (reference zones fixed before any temperature was computed).
+
+## Layout
+
+```
+ml/
+  config/scenes.yaml              the 11 scenes and their roles: core / persist / holdout
+  config/published_reference.csv  district numbers from the literature used for comparison
+  uhi/                            the pipeline (one module per step)
+  tests/                          pytest suite
+  data/                           raw and intermediate data (not in git, re-created by the pipeline)
+  outputs/
+    rasters/   GeoTIFF, EPSG:32642, 30 m
+    vectors/   GeoJSON, EPSG:4326
+    tables/    CSV and JSON
+    models/    LightGBM model text file and the feature list
+    reports/   validation and trend reports (generated)
+    figures/   PNG figures (generated)
+    web/       overlays + manifest.json + summary.json for the map
+    unseen/    results of score_scene
+```
+
+## Conventions
+
+- Coordinates: analysis in EPSG:32642 (UTM 42N, the native Landsat projection for Tashkent) on the
+  Landsat 30 m lattice, without resampling of the satellite data. Vectors are delivered in EPSG:4326.
+- `anomaly` always means "minus the median of in-city land pixels of the same scene".
+- Hold-out scenes (2026-08-29, 2025-08-10) are never used to build the hotspot map or to train.
+- Random seeds are fixed (42). Re-running gives the same numbers.

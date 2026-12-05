@@ -1,0 +1,197 @@
+key,zone,expected,year,anomaly_mean_c,ndvi_mean
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2013,-0.2723358482122421,0.08689211308956146
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2014,1.7054269810517628,0.09410255402326584
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2015,2.857078274091085,0.09142202883958817
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2016,3.1308737993240356,0.10630134493112564
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2017,4.420002698898315,0.1069018542766571
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2018,4.101042330265045,0.09980293363332748
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2019,5.074282169342041,0.09638272225856781
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2020,3.821751070022583,0.0888589546084404
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2021,3.836412787437439,0.09764908254146576
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2022,4.25072979927063,0.09858541190624237
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2023,4.377571314573288,0.0985354483127594
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2024,4.519297981262207,0.09213831275701523
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2025,4.058974075317383,0.08319314569234848
+abu_sahiy_market,Abu Sahiy / Bek Baraka wholesale cluster,hot,2026,4.034285412894355,0.0876990556716919
+airport,Tashkent International Airport (apron and runways),hot,2013,6.98112268447876,0.1836114376783371
+airport,Tashkent International Airport (apron and runways),hot,2014,6.424554506937663,0.17403726279735565
+airport,Tashkent International Airport (apron and runways),hot,2015,7.086584011713664,0.1855362355709076
+airport,Tashkent International Airport (apron and runways),hot,2016,7.206439971923828,0.17932505905628204
+airport,Tashkent International Airport (apron and runways),hot,2017,6.512836265563965,0.19482232630252838
+airport,Tashkent International Airport (apron and runways),hot,2018,6.995847582817078,0.156963512301445
+airport,Tashkent International Airport (apron and runways),hot,2019,6.090867900848389,0.1884983330965042
+airport,Tashkent International Airport (apron and runways),hot,2020,7.760896110534668,0.16797959804534912
+airport,Tashkent International Airport (apron and runways),hot,2021,7.181638479232788,0.15372052788734436
+airport,Tashkent International Airport (apron and runways),hot,2022,7.206066846847534,0.1673130840063095
+airport,Tashkent International Airport (apron and runways),hot,2023,7.0065078139305115,0.16675934195518494
+airport,Tashkent International Airport (apron and runways),hot,2024,6.107060527801513,0.17742636799812317
+airport,Tashkent International Airport (apron and runways),hot,2025,6.835577774047851,0.13693521916866302
+airport,Tashkent International Airport (apron and runways),hot,2026,5.264473252826267,0.2046882063150406
+ankhor,Ankhor canal corridor,cool,2013,-2.9849472045898438,0.408447265625
+ankhor,Ankhor canal corridor,cool,2014,-3.2500887314478555,0.38831955194473267
+ankhor,Ankhor canal corridor,cool,2015,-3.2136410077412925,0.3742786645889282
+ankhor,Ankhor canal corridor,cool,2016,-3.7821333408355713,0.3698943555355072
+ankhor,Ankhor canal corridor,cool,2017,-3.5170485019683837,0.35889339447021484
+ankhor,Ankhor canal corridor,cool,2018,-3.1154963970184326,0.32927221059799194
+ankhor,Ankhor canal corridor,cool,2019,-3.352838325500488,0.3304770886898041
+ankhor,Ankhor canal corridor,cool,2020,-3.4739240646362304,0.33462193608283997
+ankhor,Ankhor canal corridor,cool,2021,-3.0709317326545715,0.302931547164917
+ankhor,Ankhor canal corridor,cool,2022,-3.1737051804860434,0.31120121479034424
+ankhor,Ankhor canal corridor,cool,2023,-3.5736218988895416,0.3147854506969452
+ankhor,Ankhor canal corridor,cool,2024,-3.4334410429000854,0.3246007561683655
+ankhor,Ankhor canal corridor,cool,2025,-3.3675491333007814,0.30779555439949036
+ankhor,Ankhor canal corridor,cool,2026,-3.5487866931491427,0.3335482180118561
+botanical_garden,Botanical Garden,cool,2013,-8.676250743865968,0.7407667636871338
+botanical_garden,Botanical Garden,cool,2014,-8.185888210932413,0.7251380681991577
+botanical_garden,Botanical Garden,cool,2015,-8.881759564081827,0.7398750185966492
+botanical_garden,Botanical Garden,cool,2016,-9.128913640975952,0.7321587800979614
+botanical_garden,Botanical Garden,cool,2017,-9.251829528808594,0.7352275848388672
+botanical_garden,Botanical Garden,cool,2018,-8.551575660705566,0.6985986232757568
+botanical_garden,Botanical Garden,cool,2019,-8.654069709777833,0.7340404987335205
+botanical_garden,Botanical Garden,cool,2020,-8.915291500091552,0.753715455532074
+botanical_garden,Botanical Garden,cool,2021,-9.430845737457275,0.7030856609344482
+botanical_garden,Botanical Garden,cool,2022,-9.690662701924643,0.736058235168457
+botanical_garden,Botanical Garden,cool,2023,-9.218481302261353,0.723518431186676
+botanical_garden,Botanical Garden,cool,2024,-9.890204524993896,0.7479529976844788
+botanical_garden,Botanical Garden,cool,2025,-10.377255916595459,0.7350574731826782
+botanical_garden,Botanical Garden,cool,2026,-9.632960319519043,0.7483209371566772
+bozsu,Bozsu canal corridor,cool,2013,-5.185362911224365,0.4352414608001709
+bozsu,Bozsu canal corridor,cool,2014,-4.774893522262573,0.42710599303245544
+bozsu,Bozsu canal corridor,cool,2015,-5.07242472966512,0.4223623275756836
+bozsu,Bozsu canal corridor,cool,2016,-5.478614807128906,0.41826820373535156
+bozsu,Bozsu canal corridor,cool,2017,-5.490527725219726,0.41378721594810486
+bozsu,Bozsu canal corridor,cool,2018,-4.695477187633514,0.39623740315437317
+bozsu,Bozsu canal corridor,cool,2019,-4.982804489135742,0.3947049677371979
+bozsu,Bozsu canal corridor,cool,2020,-4.637434387207032,0.4180487394332886
+bozsu,Bozsu canal corridor,cool,2021,-4.761729419231415,0.3819790184497833
+bozsu,Bozsu canal corridor,cool,2022,-4.9956010182698565,0.3992052972316742
+bozsu,Bozsu canal corridor,cool,2023,-4.9694584012031555,0.39201590418815613
+bozsu,Bozsu canal corridor,cool,2024,-5.443332004547119,0.4070253074169159
+bozsu,Bozsu canal corridor,cool,2025,-5.190015983581543,0.3882928490638733
+bozsu,Bozsu canal corridor,cool,2026,-5.380613962809245,0.4110491871833801
+chirchik,Chirchik river corridor,cool,2013,-4.304222917556762,0.1872497797012329
+chirchik,Chirchik river corridor,cool,2014,-6.667207916577657,0.08318175375461578
+chirchik,Chirchik river corridor,cool,2015,-5.542261878649394,0.1712220460176468
+chirchik,Chirchik river corridor,cool,2016,-10.153825163841248,0.00989347044378519
+chirchik,Chirchik river corridor,cool,2017,-10.59210388660431,-0.019507957622408867
+chirchik,Chirchik river corridor,cool,2018,-4.7341819405555725,0.16393323242664337
+chirchik,Chirchik river corridor,cool,2019,-4.856751775741577,0.1521940976381302
+chirchik,Chirchik river corridor,cool,2020,-3.3501265048980713,0.2529294788837433
+chirchik,Chirchik river corridor,cool,2021,-4.234246134757996,0.23369209468364716
+chirchik,Chirchik river corridor,cool,2022,-5.545086185137431,0.17261375486850739
+chirchik,Chirchik river corridor,cool,2023,-4.68175882101059,0.23181959986686707
+chirchik,Chirchik river corridor,cool,2024,-6.360995721817017,0.17103706300258636
+chirchik,Chirchik river corridor,cool,2025,-3.7140583038330077,0.33232319355010986
+chirchik,Chirchik river corridor,cool,2026,-6.091802597045898,0.20578092336654663
+ecopark,Ecopark (Babur),cool,2013,-5.020428848266602,0.6064549684524536
+ecopark,Ecopark (Babur),cool,2014,-5.153581062952678,0.6017305254936218
+ecopark,Ecopark (Babur),cool,2015,-5.318497180938721,0.6082507967948914
+ecopark,Ecopark (Babur),cool,2016,-5.798993825912476,0.6196233630180359
+ecopark,Ecopark (Babur),cool,2017,-4.631399917602539,0.49460065364837646
+ecopark,Ecopark (Babur),cool,2018,-5.312944769859314,0.5345421433448792
+ecopark,Ecopark (Babur),cool,2019,-5.3500336647033695,0.5627601742744446
+ecopark,Ecopark (Babur),cool,2020,-4.754470634460449,0.5410864949226379
+ecopark,Ecopark (Babur),cool,2021,-5.228248238563538,0.48834866285324097
+ecopark,Ecopark (Babur),cool,2022,-4.9160975615183515,0.4939277768135071
+ecopark,Ecopark (Babur),cool,2023,-5.876139342784882,0.5279487371444702
+ecopark,Ecopark (Babur),cool,2024,-5.59739236831665,0.5322889685630798
+ecopark,Ecopark (Babur),cool,2025,-5.618312406539917,0.4993070662021637
+ecopark,Ecopark (Babur),cool,2026,-5.618397341834174,0.524883508682251
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2013,0.0378704845905304,0.13291360437870026
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2014,0.9881275941928228,0.12833379209041595
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2015,2.0009074434638023,0.10951780527830124
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2016,0.9746021181344986,0.0936993956565857
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2017,1.6933540761470796,0.08520970493555069
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2018,1.5601021870970726,0.09459270536899567
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2019,1.863671875,0.08804492652416229
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2020,2.0649060726165773,0.08833589404821396
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2021,1.852872908115387,0.09409056603908539
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2022,1.383489762743314,0.0944795235991478
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2023,1.3562906831502914,0.09311064332723618
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2024,1.5388273298740387,0.07551608979701996
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2025,1.785117393732071,0.07554721087217331
+kuylyuk_market,Kuylyuk (Qo'yliq) wholesale market,hot,2026,2.1201898521847196,0.08706110715866089
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2013,3.201151466369629,0.2507680356502533
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2014,2.466513156890869,0.24275580048561096
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2015,2.0862550139427185,0.21221961081027985
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2016,1.4292889684438705,0.22812505066394806
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2017,2.148984503746033,0.2271430492401123
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2018,0.9820808544754982,0.15628039836883545
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2019,0.5387788534164428,0.159141406416893
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2020,0.6921662099659442,0.13623179495334625
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2021,3.0596288442611694,0.13080285489559174
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2022,3.61689285437266,0.14215779304504395
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2023,3.70707568526268,0.1448083370923996
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2024,3.850761651992798,0.1558532863855362
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2025,3.5955388069152834,0.14129601418972015
+mechanical_plant,Tashkent Mechanical Plant (former TAPOiCh),hot,2026,3.4420419534047446,0.14236529171466827
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2013,-0.6185141563415527,0.47612786293029785
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2014,-4.684909741083781,0.5960555672645569
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2015,-3.1227182000875473,0.5489068627357483
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2016,-3.142517328262329,0.5755082964897156
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2017,5.176606369018555,0.19937175512313843
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2018,1.718864232301712,0.20730385184288025
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2019,3.28840651512146,0.1367931216955185
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2020,4.483856868743897,0.16782444715499878
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2021,4.502212107181549,0.22003817558288574
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2022,4.321679035822551,0.2234574258327484
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2023,4.347751647233963,0.22585175931453705
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2024,3.831608533859253,0.22974665462970734
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2025,3.7811923027038574,0.21072229743003845
+metallurgical_plant,Tashkent Metallurgical Plant,hot,2026,3.9509248203701444,0.21848031878471375
+navoi_park,Alisher Navoi National Park,cool,2013,-8.595439338684082,0.3456672132015228
+navoi_park,Alisher Navoi National Park,cool,2014,-8.661134322484335,0.33129483461380005
+navoi_park,Alisher Navoi National Park,cool,2015,-8.419688701629639,0.33096596598625183
+navoi_park,Alisher Navoi National Park,cool,2016,-8.99927294254303,0.3488825857639313
+navoi_park,Alisher Navoi National Park,cool,2017,-9.165231132507325,0.3588176965713501
+navoi_park,Alisher Navoi National Park,cool,2018,-3.7157235145568848,0.3487948775291443
+navoi_park,Alisher Navoi National Park,cool,2019,-3.296757364273071,0.3868493139743805
+navoi_park,Alisher Navoi National Park,cool,2020,-2.798838186264038,0.3783233165740967
+navoi_park,Alisher Navoi National Park,cool,2021,-2.0814678966999054,0.3016984462738037
+navoi_park,Alisher Navoi National Park,cool,2022,-2.1609411475559077,0.2797601819038391
+navoi_park,Alisher Navoi National Park,cool,2023,-7.415101706981659,0.4247533679008484
+navoi_park,Alisher Navoi National Park,cool,2024,-7.214711761474609,0.40653756260871887
+navoi_park,Alisher Navoi National Park,cool,2025,-8.053007316589355,0.39147093892097473
+navoi_park,Alisher Navoi National Park,cool,2026,-7.601191149817573,0.39156100153923035
+sergeli_car_market,Sergeli car market,hot,2013,4.796237468719482,0.12811347842216492
+sergeli_car_market,Sergeli car market,hot,2014,4.700087229410808,0.12781208753585815
+sergeli_car_market,Sergeli car market,hot,2015,5.543723662694295,0.11941352486610413
+sergeli_car_market,Sergeli car market,hot,2016,5.286635994911194,0.12812817096710205
+sergeli_car_market,Sergeli car market,hot,2017,5.9704587936401365,0.120689757168293
+sergeli_car_market,Sergeli car market,hot,2018,4.811195254325867,0.11260098963975906
+sergeli_car_market,Sergeli car market,hot,2019,5.339461898803711,0.10147702693939209
+sergeli_car_market,Sergeli car market,hot,2020,6.14342155456543,0.0951736569404602
+sergeli_car_market,Sergeli car market,hot,2021,5.410908102989197,0.09378323704004288
+sergeli_car_market,Sergeli car market,hot,2022,5.460079987843831,0.09539079666137695
+sergeli_car_market,Sergeli car market,hot,2023,5.327582836151123,0.11005403101444244
+sergeli_car_market,Sergeli car market,hot,2024,5.226886320114136,0.14048030972480774
+sergeli_car_market,Sergeli car market,hot,2025,4.429972124099732,0.12737028300762177
+sergeli_car_market,Sergeli car market,hot,2026,5.605346202850342,0.1476016342639923
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2013,4.2527971267700195,0.1596721112728119
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2014,3.4437113602956138,0.150605246424675
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2015,3.7743377685546875,0.14677877724170685
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2016,3.5979541540145874,0.15226353704929352
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2017,4.034563159942627,0.14655309915542603
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2018,3.7597055435180664,0.13579124212265015
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2019,3.3261996269226075,0.13507923483848572
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2020,4.033351087570191,0.13523870706558228
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2021,3.2788996398448944,0.13064834475517273
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2022,3.8394135236740112,0.13550055027008057
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2023,3.5185244977474213,0.13295698165893555
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2024,2.69943311214447,0.1447821706533432
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2025,2.597953176498413,0.13185901939868927
+sergeli_industrial,Southern (Sergeli) industrial zone,hot,2026,2.560762193467882,0.14489418268203735
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2013,-4.4276642322540285,0.5230886936187744
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2014,-5.017504811286926,0.5614399313926697
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2015,-5.206994652748108,0.5509494543075562
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2016,-3.6753700375556946,0.5104348659515381
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2017,-3.0236583232879637,0.4884055554866791
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2018,-3.062930479645729,0.4549136161804199
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2019,-2.763318109512329,0.4789718687534332
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2020,-1.8650577276945115,0.44048959016799927
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2021,2.653184175491333,0.13830198347568512
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2022,-4.85482915242513,0.43857499957084656
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2023,-5.233223557472229,0.4533514380455017
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2024,-4.875355458259582,0.4593801200389862
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2025,-6.020856189727783,0.45687416195869446
+yangi_uzbekiston_park,Yangi O'zbekiston Park,cool,2026,-5.185716364118788,0.4805678129196167

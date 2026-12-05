@@ -40,6 +40,8 @@ SEED = 42
 
 ACTIONS = {
     "protect": "Protect existing canopy",
+    "operational": "Operational site (airfield): no greening target; heat safety for staff",
+    "temporary": "Construction site: temporary heat source, re-check after completion; require shade and trees in the design",
     "cool_roof": "Cool roofs (no water needed); verify on site - metal roofs bias LST",
     "survey": "Survey first; interim ground cover or planting if the use is permanent",
     "shade_sealed": "Shade trees with irrigation; shade structures over parking and stops",
@@ -65,6 +67,10 @@ def action_class(r: pd.Series) -> str:
         return "protect"
     if r["H"] < 0.50:
         return "monitor"
+    if r["airfield_frac"] >= 0.40:
+        return "operational"
+    if r["construction_frac"] >= 0.40:
+        return "temporary"
     if r["industrial_frac"] >= 0.40 or r["bldg_large_frac"] >= 0.20:
         return "cool_roof"
     if r["open_ground"] >= 0.50 and r["bldg_frac"] < 0.10:
@@ -133,6 +139,7 @@ def main() -> None:
         "canopy_frac": cell("canopy_frac"), "dist_park_m": cell("dist_park_m"),
         "bldg_frac": cell("bldg_frac"), "bldg_large_frac": cell("bldg_large_frac"),
         "industrial_frac": cell("industrial_frac"), "road_frac": cell("road_frac"),
+        "airfield_frac": cell("airfield_frac"), "construction_frac": cell("construction_frac"),
         "wc_built": cell("wc_built"), "wc_bare": cell("wc_bare"), "wc_crop": cell("wc_crop"), "wc_grass": cell("wc_grass"),
     }
     h, w = (GRID.height // P) * P, (GRID.width // P) * P

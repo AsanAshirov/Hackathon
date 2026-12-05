@@ -32,6 +32,7 @@ FILES = {
         "GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C24.zip",
     **{f"chm/{t}.tif": f"{CHM}/{t}.tif" for t in ("1213222320", "1213222321", "1213222322", "1213222323")},
     "weather/meteostat_hourly_38457.csv.gz": "https://bulk.meteostat.net/v2/hourly/38457.csv.gz",
+    "weather/meteostat_hourly_38457_2026.csv.gz": "https://data.meteostat.net/hourly/2026/38457.csv.gz",
     "weather/ghcn_daily_UZM00038457.csv":
         "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/UZM00038457.csv",
 }
