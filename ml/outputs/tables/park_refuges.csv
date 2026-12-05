@@ -1,0 +1,356 @@
+park_id,refuge_rank,name,district,kind,area_ha,refuge_class,shade_13_share,shade_day_share,shaded_ha_13,canopy_share,card,cooling_intensity_c,residents_300m
+2,1,Botanical Garden named after Fyodor Rusanov,Yunusobod,park,87.082,shaded refuge,0.671,0.715,55.972,0.653,cools,9.827,8318.661
+7,2,Durmen National Park,Mirzo Ulug'bek,woodland,24.538,shaded refuge,0.614,0.66,14.947,0.612,cools,5.075,2410.781
+8,3,,Mirzo Ulug'bek,woodland,22.494,shaded refuge,0.56,0.625,12.591,0.545,cools,4.985,147.628
+12,4,Green park,Yangihayot,park,17.703,shaded refuge,0.695,0.745,12.312,0.67,cools,5.438,6956.991
+22,5,Gafur Gulyam park,Chilonzor,park,11.289,shaded refuge,0.846,0.875,9.014,0.829,cools,4.745,1890.034
+20,6,,Mirzo Ulug'bek,woodland,11.399,shaded refuge,0.719,0.78,8.195,0.706,cools,0.944,3635.427
+15,7,Chinabad sanatorium,Yunusobod,woodland,14.529,shaded refuge,0.588,0.678,7.629,0.532,cools,4.469,7317.852
+25,8,,Shayxontohur,woodland,10.615,shaded refuge,0.719,0.761,7.572,0.709,cools,5.82,403.111
+24,9,,Mirzo Ulug'bek,woodland,10.648,shaded refuge,0.641,0.682,6.821,0.633,cools,8.536,0.025
+19,10,Central Park (Thälmann),Mirzo Ulug'bek,park,12.252,shaded refuge,0.576,0.626,6.665,0.557,cools,5.411,3499.913
+30,11,,Mirzo Ulug'bek,woodland,9.118,shaded refuge,0.715,0.778,6.348,0.697,cools,4.332,2619.957
+50,12,,Yashnobod,woodland,6.611,shaded refuge,0.908,0.925,6.001,0.907,cools,6.71,601.018
+41,13,,Mirzo Ulug'bek,woodland,7.277,shaded refuge,0.821,0.867,5.975,0.804,unresolved: narrower than the 100 m thermal pixel,,24.111
+47,14,Golubye Kupola Alley,Yakkasaroy,park,6.777,shaded refuge,0.83,0.874,5.26,0.807,cools,2.429,2063.159
+61,15,,Mirzo Ulug'bek,woodland,5.471,shaded refuge,0.897,0.923,4.862,0.892,cools,4.244,254.377
+38,16,,Yakkasaroy,woodland,8.045,shaded refuge,0.631,0.692,4.73,0.594,cools,6.24,5617.598
+35,17,Turon sanatoriyasi,Mirzo Ulug'bek,woodland,8.416,shaded refuge,0.653,0.729,4.662,0.596,cools,4.963,7836.594
+62,18,,Mirzo Ulug'bek,woodland,5.46,shaded refuge,0.849,0.878,4.636,0.839,unresolved: narrower than the 100 m thermal pixel,,0.426
+66,19,,Mirzo Ulug'bek,woodland,5.168,shaded refuge,0.795,0.838,4.108,0.788,unresolved: narrower than the 100 m thermal pixel,,0.0
+54,20,,Yunusobod,park,5.94,shaded refuge,0.668,0.72,3.968,0.666,cools,3.82,1160.72
+40,21,Lokomotiv Amusement Park,Mirzo Ulug'bek,park,7.342,shaded refuge,0.561,0.628,3.872,0.533,cools,3.257,4984.597
+72,22,,Uchtepa,woodland,4.708,shaded refuge,0.833,0.865,3.769,0.809,cools,4.902,6449.446
+56,23,,Sergeli,woodland,5.83,shaded refuge,0.627,0.68,3.653,0.617,unresolved: narrower than the 100 m thermal pixel,,129.029
+80,24,,Yunusobod,park,4.152,shaded refuge,0.871,0.9,3.507,0.845,cools,4.17,1025.075
+67,25,Japanese garden,Yunusobod,park,5.167,shaded refuge,0.668,0.725,3.431,0.66,cools,2.55,625.169
+82,26,,Mirzo Ulug'bek,woodland,3.833,shaded refuge,0.841,0.874,3.223,0.84,cools,8.213,516.344
+58,27,,Mirzo Ulug'bek,woodland,5.679,shaded refuge,0.567,0.626,3.222,0.554,cools,2.371,120.971
+57,28,,Mirzo Ulug'bek,woodland,5.754,shaded refuge,0.644,0.708,3.221,0.604,cools,0.556,5776.044
+94,29,,Yunusobod,park,3.326,shaded refuge,0.937,0.956,3.116,0.934,cools,19.113,1154.416
+79,30,,Yunusobod,woodland,4.275,shaded refuge,0.716,0.758,3.061,0.712,cools,6.512,5651.182
+84,31,Bolazhan park,Mirobod,park,3.736,shaded refuge,0.822,0.856,3.055,0.821,cools,2.894,3283.006
+65,32,,Uchtepa,woodland,5.178,shaded refuge,0.588,0.664,2.881,0.561,cools,3.264,4500.087
+77,33,,Shayxontohur,woodland,4.512,shaded refuge,0.619,0.67,2.789,0.617,cools,5.637,303.188
+85,34,,Yakkasaroy,woodland,3.732,shaded refuge,0.747,0.806,2.757,0.729,cools,9.268,2303.91
+64,35,,Shayxontohur,woodland,5.337,shaded refuge,0.509,0.546,2.717,0.506,unresolved: narrower than the 100 m thermal pixel,,7867.216
+93,36,,Yunusobod,woodland,3.334,shaded refuge,0.783,0.831,2.601,0.772,cools,5.454,497.99
+87,37,,Mirzo Ulug'bek,woodland,3.553,shaded refuge,0.731,0.793,2.598,0.726,unresolved: narrower than the 100 m thermal pixel,,65.634
+105,38,,Chilonzor,woodland,2.927,shaded refuge,0.888,0.916,2.592,0.871,unresolved: narrower than the 100 m thermal pixel,,3037.206
+68,39,"""Uchtepa"" Eco Park",Uchtepa,park,5.048,shaded refuge,0.555,0.604,2.558,0.518,cools,2.757,5252.315
+75,40,,Olmazor,woodland,4.557,shaded refuge,0.534,0.57,2.432,0.531,unresolved: narrower than the 100 m thermal pixel,,3666.212
+81,41,,Shayxontohur,woodland,4.126,shaded refuge,0.572,0.633,2.352,0.569,cools,3.307,27.001
+103,42,Парк ОДО,Yunusobod,park,2.972,shaded refuge,0.811,0.854,2.317,0.781,cools,2.84,1088.911
+104,43,Tashkent Land,Yunusobod,woodland,2.927,shaded refuge,0.79,0.841,2.249,0.782,cools,7.568,2088.106
+89,44,,Mirobod,park,3.54,shaded refuge,0.71,0.777,2.224,0.647,cools,2.577,7216.466
+113,45,,Yakkasaroy,woodland,2.669,shaded refuge,0.794,0.82,2.11,0.787,unresolved: narrower than the 100 m thermal pixel,,819.732
+111,46,Mirzo Ulugbek square,Mirzo Ulug'bek,park,2.695,shaded refuge,0.771,0.807,2.075,0.766,cools,2.3,4551.029
+95,47,,Uchtepa,woodland,3.105,shaded refuge,0.637,0.68,1.979,0.635,unresolved: narrower than the 100 m thermal pixel,,7930.135
+131,48,,Olmazor,woodland,2.151,shaded refuge,0.927,0.943,1.975,0.926,cools,5.465,4057.256
+132,49,,Mirzo Ulug'bek,woodland,2.125,shaded refuge,0.88,0.914,1.871,0.863,cools,16.393,0.527
+134,50,,Olmazor,woodland,2.102,shaded refuge,0.864,0.898,1.817,0.863,unresolved: narrower than the 100 m thermal pixel,,3007.232
+119,51,,Uchtepa,woodland,2.484,shaded refuge,0.695,0.759,1.71,0.671,unresolved: narrower than the 100 m thermal pixel,,2219.464
+127,52,,Chilonzor,woodland,2.215,shaded refuge,0.77,0.806,1.705,0.768,cools,4.852,947.922
+125,53,,Mirzo Ulug'bek,woodland,2.222,shaded refuge,0.763,0.807,1.697,0.754,unresolved: narrower than the 100 m thermal pixel,,1.071
+110,54,,Olmazor,woodland,2.697,shaded refuge,0.689,0.76,1.692,0.632,cools,4.269,4250.289
+135,55,,Chilonzor,woodland,2.079,shaded refuge,0.819,0.873,1.673,0.797,unresolved: narrower than the 100 m thermal pixel,,3006.931
+136,56,,Chilonzor,woodland,2.068,shaded refuge,0.795,0.836,1.643,0.789,unresolved: narrower than the 100 m thermal pixel,,208.685
+161,57,,Mirzo Ulug'bek,woodland,1.697,shaded refuge,0.957,0.967,1.624,0.952,unresolved: narrower than the 100 m thermal pixel,,0.009
+102,58,,Yashnobod,woodland,2.993,shaded refuge,0.537,0.58,1.608,0.537,unresolved: narrower than the 100 m thermal pixel,,135.182
+100,59,,Yakkasaroy,woodland,3.003,shaded refuge,0.528,0.569,1.585,0.525,cools,4.342,885.558
+164,60,,Yunusobod,woodland,1.684,shaded refuge,0.931,0.953,1.568,0.929,unresolved: narrower than the 100 m thermal pixel,,74.052
+149,61,,Chilonzor,woodland,1.857,shaded refuge,0.839,0.876,1.557,0.826,unresolved: narrower than the 100 m thermal pixel,,3509.93
+159,62,,Mirzo Ulug'bek,woodland,1.7,shaded refuge,0.856,0.881,1.451,0.846,unresolved: narrower than the 100 m thermal pixel,,1769.647
+167,63,,Chilonzor,woodland,1.651,shaded refuge,0.881,0.921,1.427,0.873,unresolved: narrower than the 100 m thermal pixel,,1226.223
+123,64,,Olmazor,park,2.29,shaded refuge,0.623,0.672,1.421,0.614,unresolved: narrower than the 100 m thermal pixel,,764.042
+158,65,,Mirzo Ulug'bek,woodland,1.734,shaded refuge,0.804,0.858,1.394,0.797,unresolved: narrower than the 100 m thermal pixel,,3437.612
+142,66,,Yakkasaroy,woodland,1.965,shaded refuge,0.713,0.767,1.389,0.705,unresolved: narrower than the 100 m thermal pixel,,4840.932
+156,67,,Mirzo Ulug'bek,woodland,1.743,shaded refuge,0.778,0.839,1.357,0.754,unresolved: narrower than the 100 m thermal pixel,,473.164
+120,68,,Yashnobod,park,2.454,shaded refuge,0.55,0.624,1.344,0.526,unresolved: narrower than the 100 m thermal pixel,,226.367
+118,69,,Yashnobod,woodland,2.487,shaded refuge,0.532,0.597,1.324,0.53,unresolved: narrower than the 100 m thermal pixel,,3590.204
+154,70,,Mirzo Ulug'bek,woodland,1.783,shaded refuge,0.729,0.764,1.297,0.726,unresolved: narrower than the 100 m thermal pixel,,806.708
+177,71,,Mirzo Ulug'bek,woodland,1.549,shaded refuge,0.836,0.859,1.293,0.803,unresolved: narrower than the 100 m thermal pixel,,5241.631
+186,72,,Mirzo Ulug'bek,woodland,1.405,shaded refuge,0.906,0.933,1.266,0.901,unresolved: narrower than the 100 m thermal pixel,,2555.628
+170,73,,Chilonzor,woodland,1.624,shaded refuge,0.774,0.793,1.251,0.772,unresolved: narrower than the 100 m thermal pixel,,2761.472
+171,74,,Mirzo Ulug'bek,woodland,1.6,shaded refuge,0.779,0.848,1.219,0.769,cools,5.068,3069.766
+180,75,,Mirzo Ulug'bek,woodland,1.502,shaded refuge,0.806,0.846,1.21,0.799,unresolved: narrower than the 100 m thermal pixel,,3731.585
+191,76,,Chilonzor,woodland,1.315,shaded refuge,0.93,0.96,1.192,0.909,unresolved: narrower than the 100 m thermal pixel,,1831.44
+173,77,,Yunusobod,woodland,1.574,shaded refuge,0.749,0.797,1.179,0.745,unresolved: narrower than the 100 m thermal pixel,,711.767
+202,78,,Mirzo Ulug'bek,woodland,1.21,shaded refuge,0.964,0.971,1.166,0.964,unresolved: narrower than the 100 m thermal pixel,,0.793
+184,79,,Yakkasaroy,woodland,1.434,shaded refuge,0.805,0.83,1.155,0.805,unresolved: narrower than the 100 m thermal pixel,,1364.796
+198,80,,Yunusobod,woodland,1.228,shaded refuge,0.932,0.951,1.144,0.929,unresolved: narrower than the 100 m thermal pixel,,3046.638
+195,81,Ceramics Garden,Mirobod,park,1.252,shaded refuge,0.913,0.936,1.143,0.908,unresolved: narrower than the 100 m thermal pixel,,1585.581
+182,82,,Chilonzor,woodland,1.464,shaded refuge,0.756,0.807,1.107,0.751,unresolved: narrower than the 100 m thermal pixel,,2591.15
+179,83,,Yashnobod,woodland,1.524,shaded refuge,0.721,0.772,1.099,0.707,unresolved: narrower than the 100 m thermal pixel,,3026.039
+157,84,,Mirzo Ulug'bek,woodland,1.741,shaded refuge,0.631,0.711,1.085,0.62,unresolved: narrower than the 100 m thermal pixel,,22.905
+148,85,,Yunusobod,woodland,1.865,shaded refuge,0.59,0.63,1.08,0.578,unresolved: narrower than the 100 m thermal pixel,,532.063
+165,86,,Shayxontohur,woodland,1.68,shaded refuge,0.63,0.668,1.059,0.628,unresolved: narrower than the 100 m thermal pixel,,6047.828
+203,87,,Uchtepa,woodland,1.209,shaded refuge,0.863,0.897,1.043,0.854,unresolved: narrower than the 100 m thermal pixel,,1526.028
+162,88,,Chilonzor,woodland,1.695,shaded refuge,0.615,0.683,1.042,0.612,cools,2.069,2283.439
+200,89,,Uchtepa,woodland,1.222,shaded refuge,0.827,0.88,1.011,0.815,unresolved: narrower than the 100 m thermal pixel,,2052.99
+207,90,,Yangihayot,woodland,1.142,shaded refuge,0.883,0.915,1.003,0.863,unresolved: narrower than the 100 m thermal pixel,,4369.35
+175,91,,Uchtepa,woodland,1.563,shaded refuge,0.64,0.688,0.993,0.635,unresolved: narrower than the 100 m thermal pixel,,3352.991
+221,92,,Uchtepa,woodland,1.066,shaded refuge,0.927,0.944,0.989,0.92,unresolved: narrower than the 100 m thermal pixel,,1160.815
+213,93,,Mirzo Ulug'bek,woodland,1.097,shaded refuge,0.881,0.907,0.966,0.874,unresolved: narrower than the 100 m thermal pixel,,485.856
+147,94,Gagarin Alley,Chilonzor,park,1.872,shaded refuge,0.534,0.585,0.959,0.471,unresolved: narrower than the 100 m thermal pixel,,3571.173
+150,95,,Mirzo Ulug'bek,woodland,1.825,shaded refuge,0.522,0.578,0.952,0.516,unresolved: narrower than the 100 m thermal pixel,,2213.756
+151,96,,Olmazor,woodland,1.812,shaded refuge,0.523,0.602,0.948,0.51,unresolved: narrower than the 100 m thermal pixel,,6022.632
+199,97,,Shayxontohur,park,1.227,shaded refuge,0.763,0.803,0.937,0.751,unresolved: narrower than the 100 m thermal pixel,,2562.262
+193,98,,Yunusobod,woodland,1.304,shaded refuge,0.739,0.788,0.936,0.727,unresolved: narrower than the 100 m thermal pixel,,4326.312
+236,99,,Mirzo Ulug'bek,woodland,1.003,shaded refuge,0.895,0.945,0.898,0.876,unresolved: narrower than the 100 m thermal pixel,,4503.298
+249,100,,Chilonzor,woodland,0.943,shaded refuge,0.948,0.962,0.895,0.946,unresolved: narrower than the 100 m thermal pixel,,3872.382
+228,101,Dog park,Chilonzor,woodland,1.044,shaded refuge,0.852,0.91,0.855,0.819,unresolved: narrower than the 100 m thermal pixel,,2449.288
+176,102,,Yunusobod,woodland,1.561,shaded refuge,0.54,0.595,0.844,0.539,unresolved: narrower than the 100 m thermal pixel,,130.001
+269,103,,Chilonzor,woodland,0.857,shaded refuge,0.983,0.991,0.842,0.978,unresolved: narrower than the 100 m thermal pixel,,4379.877
+237,104,,Chilonzor,woodland,0.998,shaded refuge,0.842,0.886,0.836,0.823,unresolved: narrower than the 100 m thermal pixel,,953.372
+168,105,,Yakkasaroy,woodland,1.647,shaded refuge,0.505,0.573,0.824,0.503,cools,2.14,677.808
+214,106,,Yakkasaroy,woodland,1.092,shaded refuge,0.754,0.793,0.823,0.751,unresolved: narrower than the 100 m thermal pixel,,173.972
+220,107,,Yunusobod,park,1.067,shaded refuge,0.77,0.816,0.822,0.763,unresolved: narrower than the 100 m thermal pixel,,509.199
+245,108,,Yunusobod,woodland,0.963,shaded refuge,0.853,0.869,0.821,0.846,unresolved: narrower than the 100 m thermal pixel,,1103.055
+230,109,,Mirzo Ulug'bek,woodland,1.04,shaded refuge,0.776,0.84,0.807,0.772,unresolved: narrower than the 100 m thermal pixel,,1870.031
+204,110,,Yunusobod,woodland,1.169,shaded refuge,0.726,0.81,0.773,0.688,unresolved: narrower than the 100 m thermal pixel,,503.519
+234,111,,Yakkasaroy,woodland,1.014,shaded refuge,0.773,0.815,0.768,0.755,unresolved: narrower than the 100 m thermal pixel,,1087.998
+262,112,,Yakkasaroy,woodland,0.892,shaded refuge,0.854,0.871,0.762,0.854,unresolved: narrower than the 100 m thermal pixel,,1081.724
+260,113,,Uchtepa,woodland,0.894,shaded refuge,0.859,0.895,0.76,0.839,unresolved: narrower than the 100 m thermal pixel,,1129.155
+201,114,,Sergeli,woodland,1.22,shaded refuge,0.762,0.815,0.756,0.629,unresolved: narrower than the 100 m thermal pixel,,1274.409
+289,115,,Chilonzor,woodland,0.79,shaded refuge,0.935,0.967,0.739,0.93,unresolved: narrower than the 100 m thermal pixel,,1354.932
+205,116,,Mirzo Ulug'bek,woodland,1.157,shaded refuge,0.668,0.728,0.73,0.64,unresolved: narrower than the 100 m thermal pixel,,3440.811
+279,117,,Yakkasaroy,woodland,0.828,shaded refuge,0.877,0.898,0.725,0.876,unresolved: narrower than the 100 m thermal pixel,,183.973
+238,118,,Chilonzor,woodland,0.993,shaded refuge,0.728,0.779,0.722,0.722,unresolved: narrower than the 100 m thermal pixel,,364.48
+297,119,,Chilonzor,woodland,0.765,shaded refuge,0.938,0.966,0.718,0.93,unresolved: narrower than the 100 m thermal pixel,,3337.755
+197,120,,Sergeli,woodland,1.236,shaded refuge,0.633,0.689,0.71,0.584,unresolved: narrower than the 100 m thermal pixel,,880.091
+235,121,,Mirzo Ulug'bek,woodland,1.01,shaded refuge,0.695,0.712,0.703,0.693,unresolved: narrower than the 100 m thermal pixel,,494.708
+188,122,Pushkin Square,Yakkasaroy,park,1.361,shaded refuge,0.513,0.591,0.696,0.499,cools,2.588,2838.428
+296,123,,Mirzo Ulug'bek,woodland,0.768,shaded refuge,0.905,0.93,0.695,0.905,unresolved: narrower than the 100 m thermal pixel,,19.832
+209,124,,Mirzo Ulug'bek,woodland,1.13,shaded refuge,0.623,0.719,0.689,0.56,unresolved: narrower than the 100 m thermal pixel,,547.213
+283,125,,Chilonzor,woodland,0.815,shaded refuge,0.845,0.878,0.688,0.843,unresolved: narrower than the 100 m thermal pixel,,899.958
+265,126,,Uchtepa,woodland,0.881,shaded refuge,0.784,0.841,0.68,0.754,unresolved: narrower than the 100 m thermal pixel,,1068.222
+266,127,,Chilonzor,woodland,0.877,shaded refuge,0.781,0.822,0.676,0.782,unresolved: narrower than the 100 m thermal pixel,,583.014
+298,128,,Chilonzor,woodland,0.764,shaded refuge,0.884,0.919,0.674,0.869,unresolved: narrower than the 100 m thermal pixel,,2599.492
+229,129,,Uchtepa,woodland,1.044,shaded refuge,0.637,0.719,0.661,0.62,unresolved: narrower than the 100 m thermal pixel,,1323.061
+264,130,,Yakkasaroy,woodland,0.882,shaded refuge,0.743,0.804,0.654,0.736,unresolved: narrower than the 100 m thermal pixel,,3829.922
+258,131,,Shayxontohur,woodland,0.906,shaded refuge,0.714,0.76,0.647,0.711,unresolved: narrower than the 100 m thermal pixel,,0.0
+219,132,,Chilonzor,woodland,1.069,shaded refuge,0.618,0.655,0.642,0.606,unresolved: narrower than the 100 m thermal pixel,,2982.371
+250,133,,Chilonzor,woodland,0.943,shaded refuge,0.679,0.723,0.64,0.673,unresolved: narrower than the 100 m thermal pixel,,2391.442
+248,134,,Olmazor,woodland,0.955,shaded refuge,0.734,0.797,0.636,0.663,unresolved: narrower than the 100 m thermal pixel,,2153.39
+206,135,,Yunusobod,woodland,1.148,shaded refuge,0.554,0.592,0.636,0.55,unresolved: narrower than the 100 m thermal pixel,,3110.519
+255,136,,Chilonzor,woodland,0.919,shaded refuge,0.691,0.74,0.635,0.691,unresolved: narrower than the 100 m thermal pixel,,290.617
+316,137,,Chilonzor,woodland,0.705,shaded refuge,0.888,0.913,0.625,0.871,unresolved: narrower than the 100 m thermal pixel,,5196.024
+301,138,,Chilonzor,woodland,0.746,shaded refuge,0.831,0.885,0.615,0.811,unresolved: narrower than the 100 m thermal pixel,,2178.018
+285,139,,Mirzo Ulug'bek,woodland,0.81,shaded refuge,0.756,0.813,0.613,0.749,unresolved: narrower than the 100 m thermal pixel,,2645.336
+218,140,,Yunusobod,woodland,1.079,shaded refuge,0.56,0.602,0.604,0.558,unresolved: narrower than the 100 m thermal pixel,,1233.428
+217,141,,Uchtepa,woodland,1.083,shaded refuge,0.554,0.605,0.6,0.549,unresolved: narrower than the 100 m thermal pixel,,5179.61
+311,142,,Yashnobod,woodland,0.718,shaded refuge,0.84,0.862,0.599,0.836,unresolved: narrower than the 100 m thermal pixel,,24.468
+243,143,,Yangihayot,woodland,0.976,shaded refuge,0.614,0.694,0.599,0.594,unresolved: narrower than the 100 m thermal pixel,,3441.411
+271,144,,Mirzo Ulug'bek,woodland,0.85,shaded refuge,0.701,0.805,0.596,0.695,unresolved: narrower than the 100 m thermal pixel,,925.227
+295,145,,Mirobod,woodland,0.772,shaded refuge,0.767,0.839,0.592,0.765,unresolved: narrower than the 100 m thermal pixel,,5535.625
+330,146,,Chilonzor,woodland,0.672,shaded refuge,0.937,0.969,0.59,0.872,unresolved: narrower than the 100 m thermal pixel,,1922.993
+370,147,,Uchtepa,woodland,0.596,shaded refuge,0.982,0.989,0.586,0.98,unresolved: narrower than the 100 m thermal pixel,,863.806
+292,148,,Chilonzor,woodland,0.784,shaded refuge,0.752,0.805,0.584,0.72,unresolved: narrower than the 100 m thermal pixel,,2466.571
+353,149,,Chilonzor,woodland,0.621,shaded refuge,0.928,0.963,0.575,0.92,unresolved: narrower than the 100 m thermal pixel,,2233.84
+284,150,,Yunusobod,woodland,0.813,shaded refuge,0.733,0.789,0.573,0.711,unresolved: narrower than the 100 m thermal pixel,,3031.837
+305,151,,Mirzo Ulug'bek,woodland,0.739,shaded refuge,0.772,0.837,0.57,0.741,unresolved: narrower than the 100 m thermal pixel,,3460.678
+334,152,,Uchtepa,woodland,0.659,shaded refuge,0.873,0.909,0.564,0.86,unresolved: narrower than the 100 m thermal pixel,,1752.645
+212,153,,Sergeli,woodland,1.103,shaded refuge,0.506,0.553,0.558,0.503,unresolved: narrower than the 100 m thermal pixel,,1262.944
+337,154,,Mirobod,woodland,0.655,shaded refuge,0.844,0.891,0.553,0.83,unresolved: narrower than the 100 m thermal pixel,,138.89
+339,155,,Olmazor,woodland,0.65,shaded refuge,0.851,0.918,0.553,0.828,unresolved: narrower than the 100 m thermal pixel,,3001.549
+345,156,,Chilonzor,woodland,0.643,shaded refuge,0.87,0.916,0.55,0.857,unresolved: narrower than the 100 m thermal pixel,,1610.241
+360,157,,Mirzo Ulug'bek,park,0.612,shaded refuge,0.894,0.921,0.547,0.879,unresolved: narrower than the 100 m thermal pixel,,5754.358
+254,158,,Uchtepa,woodland,0.926,shaded refuge,0.583,0.654,0.54,0.578,unresolved: narrower than the 100 m thermal pixel,,3082.508
+366,159,,Uchtepa,woodland,0.604,shaded refuge,0.893,0.923,0.539,0.879,unresolved: narrower than the 100 m thermal pixel,,1454.229
+239,160,,Sergeli,woodland,0.979,shaded refuge,0.721,0.787,0.538,0.582,unresolved: narrower than the 100 m thermal pixel,,806.17
+401,161,,Olmazor,woodland,0.547,shaded refuge,0.976,0.992,0.534,0.968,unresolved: narrower than the 100 m thermal pixel,,3310.788
+246,162,,Mirzo Ulug'bek,woodland,0.958,shaded refuge,0.629,0.714,0.531,0.615,unresolved: narrower than the 100 m thermal pixel,,629.141
+379,163,,Uchtepa,woodland,0.583,shaded refuge,0.907,0.931,0.528,0.9,unresolved: narrower than the 100 m thermal pixel,,260.798
+369,164,,Chilonzor,woodland,0.599,shaded refuge,0.87,0.907,0.521,0.862,unresolved: narrower than the 100 m thermal pixel,,846.463
+227,165,,Uchtepa,woodland,1.045,shaded refuge,0.511,0.549,0.52,0.501,unresolved: narrower than the 100 m thermal pixel,,2852.173
+270,166,,Mirzo Ulug'bek,woodland,0.853,shaded refuge,0.616,0.676,0.52,0.608,unresolved: narrower than the 100 m thermal pixel,,86.914
+242,167,,Yashnobod,park,0.977,shaded refuge,0.546,0.641,0.517,0.532,unresolved: narrower than the 100 m thermal pixel,,3868.226
+299,168,,Sergeli,woodland,0.76,shaded refuge,0.815,0.862,0.517,0.734,unresolved: narrower than the 100 m thermal pixel,,1156.721
+350,169,,Chilonzor,woodland,0.636,shaded refuge,0.81,0.873,0.515,0.793,unresolved: narrower than the 100 m thermal pixel,,2732.727
+397,170,,Chilonzor,woodland,0.553,shaded refuge,0.922,0.949,0.509,0.912,unresolved: narrower than the 100 m thermal pixel,,3976.868
+363,171,,Chilonzor,woodland,0.606,shaded refuge,0.886,0.917,0.506,0.855,unresolved: narrower than the 100 m thermal pixel,,1065.312
+341,172,,Uchtepa,woodland,0.645,shaded refuge,0.792,0.874,0.501,0.747,unresolved: narrower than the 100 m thermal pixel,,1084.249
+276,173,,Sergeli,woodland,0.84,shaded refuge,0.601,0.668,0.5,0.591,unresolved: narrower than the 100 m thermal pixel,,172.045
+259,174,Tahir park,Mirzo Ulug'bek,park,0.899,shaded refuge,0.556,0.597,0.498,0.554,unresolved: narrower than the 100 m thermal pixel,,3721.681
+378,175,,Chilonzor,woodland,0.584,shaded refuge,0.858,0.902,0.497,0.844,unresolved: narrower than the 100 m thermal pixel,,2585.191
+282,176,,Yashnobod,woodland,0.815,shaded refuge,0.609,0.663,0.497,0.601,unresolved: narrower than the 100 m thermal pixel,,423.023
+374,177,,Chilonzor,woodland,0.587,shaded refuge,0.845,0.869,0.496,0.84,unresolved: narrower than the 100 m thermal pixel,,350.696
+372,178,Gogol Alley,Mirzo Ulug'bek,park,0.594,shaded refuge,0.812,0.863,0.482,0.811,unresolved: narrower than the 100 m thermal pixel,,3367.693
+272,179,,Mirzo Ulug'bek,woodland,0.849,shaded refuge,0.565,0.633,0.48,0.564,unresolved: narrower than the 100 m thermal pixel,,3309.482
+347,180,,Yakkasaroy,woodland,0.641,shaded refuge,0.752,0.796,0.479,0.75,unresolved: narrower than the 100 m thermal pixel,,511.345
+323,181,,Yunusobod,woodland,0.685,shaded refuge,0.698,0.741,0.478,0.695,unresolved: narrower than the 100 m thermal pixel,,808.781
+406,182,,Chilonzor,woodland,0.538,shaded refuge,0.921,0.962,0.472,0.873,unresolved: narrower than the 100 m thermal pixel,,1575.729
+287,183,,Yashnobod,woodland,0.8,shaded refuge,0.592,0.677,0.471,0.588,unresolved: narrower than the 100 m thermal pixel,,1078.553
+303,184,,Yashnobod,woodland,0.743,shaded refuge,0.632,0.672,0.469,0.627,unresolved: narrower than the 100 m thermal pixel,,214.939
+393,185,,Chilonzor,woodland,0.562,shaded refuge,0.861,0.91,0.469,0.818,unresolved: narrower than the 100 m thermal pixel,,2850.066
+351,186,,Uchtepa,woodland,0.633,shaded refuge,0.743,0.809,0.468,0.742,unresolved: narrower than the 100 m thermal pixel,,1360.443
+383,187,,Mirzo Ulug'bek,woodland,0.576,shaded refuge,0.803,0.849,0.462,0.801,unresolved: narrower than the 100 m thermal pixel,,3116.429
+414,188,,Olmazor,woodland,0.521,shaded refuge,0.888,0.917,0.462,0.882,unresolved: narrower than the 100 m thermal pixel,,2425.344
+385,189,,Olmazor,woodland,0.573,shaded refuge,0.799,0.834,0.458,0.799,unresolved: narrower than the 100 m thermal pixel,,2080.482
+335,190,,Yakkasaroy,woodland,0.658,shaded refuge,0.693,0.748,0.456,0.691,unresolved: narrower than the 100 m thermal pixel,,67.224
+257,191,,Yunusobod,woodland,0.906,shaded refuge,0.504,0.564,0.456,0.499,unresolved: narrower than the 100 m thermal pixel,,284.199
+384,192,,Chilonzor,woodland,0.573,shaded refuge,0.823,0.897,0.453,0.758,unresolved: narrower than the 100 m thermal pixel,,3362.412
+261,193,,Yunusobod,woodland,0.894,shaded refuge,0.504,0.54,0.451,0.504,unresolved: narrower than the 100 m thermal pixel,,1574.389
+387,194,,Yashnobod,woodland,0.57,shaded refuge,0.787,0.84,0.443,0.764,unresolved: narrower than the 100 m thermal pixel,,1305.346
+416,195,,Chilonzor,woodland,0.518,shaded refuge,0.849,0.87,0.439,0.846,unresolved: narrower than the 100 m thermal pixel,,1587.943
+398,196,,Uchtepa,woodland,0.55,shaded refuge,0.817,0.889,0.439,0.767,unresolved: narrower than the 100 m thermal pixel,,87.83
+332,197,,Yakkasaroy,woodland,0.664,shaded refuge,0.655,0.727,0.435,0.653,unresolved: narrower than the 100 m thermal pixel,,2922.674
+404,198,,Chilonzor,woodland,0.545,shaded refuge,0.815,0.861,0.433,0.798,unresolved: narrower than the 100 m thermal pixel,,3795.398
+356,199,,Uchtepa,woodland,0.616,shaded refuge,0.708,0.75,0.429,0.709,unresolved: narrower than the 100 m thermal pixel,,3384.424
+354,200,,Chilonzor,woodland,0.621,shaded refuge,0.81,0.871,0.423,0.758,unresolved: narrower than the 100 m thermal pixel,,2961.081
+278,201,,Yashnobod,woodland,0.834,shaded refuge,0.506,0.551,0.422,0.503,unresolved: narrower than the 100 m thermal pixel,,60.673
+368,202,,Uchtepa,woodland,0.599,shaded refuge,0.706,0.805,0.404,0.66,unresolved: narrower than the 100 m thermal pixel,,1547.529
+380,203,,Chilonzor,woodland,0.582,shaded refuge,0.693,0.744,0.403,0.69,unresolved: narrower than the 100 m thermal pixel,,490.792
+338,204,,Mirzo Ulug'bek,woodland,0.652,shaded refuge,0.616,0.713,0.402,0.598,unresolved: narrower than the 100 m thermal pixel,,2895.949
+407,205,,Sergeli,woodland,0.533,shaded refuge,0.77,0.846,0.402,0.744,unresolved: narrower than the 100 m thermal pixel,,2931.925
+371,206,,Shayxontohur,woodland,0.596,shaded refuge,0.674,0.708,0.402,0.671,unresolved: narrower than the 100 m thermal pixel,,813.623
+361,207,,Sergeli,woodland,0.61,shaded refuge,0.658,0.706,0.401,0.655,unresolved: narrower than the 100 m thermal pixel,,503.993
+321,208,,Mirzo Ulug'bek,woodland,0.69,shaded refuge,0.582,0.682,0.398,0.527,unresolved: narrower than the 100 m thermal pixel,,1083.876
+336,209,,Uchtepa,woodland,0.658,shaded refuge,0.636,0.747,0.398,0.584,unresolved: narrower than the 100 m thermal pixel,,1865.578
+425,210,,Uchtepa,woodland,0.504,shaded refuge,0.818,0.864,0.397,0.789,unresolved: narrower than the 100 m thermal pixel,,1310.005
+352,211,,Chilonzor,woodland,0.633,shaded refuge,0.622,0.675,0.394,0.621,unresolved: narrower than the 100 m thermal pixel,,531.636
+359,212,,Uchtepa,woodland,0.615,shaded refuge,0.644,0.71,0.383,0.614,unresolved: narrower than the 100 m thermal pixel,,3011.508
+400,213,,Mirzo Ulug'bek,woodland,0.548,shaded refuge,0.689,0.726,0.378,0.643,unresolved: narrower than the 100 m thermal pixel,,3662.138
+348,214,,Uchtepa,woodland,0.638,shaded refuge,0.59,0.647,0.377,0.586,unresolved: narrower than the 100 m thermal pixel,,417.434
+340,215,,Sergeli,woodland,0.648,shaded refuge,0.579,0.671,0.375,0.572,unresolved: narrower than the 100 m thermal pixel,,155.822
+324,216,,Yunusobod,woodland,0.682,shaded refuge,0.551,0.596,0.372,0.55,unresolved: narrower than the 100 m thermal pixel,,530.117
+399,217,,Yakkasaroy,woodland,0.55,shaded refuge,0.675,0.726,0.371,0.672,unresolved: narrower than the 100 m thermal pixel,,1243.126
+409,218,,Chilonzor,woodland,0.531,shaded refuge,0.756,0.826,0.369,0.672,unresolved: narrower than the 100 m thermal pixel,,2087.94
+390,219,,Mirzo Ulug'bek,woodland,0.565,shaded refuge,0.704,0.767,0.369,0.684,unresolved: narrower than the 100 m thermal pixel,,1045.683
+402,220,,Mirzo Ulug'bek,woodland,0.546,shaded refuge,0.675,0.739,0.368,0.66,unresolved: narrower than the 100 m thermal pixel,,3251.916
+346,221,,Uchtepa,woodland,0.643,shaded refuge,0.596,0.678,0.363,0.574,unresolved: narrower than the 100 m thermal pixel,,1127.457
+376,222,,Yunusobod,woodland,0.587,shaded refuge,0.615,0.701,0.361,0.61,unresolved: narrower than the 100 m thermal pixel,,372.83
+413,223,,Shayxontohur,woodland,0.521,shaded refuge,0.691,0.746,0.36,0.691,unresolved: narrower than the 100 m thermal pixel,,5284.376
+421,224,,Yakkasaroy,woodland,0.51,shaded refuge,0.688,0.738,0.336,0.683,unresolved: narrower than the 100 m thermal pixel,,4072.838
+415,225,,Mirzo Ulug'bek,woodland,0.52,shaded refuge,0.632,0.705,0.322,0.62,unresolved: narrower than the 100 m thermal pixel,,1795.283
+423,226,,Yunusobod,woodland,0.505,shaded refuge,0.64,0.712,0.317,0.621,unresolved: narrower than the 100 m thermal pixel,,227.324
+358,227,,Uchtepa,woodland,0.616,shaded refuge,0.51,0.588,0.314,0.5,unresolved: narrower than the 100 m thermal pixel,,2384.596
+403,228,,Sergeli,woodland,0.545,shaded refuge,0.564,0.615,0.307,0.564,unresolved: narrower than the 100 m thermal pixel,,361.329
+373,229,,Chilonzor,woodland,0.588,shaded refuge,0.522,0.589,0.307,0.514,unresolved: narrower than the 100 m thermal pixel,,1983.373
+389,230,,Uchtepa,woodland,0.567,shaded refuge,0.538,0.595,0.303,0.522,unresolved: narrower than the 100 m thermal pixel,,919.003
+426,231,,Uchtepa,woodland,0.5,shaded refuge,0.603,0.694,0.276,0.51,unresolved: narrower than the 100 m thermal pixel,,689.944
+381,232,,Shayxontohur,woodland,0.579,shaded refuge,0.516,0.594,0.274,0.433,unresolved: narrower than the 100 m thermal pixel,,2060.193
+408,233,,Chilonzor,woodland,0.531,shaded refuge,0.51,0.541,0.271,0.504,unresolved: narrower than the 100 m thermal pixel,,1644.247
+424,234,,Yashnobod,woodland,0.504,shaded refuge,0.528,0.612,0.259,0.514,unresolved: narrower than the 100 m thermal pixel,,3191.531
+343,235,,Yashnobod,park,0.644,shaded refuge,0.632,0.705,0.239,0.568,unresolved: narrower than the 100 m thermal pixel,,1236.43
+6,236,National Park. Alisher Navoi,Chilonzor,park,34.112,part shade,0.355,0.397,11.818,0.346,cools,7.899,2232.546
+13,237,Abdulla Qodiriy park,Olmazor,park,15.353,part shade,0.386,0.425,5.691,0.379,cools,2.152,6649.026
+21,238,Druzhba Park (Kirov;Babur),Yakkasaroy,park,11.341,part shade,0.487,0.544,5.367,0.482,cools,3.774,6982.547
+17,239,"Memorial complex ""Victory Park""",Olmazor,park,14.145,part shade,0.354,0.384,4.504,0.334,no measurable cooling,,8899.281
+28,240,Furqat istirohat va madaniyat bo'gi,Mirobod,park,9.407,part shade,0.475,0.53,4.134,0.451,cools,4.696,7061.447
+31,241,Babur Eco Park,Mirzo Ulug'bek,park,8.935,part shade,0.361,0.414,3.069,0.353,cools,1.461,2046.774
+59,242,,Yunusobod,woodland,5.561,part shade,0.479,0.534,2.649,0.471,unresolved: narrower than the 100 m thermal pixel,,267.61
+71,243,,Yunusobod,park,4.748,part shade,0.483,0.543,2.126,0.444,cools,7.824,4578.978
+69,244,,Mirzo Ulug'bek,woodland,4.791,part shade,0.458,0.536,2.039,0.434,unresolved: narrower than the 100 m thermal pixel,,1908.133
+63,245,Sergeli Central Park,Sergeli,park,5.452,part shade,0.317,0.381,1.591,0.304,cools,2.447,2880.897
+97,246,,Shayxontohur,woodland,3.103,part shade,0.472,0.518,1.465,0.468,unresolved: narrower than the 100 m thermal pixel,,4797.281
+143,247,,Chilonzor,woodland,1.961,part shade,0.494,0.522,0.968,0.493,unresolved: narrower than the 100 m thermal pixel,,3205.71
+112,248,"ПКиО ""Богишамол""",Uchtepa,park,2.678,part shade,0.35,0.387,0.938,0.344,no measurable cooling,,1936.845
+129,249,,Uchtepa,woodland,2.171,part shade,0.429,0.463,0.93,0.426,unresolved: narrower than the 100 m thermal pixel,,2677.193
+138,250,,Mirobod,woodland,2.047,part shade,0.496,0.585,0.914,0.468,unresolved: narrower than the 100 m thermal pixel,,4188.363
+101,251,Акмаля Икрамова парк,Uchtepa,park,3.001,part shade,0.382,0.453,0.909,0.29,no measurable cooling,,3344.417
+153,252,,Uchtepa,woodland,1.786,part shade,0.475,0.535,0.848,0.473,unresolved: narrower than the 100 m thermal pixel,,3614.292
+137,253,,Chilonzor,woodland,2.066,part shade,0.401,0.46,0.829,0.399,cools,4.707,202.11
+128,254,,Olmazor,woodland,2.196,part shade,0.32,0.38,0.702,0.316,no measurable cooling,,582.882
+166,255,,Uchtepa,woodland,1.658,part shade,0.422,0.456,0.7,0.422,unresolved: narrower than the 100 m thermal pixel,,4318.667
+181,256,Park,Chilonzor,park,1.487,part shade,0.466,0.518,0.682,0.461,cools,2.184,4326.186
+190,257,,Chilonzor,woodland,1.352,part shade,0.446,0.485,0.604,0.446,unresolved: narrower than the 100 m thermal pixel,,974.022
+140,258,,Yashnobod,woodland,2.04,part shade,0.272,0.306,0.555,0.265,unresolved: narrower than the 100 m thermal pixel,,18.344
+231,259,,Chilonzor,woodland,1.029,part shade,0.493,0.551,0.507,0.486,unresolved: narrower than the 100 m thermal pixel,,861.907
+225,260,,Chilonzor,woodland,1.056,part shade,0.467,0.531,0.493,0.458,unresolved: narrower than the 100 m thermal pixel,,4203.439
+192,261,,Sergeli,woodland,1.313,part shade,0.36,0.418,0.473,0.355,unresolved: narrower than the 100 m thermal pixel,,55.214
+187,262,Yakub Kolas Park,Mirobod,park,1.391,part shade,0.322,0.363,0.448,0.318,cools,1.8,4042.099
+223,263,,Sergeli,woodland,1.058,part shade,0.398,0.44,0.418,0.388,unresolved: narrower than the 100 m thermal pixel,,71.12
+268,264,,Olmazor,woodland,0.866,part shade,0.462,0.529,0.4,0.454,unresolved: narrower than the 100 m thermal pixel,,4180.011
+288,265,,Yashnobod,woodland,0.798,part shade,0.441,0.526,0.352,0.441,unresolved: narrower than the 100 m thermal pixel,,4.771
+247,266,,Uchtepa,woodland,0.957,part shade,0.356,0.415,0.341,0.344,unresolved: narrower than the 100 m thermal pixel,,3194.683
+309,267,,Mirzo Ulug'bek,woodland,0.724,part shade,0.465,0.561,0.336,0.461,unresolved: narrower than the 100 m thermal pixel,,34.959
+274,268,,Olmazor,woodland,0.847,part shade,0.394,0.471,0.334,0.388,unresolved: narrower than the 100 m thermal pixel,,2069.219
+240,269,,Chilonzor,woodland,0.979,part shade,0.34,0.418,0.333,0.33,unresolved: narrower than the 100 m thermal pixel,,801.675
+215,270,,Yashnobod,woodland,1.089,part shade,0.297,0.327,0.324,0.297,unresolved: narrower than the 100 m thermal pixel,,1018.228
+267,271,,Chilonzor,woodland,0.876,part shade,0.366,0.423,0.321,0.364,cools,1.013,944.194
+233,272,,Mirzo Ulug'bek,woodland,1.019,part shade,0.314,0.355,0.32,0.309,unresolved: narrower than the 100 m thermal pixel,,2393.322
+224,273,,Olmazor,woodland,1.057,part shade,0.296,0.337,0.313,0.294,unresolved: narrower than the 100 m thermal pixel,,3645.328
+222,274,,Olmazor,woodland,1.062,part shade,0.279,0.311,0.296,0.277,unresolved: narrower than the 100 m thermal pixel,,2582.56
+320,275,,Shayxontohur,woodland,0.694,part shade,0.4,0.443,0.278,0.395,unresolved: narrower than the 100 m thermal pixel,,419.623
+375,276,,Olmazor,woodland,0.587,part shade,0.457,0.543,0.268,0.454,unresolved: narrower than the 100 m thermal pixel,,94.911
+333,277,,Uchtepa,woodland,0.659,part shade,0.4,0.468,0.262,0.401,unresolved: narrower than the 100 m thermal pixel,,2298.506
+306,278,,Yakkasaroy,woodland,0.735,part shade,0.365,0.428,0.255,0.355,unresolved: narrower than the 100 m thermal pixel,,1761.709
+300,279,,Sergeli,woodland,0.754,part shade,0.324,0.365,0.245,0.324,unresolved: narrower than the 100 m thermal pixel,,2136.19
+314,280,,Sergeli,woodland,0.706,part shade,0.343,0.404,0.242,0.34,unresolved: narrower than the 100 m thermal pixel,,10.801
+411,281,,Olmazor,woodland,0.524,part shade,0.462,0.559,0.24,0.432,unresolved: narrower than the 100 m thermal pixel,,3260.793
+326,282,,Sergeli,woodland,0.676,part shade,0.326,0.378,0.22,0.326,unresolved: narrower than the 100 m thermal pixel,,416.132
+290,283,,Uchtepa,woodland,0.786,part shade,0.277,0.36,0.218,0.277,unresolved: narrower than the 100 m thermal pixel,,2918.283
+357,284,,Shayxontohur,woodland,0.616,part shade,0.338,0.394,0.208,0.305,unresolved: narrower than the 100 m thermal pixel,,3588.771
+427,285,,Yunusobod,woodland,0.5,part shade,0.412,0.496,0.206,0.412,unresolved: narrower than the 100 m thermal pixel,,16.978
+377,286,,Mirzo Ulug'bek,woodland,0.585,part shade,0.341,0.426,0.199,0.312,unresolved: narrower than the 100 m thermal pixel,,2742.175
+344,287,,Yunusobod,woodland,0.643,part shade,0.3,0.357,0.188,0.296,unresolved: narrower than the 100 m thermal pixel,,820.06
+412,288,,Uchtepa,woodland,0.524,part shade,0.343,0.407,0.179,0.33,unresolved: narrower than the 100 m thermal pixel,,1708.284
+394,289,,Yakkasaroy,woodland,0.561,part shade,0.317,0.346,0.178,0.316,unresolved: narrower than the 100 m thermal pixel,,3142.138
+419,290,,Chilonzor,woodland,0.514,part shade,0.327,0.368,0.168,0.319,unresolved: narrower than the 100 m thermal pixel,,101.047
+418,291,,Yunusobod,woodland,0.517,part shade,0.327,0.362,0.165,0.328,unresolved: narrower than the 100 m thermal pixel,,2444.102
+367,292,,Mirzo Ulug'bek,woodland,0.603,part shade,0.267,0.301,0.161,0.251,unresolved: narrower than the 100 m thermal pixel,,1060.713
+410,293,,Uchtepa,woodland,0.527,part shade,0.284,0.31,0.15,0.284,unresolved: narrower than the 100 m thermal pixel,,2241.871
+4,294,Lake City,Bektemir,park,48.561,open: hot for people at midday,0.129,0.156,5.973,0.12,no measurable cooling,,3640.727
+53,295,Alley of memory of martyrs and repressed,Yunusobod,park,6.246,open: hot for people at midday,0.201,0.244,1.196,0.187,cools,4.703,4199.716
+51,296,Square,Yunusobod,park,6.278,open: hot for people at midday,0.158,0.191,0.992,0.158,cools,3.433,811.733
+3,297,"""Yangi Uzbekistan"" park",Yashnobod,park,82.512,open: hot for people at midday,0.012,0.019,0.955,0.012,cools,5.713,2181.912
+23,298,Flowers Garden Park,Yangihayot,park,11.002,open: hot for people at midday,0.076,0.097,0.778,0.071,cools,2.617,5702.323
+10,299,Navruz Park,Shayxontohur,park,18.945,open: hot for people at midday,0.049,0.09,0.747,0.041,no measurable cooling,,8147.358
+16,300,Ashgabad Park,Yashnobod,park,14.525,open: hot for people at midday,0.054,0.082,0.698,0.036,cools,0.781,1854.874
+44,301,,Bektemir,park,7.095,open: hot for people at midday,0.093,0.125,0.624,0.089,no measurable cooling,,1601.956
+91,302,Djasarat Park,Mirzo Ulug'bek,park,3.461,open: hot for people at midday,0.101,0.134,0.339,0.099,no measurable cooling,,7634.207
+174,303,,Sergeli,woodland,1.574,open: hot for people at midday,0.217,0.269,0.33,0.206,cools,4.386,3024.019
+155,304,,Mirzo Ulug'bek,woodland,1.754,open: hot for people at midday,0.178,0.228,0.313,0.176,unresolved: narrower than the 100 m thermal pixel,,134.217
+172,305,Garden Coca-Cola,Bektemir,park,1.596,open: hot for people at midday,0.163,0.217,0.252,0.155,cools,1.256,515.107
+145,306,,Chilonzor,woodland,1.894,open: hot for people at midday,0.127,0.153,0.24,0.121,unresolved: narrower than the 100 m thermal pixel,,89.169
+194,307,,Mirzo Ulug'bek,woodland,1.28,open: hot for people at midday,0.182,0.212,0.234,0.181,unresolved: narrower than the 100 m thermal pixel,,2841.79
+139,308,,Yashnobod,woodland,2.044,open: hot for people at midday,0.115,0.156,0.223,0.11,cools,4.365,1022.216
+263,309,,Uchtepa,woodland,0.883,open: hot for people at midday,0.243,0.309,0.215,0.237,unresolved: narrower than the 100 m thermal pixel,,1051.11
+99,310,,Yashnobod,woodland,3.059,open: hot for people at midday,0.073,0.107,0.209,0.072,no measurable cooling,,960.931
+286,311,,Yunusobod,woodland,0.807,open: hot for people at midday,0.218,0.26,0.176,0.213,unresolved: narrower than the 100 m thermal pixel,,124.374
+281,312,,Yakkasaroy,woodland,0.82,open: hot for people at midday,0.205,0.273,0.168,0.205,unresolved: narrower than the 100 m thermal pixel,,1606.808
+355,313,,Mirzo Ulug'bek,woodland,0.618,open: hot for people at midday,0.241,0.299,0.149,0.224,unresolved: narrower than the 100 m thermal pixel,,3049.196
+318,314,,Olmazor,woodland,0.701,open: hot for people at midday,0.199,0.243,0.139,0.192,unresolved: narrower than the 100 m thermal pixel,,6400.496
+169,315,,Yangihayot,woodland,1.632,open: hot for people at midday,0.083,0.108,0.135,0.081,unresolved: narrower than the 100 m thermal pixel,,1521.196
+317,316,,Shayxontohur,woodland,0.702,open: hot for people at midday,0.188,0.214,0.132,0.188,unresolved: narrower than the 100 m thermal pixel,,3933.488
+315,317,,Uchtepa,woodland,0.705,open: hot for people at midday,0.186,0.226,0.131,0.182,unresolved: narrower than the 100 m thermal pixel,,4134.686
+349,318,,Bektemir,woodland,0.636,open: hot for people at midday,0.204,0.255,0.13,0.203,unresolved: narrower than the 100 m thermal pixel,,704.898
+273,319,,Yunusobod,woodland,0.847,open: hot for people at midday,0.153,0.187,0.13,0.154,unresolved: narrower than the 100 m thermal pixel,,288.005
+312,320,,Uchtepa,woodland,0.711,open: hot for people at midday,0.181,0.228,0.128,0.181,unresolved: narrower than the 100 m thermal pixel,,2494.027
+422,321,,Sergeli,woodland,0.506,open: hot for people at midday,0.244,0.268,0.124,0.244,unresolved: narrower than the 100 m thermal pixel,,539.042
+253,322,,Sergeli,woodland,0.932,open: hot for people at midday,0.13,0.151,0.121,0.13,unresolved: narrower than the 100 m thermal pixel,,863.908
+183,323,,Mirzo Ulug'bek,park,1.449,open: hot for people at midday,0.075,0.09,0.108,0.069,unresolved: narrower than the 100 m thermal pixel,,240.689
+302,324,,Yashnobod,woodland,0.745,open: hot for people at midday,0.13,0.15,0.097,0.13,unresolved: narrower than the 100 m thermal pixel,,915.576
+362,325,,Mirzo Ulug'bek,woodland,0.606,open: hot for people at midday,0.16,0.186,0.097,0.16,unresolved: narrower than the 100 m thermal pixel,,1391.627
+420,326,,Uchtepa,woodland,0.514,open: hot for people at midday,0.175,0.233,0.09,0.174,unresolved: narrower than the 100 m thermal pixel,,2190.256
+280,327,,Shayxontohur,park,0.824,open: hot for people at midday,0.135,0.218,0.08,0.117,unresolved: narrower than the 100 m thermal pixel,,5159.721
+382,328,,Shayxontohur,park,0.577,open: hot for people at midday,0.14,0.16,0.08,0.14,unresolved: narrower than the 100 m thermal pixel,,7266.485
+304,329,,Mirzo Ulug'bek,woodland,0.741,open: hot for people at midday,0.107,0.14,0.08,0.106,unresolved: narrower than the 100 m thermal pixel,,70.75
+252,330,,Sergeli,woodland,0.932,open: hot for people at midday,0.085,0.102,0.08,0.083,unresolved: narrower than the 100 m thermal pixel,,212.198
+185,331,,Bektemir,woodland,1.415,open: hot for people at midday,0.053,0.064,0.075,0.052,unresolved: narrower than the 100 m thermal pixel,,408.856
+210,332,,Yangihayot,woodland,1.123,open: hot for people at midday,0.066,0.088,0.074,0.066,unresolved: narrower than the 100 m thermal pixel,,3447.584
+417,333,,Yunusobod,woodland,0.518,open: hot for people at midday,0.137,0.165,0.071,0.135,unresolved: narrower than the 100 m thermal pixel,,2436.474
+11,334,Tashkent City Park,Shayxontohur,park,18.753,open: hot for people at midday,0.003,0.012,0.059,0.003,cools,3.006,551.469
+109,335,Do'stlik Istirohat bo'gi,Yashnobod,woodland,2.725,open: hot for people at midday,0.022,0.043,0.058,0.02,cools,4.29,2270.062
+395,336,,Sergeli,woodland,0.555,open: hot for people at midday,0.095,0.12,0.053,0.094,unresolved: narrower than the 100 m thermal pixel,,979.196
+325,337,,Sergeli,woodland,0.677,open: hot for people at midday,0.066,0.081,0.045,0.066,unresolved: narrower than the 100 m thermal pixel,,300.44
+396,338,,Sergeli,woodland,0.554,open: hot for people at midday,0.077,0.092,0.043,0.071,unresolved: narrower than the 100 m thermal pixel,,0.0
+124,339,,Yunusobod,woodland,2.287,open: hot for people at midday,0.015,0.02,0.035,0.015,unresolved: narrower than the 100 m thermal pixel,,404.507
+232,340,Heydar Aliyev Square,Mirobod,park,1.026,open: hot for people at midday,0.023,0.03,0.024,0.023,unresolved: narrower than the 100 m thermal pixel,,1838.72
+307,341,,Yashnobod,woodland,0.733,open: hot for people at midday,0.032,0.043,0.024,0.032,unresolved: narrower than the 100 m thermal pixel,,1730.552
+244,342,,Bektemir,woodland,0.967,open: hot for people at midday,0.023,0.029,0.022,0.023,unresolved: narrower than the 100 m thermal pixel,,1959.688
+293,343,,Sergeli,woodland,0.778,open: hot for people at midday,0.025,0.031,0.02,0.025,unresolved: narrower than the 100 m thermal pixel,,0.0
+294,344,,Sergeli,woodland,0.774,open: hot for people at midday,0.015,0.032,0.011,0.015,unresolved: narrower than the 100 m thermal pixel,,1983.679
+310,345,,Bektemir,woodland,0.72,open: hot for people at midday,0.015,0.018,0.011,0.015,unresolved: narrower than the 100 m thermal pixel,,1215.331
+391,346,,Yunusobod,woodland,0.562,open: hot for people at midday,0.018,0.015,0.01,0.011,unresolved: narrower than the 100 m thermal pixel,,2832.608
+392,347,,Shayxontohur,woodland,0.562,open: hot for people at midday,0.016,0.025,0.009,0.016,unresolved: narrower than the 100 m thermal pixel,,8998.863
+327,348,,Yangihayot,park,0.675,open: hot for people at midday,0.011,0.019,0.007,0.011,unresolved: narrower than the 100 m thermal pixel,,2474.595
+308,349,,Mirobod,woodland,0.731,open: hot for people at midday,0.003,0.008,0.002,0.003,unresolved: narrower than the 100 m thermal pixel,,1837.41
+313,350,,Yangihayot,woodland,0.71,open: hot for people at midday,0.002,0.008,0.001,0.002,unresolved: narrower than the 100 m thermal pixel,,474.249
+241,351,,Sergeli,woodland,0.977,open: hot for people at midday,0.0,0.004,0.0,0.0,unresolved: narrower than the 100 m thermal pixel,,143.744
+277,352,,Sergeli,woodland,0.836,open: hot for people at midday,0.0,0.0,0.0,0.0,unresolved: narrower than the 100 m thermal pixel,,694.48
+291,353,Salar Park,Yakkasaroy,park,0.785,open: hot for people at midday,0.0,0.002,0.0,0.0,unresolved: narrower than the 100 m thermal pixel,,3835.257
+329,354,,Sergeli,park,0.673,open: hot for people at midday,0.0,0.0,0.0,0.0,unresolved: narrower than the 100 m thermal pixel,,1624.126
+388,355,,Yashnobod,park,0.567,open: hot for people at midday,0.0,0.0,0.0,0.0,unresolved: narrower than the 100 m thermal pixel,,1961.696

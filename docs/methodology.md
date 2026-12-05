@@ -578,3 +578,68 @@ hour. The published model is not replaced. NDMI is not added, because for Landsa
   against -0.6 to -1.2 (128-study review) and -0.4 to -3.2 for arid NW China (Lian et al. 2026).
 - Trees are 7.0 deg C cooler than grass here, which supports trees, not lawns (Guo et al. 2026).
 - `literature_benchmarks.csv` lists every comparison with its source.
+
+## 16. Parks that cool, green space per resident, surface vs felt heat
+
+A second review of 45 papers (including a Tashkent MSc thesis on green-space adequacy and a field
+study of 30 Tashkent green spaces) led to two more optional steps. Like steps 15-19 they read the
+published outputs and change none of them: `python -m uhi.pipeline --from 20 --to 21`. All numbers
+are collected in [`parks_and_green_norm.md`](../ml/outputs/reports/parks_and_green_norm.md).
+
+**20. A card for every park (`s20_parks`).** Extends the validation check of step 9 (113 green
+spaces of 5 ha or more, mean anomaly) to every park, garden, wood and cemetery of 0.5 ha or more,
+scene by scene.
+- Units: OSM polygons, touching ones merged; 427 units, 1,479 ha.
+- Profile: mean LST anomaly of the park and of 30 m rings out to 510 m. Rings exclude water and other
+  green land; every outside pixel belongs to its nearest park only. Computed on each of the 9 build
+  dates, then averaged.
+- Cooling intensity and distance: first turning point of a cubic fit over 0-300 m (Cai et al. 2023,
+  Zhengzhou). A park "cools" when the 95 % bootstrap interval over dates of (rings within 300 m
+  minus park) is above zero and the park is cooler than its first 60 m (the Mexicali null rule;
+  Garcia-Haro et al. 2025).
+- Resolution: a park whose largest inscribed circle is narrower than 100 m (the thermal sensor's
+  footprint) is "unresolved", never "not cooling". 299 of the 427 units are unresolved, mostly tree
+  belts.
+- Results: 81 of the 128 measurable units cool. Median intensity 3.8 deg C, median reach 243 m
+  (Zhengzhou: 3.22 deg C and 194 m).
+- What decides it is what a park is made of. Every measurable unit with at least 50 % tree canopy
+  cools; below 30 % fewer than a third do. Standardised regression: canopy 0.64, ln(area) 0.21, shape
+  0.01. With current NDVI included, NDVI takes over (0.71), because the canopy map predates parks
+  planted after 2020. The size threshold of efficiency (TVoE) is not significant (p = 0.26), so no size
+  rule is claimed. This agrees with the Tashkent field study (best cooling above 75 % canopy;
+  Mukhamedjanov et al. 2024).
+- Access: 31 % of residents live within 300 m of any green space of 1 ha (step 17), 11 % within
+  300 m of one that measurably cools.
+- Card per park: class, suggested action, and "check irrigation" where NDVI has fallen by 0.10 or
+  more per decade since 2013 (70 units).
+
+**Surface vs felt heat.** Surface temperature is not air temperature. In Perth, parks were 10-15 deg C
+cooler at the surface but no cooler in the air, except the largest (Grace et al. 2025). In Taipei,
+radiant heat was higher inside parks than outside where shade was missing (Hung et al. 2026). So:
+- Heatwave refuges are ranked by shaded ground at 13:00 (10 m shade of step 12), not by lawn or
+  surface temperature: `park_refuges.csv`.
+- Every school, kindergarten, clinic and hospital gets its nearest shaded park:
+  `sensitive_sites_nearest_refuge.csv`. 65 % are within 800 m; the median distance is 545 m.
+- `web/measure_notes.json` gives the wording for every map layer: what it measures, the time of
+  day, measured or modelled, and what it does not show. Every temperature on the map says
+  "surface" and the time; anything at 10 m says "modelled".
+
+**21. Green space per resident against the national norm (`s21_green_norm`).** The planning code
+ShNQ 2.07.01-03* (article 82) sets 17-19 m2 of general-use green space per resident for large cities
+on plains and foothills. It allows up to 30-40 % less where housing has private plots (floor
+10.2 m2). The figures are quoted from Fayzullaev (2024) and must be checked against the official text.
+- Three measures:
+  - OSM public green: parks, gardens, woods, recreation grounds;
+  - a broad variant that adds squares, boulevards and grass strips;
+  - active green: public green with at least 10 % tree canopy, the thesis's definition.
+- Population: official 2025 figures. Sensitivity at 4 million residents (ADB estimate).
+- City results: 4.1 m2 per resident (broad 8.4, active 3.4).
+- The thesis found 8.87 and 3.51 m2 for 2022; our broad and active measures reproduce both.
+- District ranking of NDVI green cover against the thesis: Spearman 0.92.
+- Every district is below 17 m2 on the public-green measure; three reach it on the broad measure
+  (Sergeli, Yashnobod, Bektemir). Olmazor, Yangihayot, Mirobod, Sergeli, Shayxontohur and Uchtepa
+  have less than 3 m2.
+- Reaching 17 m2 needs about 4,000 ha of new public green.
+- Districts with less green per resident are hotter (Spearman -0.63 with the median anomaly,
+  p = 0.03).
+- A raster gives public green within 800 m (10 minutes on foot) per resident within 800 m.

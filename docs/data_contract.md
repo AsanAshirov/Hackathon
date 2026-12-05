@@ -170,6 +170,27 @@ Vector: `vulnerability_grid.geojson`, the 300 m priority cells with `vulnerabili
 `children_u5`, `elderly_65plus`, `sensitive_sites`, `rule3_share`, `rule30_share`, `rule300_share`,
 `canopy_nbhd`. Report: `reports/research_additions.md`.
 
+Second review (steps 20-21; methodology section 16). Step 9's `park_cooling.csv` is unchanged; the
+new park tables are called `park_cards*`.
+
+| File | Use |
+|---|---|
+| `park_cards.csv` | One row per green space of >= 0.5 ha (`park_id`): `name`, `kind` (park / woodland / cemetery), `district`, `card` (cools / no measurable cooling / unresolved), `action`, `area_ha`, `width_m`, `lsi`, `fd`, `canopy_share`, `shade_13_share`, `shade_day_share`, `shaded_ha_13`, `refuge_class`, `water_share`, `ndvi_mean`, `ndvi_trend_per_decade`, `greenness_falling`, `resolved`, `cools`, `park_anomaly_c`, `contrast_c` with `contrast_ci_low/high` (rings within 300 m minus park), `cooling_intensity_c`, `cooling_distance_m`, `gradient_c_per_100m` (only where `cools`), `profile_shape`, `residents_300m`, `residents_in_reach` |
+| `park_cards_profiles.csv` | Mean anomaly of the park (ring 0) and of 30 m rings out to 510 m, per park |
+| `park_cards_by_size.csv`, `park_cards_by_canopy.csv`, `park_cards_by_ndvi.csv` | Share of measurable parks that cool and median cooling, by class |
+| `park_cards_access_by_district.csv` | Share of residents within 300 m of any 1 ha green, of a cooling park, of a shaded refuge; within 800 m of a shaded refuge; inside a measured reach |
+| `park_cards_summary.json` | All headline numbers, regressions, size-threshold fit, literature values |
+| `park_refuges.csv` | Heatwave refuges ranked by shaded ground at 13:00 (`refuge_class`: shaded refuge >= 50 % shade, part shade >= 25 %, open) |
+| `sensitive_sites_nearest_refuge.csv` | Each school, kindergarten, clinic, hospital (`feature_id` as in `sensitive_sites.geojson`): nearest shaded park, `distance_m`, `within_10_min_walk` (<= 800 m) |
+| `green_norm_by_district.csv`, `green_norm_summary.json` | Public / broad / active green and NDVI green cover per resident, gap to 17 m2 in ha, flags against 17 and 10.2 m2, the thesis's 2022 values, walkable shares |
+
+Rasters: `park_cooling_reach_c` (cooling intensity of the park whose measured reach covers the pixel),
+`green_per_resident_800m` (m2 of public green within 800 m per resident within 800 m).
+Vector: `park_cards.geojson` (the park polygons with the columns of `park_cards.csv`).
+Web: `web/measure_notes.json`. For each layer id of `manifest.json`: `measures`, `time`, `kind`
+(measured / modelled / index) and `not_shown`. It also holds a park note and the labelling rule; the
+dashboard can show these as each layer's caption. Report: `reports/parks_and_green_norm.md`.
+
 ## 5. Point and district queries from Python
 
 ```python

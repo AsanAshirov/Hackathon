@@ -78,6 +78,7 @@ Beyond the brief:
 | What-if scenarios for tree canopy; schools and hospitals ranked by heat; an uncertainty layer | `scenario_canopy.csv`, `sensitive_sites.geojson`, `anomaly_sd_c` |
 | One-command check of any unseen Landsat scene | `python -m uhi.score_scene` |
 | From a 67-paper literature review: metal-roof emissivity check, cool roofs vs trees, heat vulnerability and the 3-30-300 rule, sky view factor experiment, Tashkent studies reproduced | [`research_additions.md`](ml/outputs/reports/research_additions.md), methodology section 15 |
+| From a second review of 45 papers: a cooling card for every park (which cool, how far, why), heatwave refuges ranked by shade, green space per resident against the national norm | [`parks_and_green_norm.md`](ml/outputs/reports/parks_and_green_norm.md), methodology section 16 |
 
 ## Team
 

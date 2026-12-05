@@ -22,8 +22,8 @@ pip install -r requirements.txt
 python -m uhi.pipeline                # everything, about 2 h on a laptop, ~3 GB of downloads
 python -m uhi.pipeline --to 9         # the required deliverables only: ~25 min, ~0.7 GB
 python -m uhi.pipeline --from 4       # recompute from cached data
-python -m uhi.pipeline --from 15 --to 19   # additions from the literature review (after 0-12)
-python -m pytest                      # 62 tests: formulas, masks, statistics, delivered outputs
+python -m uhi.pipeline --from 15 --to 21   # additions from the literature reviews (after 0-12)
+python -m pytest                      # 70 tests: formulas, masks, statistics, delivered outputs
 ```
 
 The repository already contains the results in `outputs/`, so the map and the tests work on a
@@ -75,10 +75,13 @@ only `outputs/`; they are meant to be called from a backend.
 | 17 | `s17_vulnerability` | Children and elderly (WorldPop age structure), vulnerability-weighted priority, 3-30-300 rule | `vectors/vulnerability_grid.geojson` |
 | 18 | `s18_drivers` | Experiment: sky view factor and shadows as extra model factors | `tables/drivers_experiment.csv` |
 | 19 | `s19_benchmarks` | UTFVI, Tashkent studies reproduced, literature benchmarks, report | `reports/research_additions.md` |
+| 20 | `s20_parks` | A card per park: cooling intensity and reach, what makes parks cool, heatwave refuges by shade, nearest shaded park for every school and hospital, wording for every layer | `tables/park_cards.csv`, `park_refuges.csv`, `web/measure_notes.json` |
+| 21 | `s21_green_norm` | Green space per resident against the national norm (17-19 m2), by district and within a 10-minute walk; report for 20-21 | `tables/green_norm_by_district.csv`, `reports/parks_and_green_norm.md` |
 
 Steps 10, 11 and 12 are independent of each other and optional: the export and the figures use
-whatever has been built. Steps 15-19 come from a review of 67 recent papers; they read the published
-outputs, change none of them, and are run with `--from 15 --to 19` (step 18 needs step 12's cache).
+whatever has been built. Steps 15-19 come from a review of 67 recent papers, steps 20-21 from a second review of 45; they
+read the published outputs, change none of them, and are run with `--from 15 --to 21` (steps 18 and
+20 need step 12's cache).
 
 Shared code: `config.py` (all constants and thresholds in one place), `grid.py` (analysis grid snapped
 to the Landsat pixel lattice), `scene.py` (DN to physical units, masks, indices),
