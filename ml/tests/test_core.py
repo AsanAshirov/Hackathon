@@ -345,3 +345,119 @@ def test_vector_tiles_round_trip(tmp_path):
         assert s["type"] == LINE and s["properties"] == {"street": "Test ko'chasi", "shade_pct": 5, "priority": 77.0, "cold": -3}
         xs = np.array(s["rings"][0])[:, 0]
         assert xs.min() >= -BUFFER and xs.max() <= EXTENT + BUFFER
+
+
+# ---- walking graph and cool routes ---------------------------------------------------------------
+def test_walking_graph_splits_streets_only_where_they_share_a_vertex():
+    import geopandas as gpd
+    from shapely.geometry import LineString
+
+    from uhi.s12b_actions import build_graph
+    seg = gpd.GeoDataFrame(geometry=[
+        LineString([(0, 0), (100, 0), (200, 0)]),  # main street with a vertex at the crossing
+        LineString([(100, -50), (100, 0), (100, 50)]),  # crosses it at the shared vertex (100, 0)
+        LineString([(150, -50), (150, 50)]),  # bridge: crosses the main street without a shared vertex
+    ], crs=C.CRS)
+    edges, xy, geom = build_graph(seg)
+    assert len(edges) == 5 and len(xy) == 7  # 2 + 2 + 1 edges; the crossing is one node, the bridge adds two
+    assert edges["length_m"].sum() == pytest.approx(200 + 100 + 100)
+    crossing = np.flatnonzero((xy == (100, 0)).all(axis=1))
+    assert len(crossing) == 1 and ((edges["u"] == crossing[0]) | (edges["v"] == crossing[0])).sum() == 4
+    assert [g.length for g in geom] == pytest.approx(edges["length_m"].tolist())
+    assert (edges.loc[edges["piece"] == 2, "length_m"] == 100).all()  # the bridge stays in one piece
+
+
+def test_cool_route_trades_a_detour_for_shade_and_sums_follow_the_path():
+    import pandas as pd
+    from scipy.sparse import csgraph
+
+    from uhi.s12b_actions import matrices, tree_sums
+    # 0 --100 m, full sun-- 1 ; 0 --80 m shade-- 2 --80 m shade-- 1
+    edges = pd.DataFrame(dict(u=[0, 0, 2], v=[1, 2, 1], length_m=[100.0, 80.0, 80.0], sun=[100.0, 0.0, 0.0]))
+    for penalty, length, sun in ((0.0, 100.0, 100.0), (1.0, 160.0, 0.0)):  # at penalty 1 the sunny 100 m cost 200 > 160
+        m, e = matrices(edges, (edges["length_m"] + penalty * edges["sun"]).to_numpy(), 3)
+        dist, pred = csgraph.dijkstra(m, directed=False, indices=[1], min_only=True, return_predecessors=True)[:2]
+        acc = tree_sums(dist, pred, e, 3, ["length_m", "sun"])
+        assert acc["length_m"][0] == pytest.approx(length) and acc["sun"][0] == pytest.approx(sun)
+        assert acc["length_m"][1] == 0 and dist[0] == pytest.approx(length + penalty * sun)
+
+
+def test_weighted_median():
+    from uhi.s12b_actions import wmedian
+    assert wmedian(np.array([1.0, 2.0, 10.0]), np.array([1.0, 1.0, 5.0])) == 10.0
+    assert wmedian(np.array([1.0, np.nan, 3.0]), np.array([2.0, 9.0, 1.0])) == 1.0
+    assert np.isnan(wmedian(np.array([np.nan]), np.array([1.0])))
+
+
+# ---- three levers ---------------------------------------------------------------------------------
+def test_within_block_regression_removes_what_blocks_have_in_common():
+    import pandas as pd
+
+    from uhi.s08b_levers import coef, contrast, within
+    rng = np.random.default_rng(0)
+    block = np.repeat(np.arange(40), 50)
+    level = rng.normal(0, 3, 40)[block]  # a block effect that is correlated with the canopy of the block
+    canopy = np.clip(0.3 - 0.05 * level + rng.normal(0, 0.1, block.size), 0, 1)
+    sealed, bare = rng.uniform(0, 0.5, block.size), rng.uniform(0, 0.3, block.size)
+    y = level - 10 * canopy + 2 * sealed + 3 * bare + rng.normal(0, 0.3, block.size)
+    df = pd.DataFrame(dict(y=y, block_id=block, canopy=canopy, sealed=sealed, bare=bare, absent=0.0))
+    naive = np.polyfit(canopy, y, 1)[0]
+    m = within(df, "y", ["canopy", "sealed", "bare", "absent"])  # a class that is absent is dropped, not fitted
+    c = coef(m, "canopy")
+    assert abs(naive + 10) > 5 and c["value"] == pytest.approx(-10, abs=0.3) and c["lo"] < -10 < c["hi"]
+    assert "absent" not in m.params.index
+    d = contrast(m, "bare", "sealed")
+    assert d["value"] == pytest.approx(1.0, abs=0.3) and d["lo"] < d["value"] < d["hi"]
+    assert coef(m, "canopy", 0.1)["value"] == pytest.approx(c["value"] / 10)
+
+
+# ---- ECOSTRESS helpers ----------------------------------------------------------------------------
+def test_ecostress_clock_time_masks_and_units():
+    from datetime import datetime
+
+    from uhi.ecostress import block_mean, clear_mask as eco_clear, kelvin_to_celsius, local_time, part_of_day
+    assert local_time(datetime(2026, 7, 14, 21, 30)).hour == 2  # 21:30 UTC is 02:30 in Tashkent
+    assert [part_of_day(h) for h in (22, 2, 4.99, 5, 9.5, 12, 15, 21.9)] == \
+        ["night", "night", "night", "morning", "morning", "midday", "evening", "evening"]
+    k = kelvin_to_celsius(np.array([0.0, 300.0, np.nan, 500.0], "float32"))
+    assert np.isnan(k[[0, 2, 3]]).all() and k[1] == pytest.approx(26.85, abs=1e-3)
+    qc, cloud, err = np.array([0, 1, 2, 0, 0, np.nan]), np.array([0, 0, 0, 1, 0, 0]), np.array([1.0, 1.0, 1.0, 1.0, 9.0, 1.0])
+    assert eco_clear(qc, cloud, err).tolist() == [True, True, False, False, False, False]
+    a = np.arange(16, dtype="float32").reshape(4, 4)
+    a[0, 0] = np.nan
+    assert block_mean(a, 2).tolist() == [[pytest.approx((1 + 4 + 5) / 3), 4.5], [10.5, 12.5]]
+
+
+# ---- published reference tables and the field line ----------------------------------------------
+def test_reference_tables_are_internally_consistent():
+    import pandas as pd
+
+    from uhi.s10b_published import FIELD_MONTHS, PUBLISHED_D, REFERENCE
+    f = pd.read_csv(REFERENCE / "mukhamedjanov_2024_green_spaces.csv")
+    assert len(f) == 30 and f["site"].tolist() == list(range(1, 31))
+    assert np.allclose(f["canopy_ha"] / f["area_ha"] * 100, f["canopy_pct"], atol=0.06)  # the paper's own two columns agree
+    assert np.allclose(f["green_ha"] + f["paved_ha"], f["area_ha"], atol=0.011)
+    assert f[list(FIELD_MONTHS.values())].abs().max().max() < 6  # contrasts against the forecast are a few degrees
+    d = pd.read_csv(REFERENCE / "fayzullaev_2024_districts.csv")
+    assert len(d) == 12 and d["green_m2_2022"].sum() / 1e6 == pytest.approx(PUBLISHED_D["green_km2"][2022], abs=0.1)
+    per_resident = d["green_m2_2022"].sum() / d["population_2022"].sum()
+    assert per_resident == pytest.approx(PUBLISHED_D["green_m2_per_resident"][2022], abs=0.05)  # 14.5 m2 in the thesis
+
+
+def test_slope_with_bootstrap_interval_recovers_a_known_line():
+    from uhi.s10b_published import slope_ci
+    rng = np.random.default_rng(1)
+    x = rng.uniform(0, 90, 200)
+    y = 2.8 - 0.065 * x + rng.normal(0, 0.4, 200)
+    f = slope_ci(np.r_[x, np.nan], np.r_[y, 1.0])  # a missing value is dropped, not propagated
+    assert f["n"] == 200 and f["lo"] < -0.065 < f["hi"] and f["hi"] - f["lo"] < 0.01
+    assert f["zero_at"] == pytest.approx(2.8 / 0.065, abs=2) and f["r2"] > 0.9
+    assert slope_ci(x, y, seed=5)["slope"] == f["slope"]  # the seed moves the interval only
+
+
+def test_canopy_classes_and_trees_to_a_target():
+    from uhi.s12c_green_spaces import BREAK_EVEN, COOL, canopy_class, trees_to
+    share = np.array([0.0, 0.199, 0.20, 0.449, BREAK_EVEN, 0.749, COOL, 1.0])
+    assert canopy_class(share).tolist() == ["under 20 %"] * 2 + ["20 to 45 %"] * 2 + ["45 to 75 %"] * 2 + ["75 % or more"] * 2
+    # one hectare at 25 % canopy: 2,000 m2 short of 45 %, forty crowns of 50 m2; nothing to plant above the target
+    assert trees_to(0.45, np.array([0.25, 0.60]), np.array([10_000.0, 10_000.0]), crown_m2=50.0).tolist() == [40, 0]

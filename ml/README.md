@@ -22,7 +22,7 @@ pip install -r requirements.txt
 python -m uhi.pipeline                # everything, about 2 h on a laptop, ~3 GB of downloads
 python -m uhi.pipeline --to 9         # the required deliverables only: ~25 min, ~0.7 GB
 python -m uhi.pipeline --from 4       # recompute from cached data
-python -m pytest                      # 55 tests: formulas, masks, statistics, delivered outputs
+python -m pytest                      # 72 tests: formulas, masks, statistics, delivered outputs
 ```
 
 The repository already contains the results in `outputs/`, so the map and the tests work on a
@@ -63,21 +63,27 @@ only `outputs/`; they are meant to be called from a backend.
 | 6 | `s06_model` | Correlations with block-bootstrap CIs, OLS + VIF, LightGBM under three validation schemes, TreeSHAP | `tables/model_cv.csv`, `rasters/shap_*_c.tif` |
 | 7 | `s07_priority` | People-weighted priority index (300 m), weight sensitivity, action classes, schools and hospitals | `vectors/priority_grid.geojson` |
 | 8 | `s08_scenarios` | What-if: +5 / +10 / +20 pp tree canopy, with spread and a model-free check | `tables/scenario_canopy.csv` |
+| 8b | `s08b_levers` | Trees, light roofs and less asphalt on one scale: regression inside 3 km blocks, an energy-balance bracket for roofs, which lever wins where | `reports/levers_report.md`, `rasters/lever_best.tif` |
 | 9 | `s09_validation` | Technical, spatial, temporal checks and comparison with published numbers | `reports/validation_report.md` |
 | 10 | `s10_trends` | Every clear summer scene since 2013: Theil-Sen trend, emerging and faded hotspots, park before/after | `reports/trend_report.md`, `vectors/hotspot_change.geojson` |
+| 10b | `s10b_published` | The headline figures of five published studies of Tashkent repeated on the archive, among them air temperatures measured in 30 green spaces | `reports/published_tashkent_report.md` |
 | 11 | `s11_modis` | MODIS daily LST at 1 km: same-day comparison with Landsat, afternoon and night composites, day/night classes | `reports/modis_report.md`, `rasters/night_anomaly_c.tif` |
 | 12 | `s12_streets` | Street level: Sentinel-2 composite, shade from a 2.5 m surface model, LST sharpened to 10 m and tested one scale step up, streets ranked for shade, 3-D buildings as vector tiles | `reports/street_level_report.md`, `rasters/street_heat_c.tif`, `web/tiles/` |
+| 12b | `s12b_actions` | Bus stops, school grounds and playgrounds without shade, car parks, planting plan, walking graph and cool walks to metro, parks and schools | `reports/actions_report.md`, `vectors/open_places_shade.geojson`, `vectors/walk_graph.parquet` |
+| 12c | `s12c_green_spaces` | Parks and gardens against the canopy at which field measurements found them cool, trees needed, green space per resident against walking access | `reports/green_spaces_report.md`, `vectors/green_spaces.geojson`, `tables/green_by_district.csv` |
 | 13 | `s13_export` | PNG overlays in Web Mercator, manifest, headline numbers | `outputs/web/` |
 | 14 | `s14_figures` | Figures for the README and slides | `outputs/figures/` |
 
 Steps 10, 11 and 12 are independent of each other and optional: the export and the figures use
-whatever has been built.
+whatever has been built. Steps 8b, 10b, 12b and 12c run right after 8, 10 and 12 in `uhi.pipeline`; each
+can also be run on its own (`python -m uhi.s12b_actions`, about one minute).
 
 Shared code: `config.py` (all constants and thresholds in one place), `grid.py` (analysis grid snapped
 to the Landsat pixel lattice), `scene.py` (DN to physical units, masks, indices),
 `validation_zones.py` (reference zones fixed before any temperature was computed), `fine.py` (the
 10 m and 2.5 m grids nested in the Landsat grid, Sentinel-2 composite, sun position, shadow casting),
-`tiles.py` (Mapbox Vector Tile writer and reader, no extra dependency).
+`tiles.py` (Mapbox Vector Tile writer and reader, no extra dependency), `route.py` (shortest and
+coolest walk between two points on the graph of step 12b), `query.py` (point and district profiles).
 
 ## Layout
 
@@ -85,15 +91,17 @@ to the Landsat pixel lattice), `scene.py` (DN to physical units, masks, indices)
 ml/
   config/scenes.yaml              the 11 scenes and their roles: core / persist / holdout
   config/published_reference.csv  district numbers from the literature used for comparison
+  reference/                      tables copied from two publications (field measurements in 30 green
+                                  spaces, green area by district), with their sources
   uhi/                            the pipeline (one module per step)
   tests/                          pytest suite
   data/                           raw and intermediate data (not in git, re-created by the pipeline)
   outputs/
     rasters/   GeoTIFF, EPSG:32642, 30 m (street_*.tif: 10 m, scaled integers)
-    vectors/   GeoJSON, EPSG:4326
+    vectors/   GeoJSON, EPSG:4326 (walk_graph.parquet: GeoParquet, EPSG:32642)
     tables/    CSV and JSON
     models/    LightGBM model text file and the feature list
-    reports/   validation, trend, MODIS and street-level reports (generated)
+    reports/   validation, trend, MODIS, street-level, levers, actions, green-space and published-studies reports (generated)
     figures/   PNG figures (generated)
     web/       overlays + vector tiles + manifest.json + summary.json for the map
     unseen/    results of score_scene

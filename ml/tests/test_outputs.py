@@ -247,3 +247,154 @@ def test_vector_tiles_hold_every_building_and_street_at_the_top_zoom():
     fine = [l for l in man["layers"] if l.get("resolution_m") == 10]
     assert {l["id"] for l in fine} == {"street_heat_c", "street_shade"}
     assert all(l["image_size"] == [3 * n for n in man["image_size"]] for l in fine)
+
+
+# ---- step 8b: three levers -----------------------------------------------------------------------
+levers = pytest.mark.skipif(not (TABLES / "levers_summary.json").exists(), reason="step 8b not run")
+
+
+@levers
+def test_levers_add_up_and_intervals_bracket_the_estimate():
+    s = pd.read_csv(TABLES / "levers_scenario.csv")
+    assert ((s["lo_c"] <= s["delta_lst_c"]) & (s["delta_lst_c"] <= s["hi_c"]) & (s["hi_c"] <= 0)).all()
+    wide = s.pivot(index="scope", columns="lever", values="delta_lst_c")
+    assert np.allclose(wide["all three"], wide[["trees", "light roofs", "less asphalt"]].sum(axis=1), atol=1e-6)
+    assert wide.index.nunique() == 14  # city, hotspots and twelve districts
+    per = pd.read_csv(TABLES / "levers_per_m2.csv").set_index(["change", "source"])["effect_c"]
+    assert per[("sealed ground -> low vegetation", "regression, all cells")] < 0 < per[("sealed ground -> bare soil", "regression, all cells")]
+    best, src = read("lever_best")
+    assert src.res == (30.0, 30.0) and set(np.unique(best[np.isfinite(best)])) <= {0.0, 1.0, 2.0, 3.0}
+    j = json.loads((TABLES / "levers_summary.json").read_text(encoding="utf-8"))
+    roof = j["albedo_slope_c_per_0_1"]
+    assert roof["built_up_cells"]["value"] < 0 and roof["energy_balance_of_a_roof"]["lo"] < roof["energy_balance_of_a_roof"]["hi"] < 0
+    assert "not a forecast" in j["label"]
+
+
+# ---- step 10b: published studies -----------------------------------------------------------------
+@pytest.mark.skipif(not (TABLES / "published_tashkent.json").exists(), reason="step 10b not run")
+def test_summer_2025_composite_lands_near_the_published_urban_and_vegetated_means():
+    j = json.loads((TABLES / "published_tashkent.json").read_text(encoding="utf-8"))["muslimbekov_2026"]
+    ours = j["ours"][0]
+    assert ours["composite"] == "median" and ours["scenes"] >= 5
+    for k, v in j["published"].items():  # an independent chain on the same Landsat product: within 1 deg C
+        assert abs(ours[k] - v) < 1.0, (k, ours[k], v)
+    assert 0.02 < ours["urban_share"] < 0.5 and 0.02 < ours["rural_share"] < 0.5  # both classes exist in the city
+
+
+# ---- step 12b: places without shade, car parks, planting, cool walks -----------------------------
+actions = pytest.mark.skipif(not (TABLES / "actions_summary.json").exists(), reason="step 12b not run")
+
+
+@actions
+def test_open_places_are_ranked_within_their_kind_and_shade_is_a_share():
+    p = pd.read_csv(TABLES / "open_places_shade.csv")
+    assert set(p["kind"]) == {"bus_stop", "kindergarten", "playground", "school"}
+    for col in ("shade_10", "shade_13", "shade_16", "shade_share", "canopy_share"):
+        assert p[col].between(0, 1).all(), col
+    assert p["need_score"].between(0, 100).all() and p["district"].notna().all()
+    for _, g in p.groupby("kind"):
+        assert sorted(g["rank_in_kind"]) == list(range(1, len(g) + 1))
+        assert g.sort_values("rank_in_kind")["need_score"].is_monotonic_decreasing
+    stops = p[p["kind"] == "bus_stop"]
+    assert (stops.loc[stops["no_shade"], ["shade_10", "shade_13", "shade_16"]].max(axis=1) < 0.10).all()
+    import geopandas as gpd
+    assert len(gpd.read_file(VECTORS / "open_places_shade.geojson")) == len(p)
+
+
+@actions
+def test_car_parks_and_planting_plan_follow_from_canopy_gaps():
+    from uhi.s12b_actions import CORRIDOR_M, CROWN, CROWN_M2, TARGET_CANOPY
+    lots = pd.read_csv(TABLES / "parking_lots.csv")
+    need = np.ceil(np.clip(TARGET_CANOPY - lots["canopy_share"], 0, None) * lots["area_m2"] / CROWN_M2[CROWN])
+    assert (lots["area_m2"] >= 200).all() and (np.abs(lots["trees_to_30pct_canopy"] - need) <= 1).all()  # table is rounded
+    plan = pd.read_csv(TABLES / "planting_plan.csv")
+    for _, r in plan.iterrows():
+        assert r["trees"] == pytest.approx(r["new_canopy_ha"] * 1e4 / CROWN_M2[r["crown"]], abs=1)
+        assert r["new_canopy_ha"] * 1e4 <= TARGET_CANOPY * r["km_below_target"] * 1000 * CORRIDOR_M + 1
+    top = plan[plan["streets"].str.startswith("priority")].iloc[0]
+    streets = json.loads((TABLES / "street_summary.json").read_text(encoding="utf-8"))["streets"]
+    assert top["street_km"] == pytest.approx(streets["priority_top_decile_km"], rel=0.01)
+    by_d = pd.read_csv(TABLES / "planting_plan_by_district.csv")
+    medium = plan[(plan["streets"] == top["streets"]) & (plan["crown"] == CROWN)]["trees"].iloc[0]
+    assert abs(by_d["trees"].sum() - medium) <= len(by_d)  # every district rounds up
+
+
+@actions
+def test_cool_walks_are_never_sunnier_and_never_shorter_than_the_shortest():
+    w = pd.read_csv(TABLES / "walk_access.csv")
+    assert (w["sun_share_cool_route"] <= w["sun_share_shortest"] + 1e-9).all() and (w["mean_detour_m"] >= -1e-6).all()
+    assert (w["mean_sun_m_saved"] >= -1e-6).all() and w["residents_within_walk_share"].between(0, 1).all()
+    strong = w.pivot_table(index=["destination", "hour"], columns="sun_penalty", values="sun_share_cool_route")
+    assert (strong[3.0] <= strong[1.0] + 1e-9).all()  # a stronger preference for shade finds at least as much of it
+
+    from uhi.route import route
+    fc = route(41.3111, 69.2797, 41.3265, 69.2281, hour=16, penalty=1.0)
+    short, cool = (f["properties"] for f in fc["features"])
+    assert (short["route"], cool["route"]) == ("shortest", "coolest")
+    assert cool["length_m"] >= short["length_m"] and cool["sun_m"] <= short["sun_m"]
+    assert cool["length_m"] + cool["sun_m"] <= short["length_m"] + short["sun_m"] + 2  # cheaper in the cost it minimises
+    a, b = (f["geometry"]["coordinates"] for f in fc["features"])
+    assert a[0] == b[0] and a[-1] == b[-1] and abs(a[0][1] - 41.3111) < 0.01 and abs(a[-1][0] - 69.2281) < 0.01
+    with pytest.raises(ValueError):
+        route(40.0, 69.0, 41.3, 69.3)
+
+
+@pytest.mark.skipif(not (TABLES / "published_green_area.csv").exists(), reason="step 10b not run with the reference tables")
+def test_green_area_falls_on_the_thesis_scenes_and_districts_rank_alike():
+    j = json.loads((TABLES / "published_tashkent.json").read_text(encoding="utf-8"))["fayzullaev_2024"]
+    g = pd.read_csv(TABLES / "published_green_area.csv")
+    assert g["year"].tolist() == [2013, 2019, 2022] and (g["clear_share"] > 0.95).all()
+    for col in ("published_km2", "ours_km2", "ours_without_cropland_km2"):  # every series falls at both steps
+        assert g[col].is_monotonic_decreasing
+    assert (g["ours_without_cropland_km2"] <= g["ours_km2"]).all()
+    assert -0.6 < j["change_first_to_last"]["ours_km2"] < -0.2 and -0.6 < j["change_first_to_last"]["published_km2"] < -0.2
+    d = pd.read_csv(TABLES / "published_green_by_district.csv")
+    assert len(d) == 12 and d[["published_green_share", "ours_green_share_same_scene", "ours_canopy_share"]].stack().between(0, 1).all()
+    assert j["district_rank_agreement"]["ours_green_share_same_scene"]["rho"] > 0.7
+
+
+@pytest.mark.skipif(not (TABLES / "published_field_canopy.csv").exists(), reason="step 10b not run with the reference tables")
+def test_field_and_satellite_canopy_slopes_have_the_same_sign_and_order():
+    e = pd.read_csv(TABLES / "published_field_canopy.csv")
+    assert len(e) == 6 and (e["hi"] < 0).all() and (e["lo"] <= e["c_per_10pp"]).all() and (e["c_per_10pp"] <= e["hi"]).all()
+    air = e[e["measure"].str.startswith("air")]["c_per_10pp"]
+    surface = e[e["measure"].str.startswith("surface")]["c_per_10pp"]
+    assert len(air) == 4 and len(surface) == 2 and air.between(-1.0, -0.3).all() and surface.between(-2.0, -0.3).all()
+    m = json.loads((TABLES / "published_tashkent.json").read_text(encoding="utf-8"))["mukhamedjanov_2024"]
+    assert 30 < m["no_effect_at_canopy_pct"] < 55 and m["their_mean_contrast_c"] < 0 < m["their_mean_contrast_c_under_20"]
+
+
+# ---- step 12c: green spaces ------------------------------------------------------------------------
+green = pytest.mark.skipif(not (TABLES / "green_spaces_summary.json").exists(), reason="step 12c not run")
+
+
+@green
+def test_green_spaces_follow_the_canopy_rule_and_cool_with_canopy():
+    from uhi.s12c_green_spaces import BREAK_EVEN, COOL, MIN_HA
+    j = json.loads((TABLES / "green_spaces_summary.json").read_text(encoding="utf-8"))
+    t = pd.read_csv(TABLES / "green_spaces.csv")
+    assert len(t) == j["green_spaces"] and (t["area_ha"] >= MIN_HA).all() and t["canopy_share"].between(0, 1).all()
+    assert t["rank"].tolist() == list(range(1, len(t) + 1)) and t["replant_score"].is_monotonic_decreasing
+    assert (t.loc[t["canopy_share"] >= BREAK_EVEN, ["trees_to_45pct_canopy", "replant_score"]] == 0).all().all()
+    assert (t["trees_to_75pct_canopy"] >= t["trees_to_45pct_canopy"]).all() and (t.loc[t["canopy_share"] >= COOL, "trees_to_75pct_canopy"] == 0).all()
+    assert t.loc[t["area_ha"] < 1, "landsat_anomaly_c"].isna().all()  # smaller than a thermal pixel: no satellite value
+    line = j["field_line"]  # the estimate of the air is the field line and nothing else
+    assert np.allclose(t["field_rule_air_contrast_c"], line["intercept_c"] + line["c_per_10pp_canopy"] * 10 * t["canopy_share"], atol=1e-3)
+    c = pd.read_csv(TABLES / "green_spaces_by_class.csv")
+    assert c["green_spaces"].sum() == len(t) and c["area_share"].sum() == pytest.approx(1)
+    assert c["mean_landsat_anomaly_c"].is_monotonic_decreasing and c["mean_shade_13"].is_monotonic_increasing  # more canopy, cooler and shadier
+    assert j["landsat_c_per_10pp_canopy"]["hi"] < 0
+    gj = json.loads((OUT / "vectors" / "green_spaces.geojson").read_text(encoding="utf-8"))
+    assert len(gj["features"]) == len(t) and {"rank", "canopy_class", "trees_to_45pct_canopy"} <= set(gj["features"][0]["properties"])
+
+
+@green
+def test_green_space_per_resident_is_set_next_to_walking_access():
+    d = pd.read_csv(TABLES / "green_by_district.csv")
+    j = json.loads((TABLES / "green_spaces_summary.json").read_text(encoding="utf-8"))["districts"]
+    assert len(d) == 12 and d["residents_within_walk_of_park_share"].between(0, 1).all()
+    assert (d["canopy_m2_per_resident"] > 0).all() and (d["park_m2_per_resident"] >= 0).all()
+    assert (d["meets_norm_on_paper"] == (d["published_green_m2_per_resident_2022"] >= j["norm_m2_per_resident"])).all()
+    flagged = d[d["meets_norm_on_paper"] & (d["residents_within_walk_of_park_share"] < 0.10)]["district"].tolist()
+    assert sorted(flagged) == sorted(j["meet_norm_on_paper_but_under_10pct_can_walk"])
+    assert d["residents_2025"].sum() == pytest.approx(3_112_748, rel=1e-4)

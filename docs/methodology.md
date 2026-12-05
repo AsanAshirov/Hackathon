@@ -33,6 +33,8 @@ degrees is never carried from one date to another.
 | WorldPop | R2025A, 2026, constrained, 100 m | Comparison only (see 2.2) | CC BY 4.0 | data.worldpop.org |
 | Meteostat hourly, station 38457 | bulk + 2026 file | Air temperature for context only | CC BY-NC 4.0 | meteostat.net |
 | Shipilova et al. 2026, supplementary tables | district LST 2024-2026 | External comparison | as on Figshare | `ml/config/published_reference.csv` |
+| Mukhamedjanov, Isamukhamedova and Tang 2024, tables 1 and 2 | 30 green spaces, air temperature in June, July and August 2022 | Ground check of the canopy effect (sections 11.7 and 12.1) | open-access article, cited | [`ml/reference/`](../ml/reference/README.md) |
+| Fayzullaev 2024, table 4.3 | 12 districts, population and green area in 2022 | Green-area comparison, green space per resident (sections 11.7 and 12.1) | MSc thesis, cited | [`ml/reference/`](../ml/reference/README.md) |
 
 Product identifiers, acquisition times and download timestamps of every scene are stored in
 `ml/outputs/tables/scenes.csv` and in each scene's `item.json`. No Google Earth Engine account, API
@@ -212,6 +214,62 @@ about -0.25 deg C per +10 pp on average and less in arid cities; our cross-secti
 several times larger, because in Tashkent tree canopy comes together with irrigation and with older
 low-rise neighbourhoods. The numbers are therefore **an upper bound of what planting alone would
 do**, for late-morning surface temperature, with established and irrigated trees.
+
+### 8.1 Three levers side by side: trees, light roofs, less asphalt
+
+Trees need room and water. For dry cities the literature expects reflective surfaces to do better
+than greening where water is short (Guo et al., Science Advances). To put the options on one scale,
+one regression inside 3 km blocks (block fixed effects, errors clustered by block; 52,631 cells,
+within-block R2 0.36) relates the mean anomaly to canopy, buildings, roads, other sealed ground
+(WorldCover built-up minus mapped buildings and roads), bare ground, water, albedo and industrial
+land ([`s08b_levers.py`](../ml/uhi/s08b_levers.py)).
+
+| Treating one square metre | Change of its surface temperature | Source |
+|---|---|---|
+| ground under a tree crown | -9.8 deg C (-10.7 to -8.9) | regression, all cells |
+| roof albedo 0.24 -> 0.55 (an aged white coating) | -9.8 deg C (-11.0 to -8.6) | albedo slope of built-up cells, -3.2 deg C per 0.1 |
+| the same roof | -11.8 deg C (-14.5 to -10.4) | energy balance: 850 W/m2 of sun at the overpass, heat transfer 18-25 W/m2K |
+| sealed ground -> low vegetation | -1.8 deg C (-2.5 to -1.1) | regression, all cells |
+| sealed ground -> bare soil | +1.0 deg C (+0.3 to +1.6) | regression, all cells |
+
+A scenario with the three levers at a plausible intensity:
+
+| Lever | What changes | Area treated | City mean | Persistent hotspots |
+|---|---|---|---|---|
+| trees | +10 points of canopy where it fits | 4,126 ha | -0.95 deg C (-1.04 to -0.86) | -0.91 deg C |
+| light roofs | half of the roof area to albedo 0.55 | 4,140 ha | -1.00 deg C (-1.13 to -0.88) | -1.15 deg C |
+| less asphalt | a quarter of the other sealed ground to low vegetation | 4,670 ha | -0.19 deg C (-0.27 to -0.11) | -0.17 deg C |
+| all three, added | | | -2.14 deg C (-2.44 to -1.85) | -2.23 deg C |
+
+- **A square metre of light roof does about as much as a square metre of tree crown, and needs no
+  water.** Two independent estimates of the roof effect agree: -9.8 deg C from the regression and
+  -11.8 deg C from the energy balance, which uses no satellite data at all. For the city mean the
+  energy balance gives -1.21 deg C for the roof lever.
+- **Removing asphalt pays only if something green and watered replaces it.** Bare soil is hotter than
+  asphalt here.
+- **Brightness helps on roofs, not everywhere.** In cells with few buildings a higher albedo goes with
+  a higher temperature (+3.9 deg C per 0.1), because there brightness means dry bare ground.
+- **Where each lever wins.** Light roofs are the stronger lever in 49 % of the cells and in 42 % of
+  the hotspot cells; in the dense low-rise districts they beat trees (Shayxontohur 68 % of cells,
+  Uchtepa and Yakkasaroy 66 %). 6 % of the hotspot cells have no room for even 5 points of canopy.
+  Layers `lever_best` and `lever_package_delta_c`.
+- **Two dry-city caveats were checked and do not show up** in the late-morning surface temperature.
+  The canopy slope is the same on the coolest and on the hottest scene (-0.90 and -0.97 deg C per 10
+  points at city medians of 42.8 and 49.9 deg C; r = -0.14 over 11 scenes). It is not weaker far from
+  open water (-0.84 in the third of cells nearest to canals and rivers, -1.00 in the farthest third),
+  although trees there are less green (NDVI per unit of canopy 0.32 against 0.45).
+
+These are associations across the city, not a forecast. Bright metal roofs have a low emissivity and
+read colder from space than they are, which flatters the regression estimate for roofs; the energy
+balance does not have this problem. The three effects are added: shading of roofs by trees and other
+interactions are not modelled.
+
+That bare soil is hotter than the sealed ground it replaces is not special to Tashkent. In Marrakesh
+bare ground is the land cover most strongly tied to the daytime surface temperature (r = 0.86, Gourfi
+et al. 2022, Remote Sensing 14, 3935), and in Phoenix and Tucson barren land and impervious surfaces
+are the two classes that raise it (Olgun et al. 2025, Land 14, 1274).
+
+![Three levers](../ml/outputs/figures/levers.png)
 
 ## 9. Change since 2013
 
@@ -448,11 +506,123 @@ Delivered as `streets_priority.geojson` (the 500 pieces to shade first), `street
 streets) and vector tiles with every street piece and every building in 3-D
 ([data contract, section 2a](data_contract.md#2a-vector-tiles-webtileszxypbf)).
 
+### 11.6 From the shade map to action
+
+[`s12b_actions.py`](../ml/uhi/s12b_actions.py) turns the shade map into four lists. Shade is the
+geometric shade of a clear 15 July at 10:00, 13:00 and 16:00; places come from OpenStreetMap.
+
+**Where people wait or play in the sun.**
+
+| Place | Mapped | Without shade | Share |
+|---|---|---|---|
+| bus stops | 2,023 | 742 | 37 % |
+| playgrounds | 272 | 44 | 16 % |
+| school grounds | 502 | 45 | 9 % |
+| kindergarten grounds | 477 | 31 | 6.5 % |
+
+"Without shade" means less than 10 % of the open ground in shade: for a stop within about 15 m at all
+three hours, for grounds as the mean of 10:00 and 13:00. Every place has a need score (heat, sun and,
+for stops, residents nearby) and a rank within its kind: `open_places_shade.geojson`.
+
+**Open-air car parks.** 1,799 mapped car parks cover 322 ha; 48 % of that area has less than 5 % tree
+canopy (mean 12 %). The 117 lots of half a hectare or more, large enough for a Landsat pixel, are
+1.1 deg C above the city median in the measurement. Bringing every lot to 30 % canopy takes about
+13,800 trees: `parking_lots.geojson`.
+
+**Trees for the priority streets.** The 708 km in the top decile of the shade-first priority have 3 %
+canopy. Reaching 30 % over a 30 m corridor takes 575 ha of new crown: about 115,000 trees with 8 m
+crowns (73,000 with 10 m crowns, 205,000 with 6 m), or 16 per 100 m of street - two rows at 12 m
+spacing. For all 7,294 km of streets with pedestrians the figure is 717,000. Streets that already
+have 30-50 % canopy are 3.5 deg C cooler in the Landsat measurement than streets with under 5 % in
+the same district - an association, not the effect of planting, and trees here need irrigation.
+`planting_plan.csv`, `planting_plan_by_district.csv`.
+
+**Cool walks.** The street pieces are joined into a walking graph (129,050 nodes, 148,508 edges,
+7,291 km). For every resident the shortest walk to the nearest metro station, park of at least 1 ha
+and school is computed, and next to it the walk that minimises `length + penalty x metres in the sun`.
+
+| Destination | Residents within 800 m | Walk in the sun, 13:00 | Walk in the sun, 16:00 | Cool route, 16:00 (penalty 1 / 3) | Residents whose walk is mostly shaded, 16:00 |
+|---|---|---|---|---|---|
+| metro station | 11 % | 76 % | 64 % | 61 % / 58 % | 22 % |
+| park of 1 ha or more | 13 % | 66 % | 55 % | 52 % / 50 % | 38 % |
+| school | 64 % | 70 % | 57 % | 55 % / 54 % | 33 % |
+
+**Choosing another street saves only 2 to 6 points of sun**, for a detour of 3 to 22 m: the network
+offers no shaded alternative, so shade has to be built. The walk to the metro is sunniest in Sergeli,
+Olmazor and Shayxontohur (72-76 % in the sun at 16:00; 8-9 % of residents have a mostly shaded walk)
+and shadiest in Chilonzor (58 %; 36 %).
+
+`python -m uhi.route --from lat,lon --to lat,lon --hour 16` returns the shortest and the coolest
+walk between any two points as GeoJSON in about 0.2 s
+([data contract, section 5a](data_contract.md#5a-cool-route-between-two-points)). A 2026 study of
+climate-sensitive pedestrian accessibility in Tashkent (Journal Engineer, special issue) grades
+streets by LST and NDVI; here the shade itself is computed, at 2.5 m and for three times of day.
+
+![Shade and action](../ml/outputs/figures/shade_actions.png)
+
+### 11.7 Green spaces: enough canopy to be cool, and who can walk to one
+
+[`s12c_green_spaces.py`](../ml/uhi/s12c_green_spaces.py) brings in the only ground measurements we
+found for Tashkent. In June, July and August 2022 Mukhamedjanov, Isamukhamedova and Tang (2024)
+measured the air at 1.5 m on shaded paths of 30 small parks and squares (0.1 to 7.7 ha) between 12:00
+and 15:00 and compared it with the forecast of the day. Their tables are copied into
+[`ml/reference/`](../ml/reference/README.md). Fitting the difference against the tree canopy of each
+site gives a line that we use twice:
+
+- **-0.65 deg C of air temperature per 10 points of canopy** (-0.74 to -0.57, r2 = 0.91; -0.69,
+  -0.70 and -0.56 for the three months). The line crosses zero at 43 % canopy: with less, a green
+  space was warmer than the forecast. The four sites with 75 % canopy or more were 2.1 deg C cooler,
+  the eight sites under 20 % were 2.1 deg C warmer. The authors recommend more than 75 %.
+- Applied to the 91 parks and gardens of OpenStreetMap of 0.1 ha or more (511 ha), with canopy from
+  the 1 m height map:
+
+| Canopy of the green space | Sites | Area | Landsat anomaly (sites of 1 ha or more) | Air in the shade, from the field line |
+|---|---|---|---|---|
+| under 20 % | 23 | 224 ha | -2.9 deg C | +2.3 deg C |
+| 20 to 45 % | 23 | 102 ha | -4.4 deg C | +0.6 deg C |
+| 45 to 75 % | 35 | 153 ha | -5.4 deg C | -1.2 deg C |
+| 75 % or more | 10 | 32 ha | -6.9 deg C | -2.5 deg C |
+
+**64 % of the park area is under 45 % canopy** (46 of 91 green spaces), and 10 green spaces reach
+75 %. The table also shows why a surface map alone flatters lawns: a watered park without trees is
+2.9 deg C cooler than the city from orbit, while the field line puts the air in it 2.3 deg C above
+the forecast. Grace et al. (2025, Land 14, 1686) measured the same gap in Perth: parks 10 to 15 deg C
+cooler at the surface, the air in small parks no different from the street. Bringing every mapped
+green space to 45 % canopy takes about 19,600 trees with 8 m crowns, to 75 % about 42,900. The
+ranked list (`green_spaces.csv`, `green_spaces.geojson`) orders the sites under 45 % by canopy gap
+and by residents within 300 m; it is led by Anhor Lokomotiv Bogi (5 % canopy, 9,400 residents nearby)
+and Navruz Park (6 %, 7,500).
+
+The second table of the step sets a planning norm next to walking access. Fayzullaev (2024) counts
+14.5 m2 of green space per resident in 2022 against a norm of 17 m2, by district. We put next to it
+the share of residents with a park of 1 ha or more within 800 m along the streets (section 11.6):
+
+| District | Green space per resident (thesis, 2022) | Residents who can walk to a park |
+|---|---|---|
+| Bektemir | 39.9 m2 | 2 % |
+| Yashnobod | 24.8 m2 | 6 % |
+| Sergeli | 18.9 m2 | 5 % |
+| Mirobod | 6.9 m2 | 36 % |
+| Yakkasaroy | 12.1 m2 | 23 % |
+
+The three districts that meet the norm most comfortably are the three where almost nobody can walk to
+a park, and the two with the best access are below the norm. Across the twelve districts the two
+measures are unrelated (Spearman rho = -0.29; with our own canopy per resident: -0.07). Square metres
+per resident count orchards and field edges at the rim of a district; they do not tell whether a
+resident has a park (`green_by_district.csv`).
+
+What this step is not: the field line comes from 30 sites, one summer, a thermometer accurate to
+1 deg C and a weather forecast as the reference; the sites are not georeferenced, so the line cannot
+be checked site by site against our rasters, and canopy is outlined by hand in the paper and taken
+from a height map here. The air figures for other parks are therefore estimates.
+
+![Ground measurements and green spaces](../ml/outputs/figures/ground_check.png)
+
 ## 12. Validation, following the organisers' four stages
 
 | Stage | Check | Result |
 |---|---|---|
-| Technical | scale factor, units, fill, cloud mask, QA value inventory | formula reproduced from raw DN; 0 pixels outside 15-70 deg C; 55 automated tests |
+| Technical | scale factor, units, fill, cloud mask, QA value inventory | formula reproduced from raw DN; 0 pixels outside 15-70 deg C; 72 automated tests |
 | Spatial | 7 hot and 7 cool reference zones from the brief, fixed before any temperature was computed | 14 / 14 as expected; 153 of 154 zone-date pairs (the exception: the park under construction) |
 | Spatial | WorldCover classes | water -7.2, tree cover -5.7, cropland -0.7, built-up +0.4, grassland +1.3, bare +1.4 deg C |
 | Spatial | leafy vs sparse residential blocks at equal building density | 5.2 deg C cooler with >= 30 % canopy than with <= 10 % |
@@ -461,9 +631,90 @@ streets) and vector tiles with every street piece and every building in 3-D
 | Temporal | leave-one-date-out, 9 dates | precision 0.79-0.91 |
 | Temporal | any other scene, one command (`uhi.score_scene`) | 2026-08-05, never seen: 90.7 %, lift 8.6 |
 | Expert | district ranking vs published 2024-2026 medians | Spearman 0.83-0.90 |
+| Expert | summer 2025 composite with the thresholds of Muslimbekov et al. 2026 | urban 47.75 against 47.71 deg C published, vegetated 40.32 against 40.23, contrast 7.43 against 7.48 |
+| Expert | the July scenes behind a published 2017-2025 mean | 46.6 deg C on four of its five scenes against 45.8 published |
+| Expert | timing of built-up growth in a published 1991-2026 series | both put the surge in 2017-2022 |
+| Expert | green area on the three Landsat scenes of Fayzullaev 2024, same NDVI threshold | published -46 % from 2013 to 2022, ours -36 %; districts rank alike, Spearman 0.90 |
+| Ground | air temperature measured in the shade of 30 green spaces in summer 2022 (Mukhamedjanov et al. 2024) | -0.65 deg C per 10 points of canopy on the ground; -0.5 to -1.1 deg C for the surface from orbit: same sign, same order |
 | Added: second sensor | MODIS LST of the same day, 21 pairs within 45 minutes and 40 deg view angle | pattern correlation 0.74; for scale, two MODIS instruments with each other: 0.86 |
 | Added: street level | sharpening tested at 270 m -> 90 m on districts left out of the fit | 40 % of sub-cell variance recovered (25-51 % by district); the common ML recipe: -0.3 %, rejected |
 | Added: street level | 10 m map averaged back to 90 m against the Landsat composite | RMSE 0.01 deg C |
+
+### 12.1 More published studies of Tashkent, and one set of ground measurements
+
+[`s10b_published.py`](../ml/uhi/s10b_published.py) repeats the headline figure of five papers on
+the scenes and layers of our own archive.
+
+**Muslimbekov et al. 2026** (BIO Web of Conferences 257, 01020) build a Landsat 8/9 composite of
+June-August 2025 and compare "urban" pixels (NDBI > 0.10 and NDVI < 0.30) with "vegetated" ones
+(NDVI > 0.50 and NDBI < 0). Their thresholds on our median composite of the ten clear scenes of that
+summer:
+
+| Measure | Published | Ours |
+|---|---|---|
+| mean LST of urban pixels | 47.71 deg C | 47.75 deg C |
+| mean LST of vegetated pixels | 40.23 deg C | 40.32 deg C |
+| urban minus vegetated | 7.48 deg C | 7.43 deg C |
+| city mean minus vegetated | 5.84 deg C | 5.78 deg C |
+
+An independent processing chain lands within 0.1 deg C. The two classes are extremes: 8.7 % and
+7.5 % of the city's pixels. The contrast describes them, not the city against its surroundings.
+
+**Hydrometeorology and Environmental Monitoring 2026 (2)** reports the mean LST of single clear July
+scenes by period: 36.7 deg C (1990-2002), 41.4 (2003-2016) and 45.8 (2017-2025), a rise of 9.1 deg C.
+Four of the five scenes behind the last figure are in our archive (30 July 2021, 12 July 2023,
+22 July 2024, 17 July 2025; the scene of 17 July 2022 is not in the catalogue we use): our city mean
+is 43.1, 48.8, 47.0 and 47.4 deg C, on average 46.6 against the published 45.8. The one Landsat 8
+scene of the middle period, 14 July 2015, gives 47.0 deg C in our processing, more than the mean of
+the later period. Across the 87 scenes of our archive the city median runs from 35.2 to 49.9 deg C
+and follows the air temperature at the overpass (r = 0.85). A period mean built from one scene a year
+therefore moves with the weather of the chosen days, and with the change from Landsat 5 to Landsat 8.
+Our Landsat 8/9 archive supports the direction but not the size: the yearly median rose by 1.8 deg C
+per decade in 2013-2026 (0.3 to 3.9), and by 1.4 deg C per decade (0.3 to 2.3) after the air
+temperature of each day is removed.
+
+**Nurjanah et al. 2026** (Korean Journal of Remote Sensing 42(5-2)) classify built-up land in the
+Tashkent Region for 1991-2026: 229.8 -> 271.8 km2, little change before 2017, then +2.27 % per year in
+2017-2022 and +1.28 % in 2022-2026. Their area is the region and ours the city, so only the timing can
+be compared. City land with a summer NDVI below 0.2 grew from 102 km2 (2013) to 126 (2017), 181 (2022)
+and 187 (2026): +4.4, +10.8 and +1.1 % per year for the three periods (three-year medians at the end
+points). Both series put the surge in 2017-2022. Ours counts land that lost its vegetation, built over
+or not, which is why it grows faster.
+
+![Published studies](../ml/outputs/figures/published_studies.png)
+
+**Fayzullaev 2024** (MSc thesis, Akdeniz University) counts as green every pixel with an NDVI above
+0.33 on the Landsat scenes of 22 June 2013, 23 June 2019 and 7 June 2022 and removes the farmland of
+OpenStreetMap: 77.4, 57.2 and 41.6 km2, a fall of 46 %. All three scenes are in our archive. The same
+threshold on surface reflectance inside the twelve districts gives 176, 138 and 113 km2 (-36 %); 146,
+114 and 94 km2 without WorldCover cropland (-36 %); 117, 89 and 70 km2 with a threshold of 0.40
+(-40 %). The levels differ by a factor of about two, because the thesis removes more land classes and
+does not use surface reflectance; the decline is of the same order in every variant. The 2022 scene
+is two weeks earlier in June than the other two, when the city is greener, so the calendar does not
+explain the fall. By district the share of green land in the thesis and ours on the same scene rank
+alike (Spearman 0.90), and so does our 1 m tree-canopy share (0.87).
+
+**Mukhamedjanov, Isamukhamedova and Tang 2024** (IRSPSD International 12(2), 163-180) are the ground
+measurements described in section 11.7. On the ground the air in the shade is 0.65 deg C cooler for
+every 10 points of canopy (-0.74 to -0.57). From orbit the surface is 0.92 deg C cooler per 10 points
+in our green spaces of 5 to 8 ha (-1.17 to -0.66; 41 sites of any green land use), 1.13 in all green
+spaces of 5 ha or more (113), and 0.55 in mapped parks and gardens of 1 ha or more (-0.75 to -0.34;
+49 sites, step 12c), where watered lawns keep treeless parks cool at the surface. Air in the shade
+against a forecast and surface temperature against the city median are different quantities, and
+the sites of the paper are not georeferenced: the comparison is of sign and order of magnitude, not
+of places, and no conversion factor from surface to air is derived from it.
+
+**Three single figures.** Sharipov and Khayitmurodov 2024 (BIO Web of Conferences 105, 06013) put the
+impervious share of the city at 78 %; WorldCover 2021 gives 74 % built-up inside our boundary. They
+compare two squares of 1 km2 that differ by 47 points of green and open land and by 5 deg C of
+surface temperature, that is -1.1 deg C per 10 points; our green spaces give -1.1. They find the
+summer maximum away from the centre, in the south-east towards the airport; our districts with the
+largest share of persistent hotspots are Sergeli (13 %), Shayxontohur (8 %) and Yashnobod (7 %), the
+smallest Mirzo Ulug'bek, Yakkasaroy and Chilonzor (1 %). Ruziev, Babajanonov and Zokirov 2026 (Journal
+of Hydraulic and Environmental Engineering 4(1)) report that the annual air temperature of the
+Tashkent station rose by 0.7 to 1.0 deg C per decade in 2008-2024; our summer surface trend after
+removing the air temperature of the day is +1.4 deg C per decade, a different quantity given for
+scale.
 
 ## 13. Limitations
 
@@ -484,6 +735,9 @@ streets) and vector tiles with every street piece and every building in 3-D
 7. Population is modelled from official district totals and building volume. OSM building coverage
    and the 2018 GHSL height are incomplete for the newest developments. District totals come from a
    secondary compilation of official statistics and should be re-checked against the primary source.
+   Global population grids are not a safe substitute here: WorldPop's district totals are off by a
+   factor of 0.3 to 3.7 (`population_check.csv`), and Kreuzberg (2023, MSc thesis, Wageningen
+   University) reports a false concentration of residents around Tashkent airport in GHS-POP and GPW.
 8. Canopy height imagery is partly several years old; trees planted recently are missed.
 9. The priority index is a screening tool. It says where to look first, not what to build.
 10. Air temperature for 2026 dates in `scenes.csv` is model output (flagged in the `air_temp_source`
@@ -498,6 +752,17 @@ streets) and vector tiles with every street piece and every building in 3-D
 14. MODIS pixels are 1 km and view angles reach 65 degrees. Terra and Aqua drift: a 2021-2026
     composite mixes overpass times about two hours apart. MOD11 reads several degrees colder than
     Landsat over this kind of land; only patterns are compared.
+15. The sizes of the three levers (section 8.1) are cross-sectional associations and are added without
+    interactions. The regression estimate for roofs is flattered by the low emissivity of bright
+    metal roofs; low vegetation cools only while it is watered.
+16. Stops, playgrounds, car parks, metro entrances and the walking network come from OpenStreetMap:
+    counts are lower bounds, and paths through courtyards are missing, so real walks can be shorter
+    and shadier than computed. Shade of a street is that of the open ground within about 15 m, not of
+    one pavement. Schools are closed in July.
+17. The air-temperature figures for parks (section 11.7) are a line fitted to 30 field sites of one
+    summer and applied to other parks; they are estimates. Parks and gardens come from OpenStreetMap,
+    so courtyards and unmapped squares are missing. The reference tables in `ml/reference/` were
+    copied by hand from the publications and checked against the totals printed in them.
 
 ## 14. What is ours, what is reused, what was AI-assisted
 
@@ -506,8 +771,9 @@ streets) and vector tiles with every street piece and every building in 3-D
 | Landsat C2 L2 surface temperature, WorldCover, GHSL, canopy height, DEM, OSM | reused open data, see section 2 |
 | numpy, scipy, pandas, rasterio, geopandas, scikit-learn, LightGBM, shap, statsmodels, QuackOSM | reused open-source libraries |
 | MODIS MOD11A1 / MYD11A1, Sentinel-2 L2A | reused open data, see section 2 |
+| Field measurements of Mukhamedjanov et al. 2024 and district figures of Fayzullaev 2024 | published tables, copied into `ml/reference/` with their sources |
 | Scale factor, QA_PIXEL bit definitions, index formulas, Liang albedo coefficients, Getis-Ord Gi*, Theil-Sen, Mann-Kendall, Benjamini-Hochberg, MODIS quality flags, Sentinel-2 albedo weights (Bonafoni and Sekertekin 2020), TsHARP sharpening (as a baseline), NOAA solar position equations, Mapbox Vector Tile specification 2.1 | published methods, implemented in this repository |
-| Windowed download on the Landsat lattice, anomaly and persistence rule, hold-out design, dasymetric population, spatial validation scheme, grouped SHAP, priority index with weight sensitivity, canopy scenarios, fixed-baseline change analysis, reference-zone validation, cross-sensor check with overpass times read from the product, day/night classes, linear-mixing sharpening with a leave-one-district-out scale-step test, shade model on a 2.5 m surface, shade-first street priority, dependency-free vector-tile writer | designed and implemented for this project |
+| Windowed download on the Landsat lattice, anomaly and persistence rule, hold-out design, dasymetric population, spatial validation scheme, grouped SHAP, priority index with weight sensitivity, canopy scenarios, fixed-baseline change analysis, reference-zone validation, cross-sensor check with overpass times read from the product, day/night classes, linear-mixing sharpening with a leave-one-district-out scale-step test, shade model on a 2.5 m surface, shade-first street priority, dependency-free vector-tile writer, three-lever comparison with an energy-balance bracket, shade audit of stops, grounds and car parks, planting arithmetic, walking graph with sun-aware routing, replication of published Tashkent figures on our archive, canopy classes of parks from published field measurements, green space per resident against walking access | designed and implemented for this project |
 | Code, tests and documentation in `ml/` and `docs/` | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the team; see the README for the full disclosure |
 
 No third-party code was copied into the repository.

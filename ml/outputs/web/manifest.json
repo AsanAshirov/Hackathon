@@ -1680,6 +1680,73 @@
    "note": "Association learned across the city; late-morning surface temperature; not a forecast"
   },
   {
+   "id": "lever_package_delta_c",
+   "title": "What-if: trees + light roofs + less asphalt (association-based change)",
+   "group": "Scenario",
+   "unit": "deg C",
+   "type": "continuous",
+   "file": "overlays/lever_package_delta_c.png",
+   "geotiff": "../rasters/lever_package_delta_c.tif",
+   "legend": [
+    {
+     "value": -5.0,
+     "color": "#00441b"
+    },
+    {
+     "value": -4.167,
+     "color": "#0b7734"
+    },
+    {
+     "value": -3.333,
+     "color": "#37a266"
+    },
+    {
+     "value": -2.5,
+     "color": "#67c2a5"
+    },
+    {
+     "value": -1.667,
+     "color": "#aadfd3"
+    },
+    {
+     "value": -0.833,
+     "color": "#ddf2f3"
+    },
+    {
+     "value": 0.0,
+     "color": "#f7fcfd"
+    }
+   ],
+   "note": "trees: +10 points of canopy where it fits; light roofs: 50% of the roof area to albedo 0.55; less asphalt: 25% of the sealed ground that is neither building nor road to low vegetation. association across the city for late-morning land surface temperature; not a forecast"
+  },
+  {
+   "id": "lever_best",
+   "title": "Which lever cools the cell most",
+   "group": "Scenario",
+   "unit": "class",
+   "type": "categorical",
+   "file": "overlays/lever_best.png",
+   "geotiff": "../rasters/lever_best.tif",
+   "legend": [
+    {
+     "value": 1,
+     "label": "Trees",
+     "color": "#1b9e77"
+    },
+    {
+     "value": 2,
+     "label": "Light roofs",
+     "color": "#7570b3"
+    },
+    {
+     "value": 3,
+     "label": "Less asphalt",
+     "color": "#d95f02"
+    }
+   ],
+   "note": "Largest association-based effect of the three levers at the scenario's intensity"
+  },
+  {
    "id": "anomaly_trend_c_per_decade",
    "title": "Trend of the LST anomaly, 2013-2026 (Theil-Sen)",
    "group": "Change",
@@ -2178,6 +2245,46 @@
    "resolution_m": 10
   },
   {
+   "id": "walk_to_metro_sun_share",
+   "title": "Share of the walk to the nearest metro station that is in the sun (16:00, 15 July)",
+   "group": "Street level",
+   "unit": "share 0-1",
+   "type": "continuous",
+   "file": "overlays/walk_to_metro_sun_share.png",
+   "geotiff": "../rasters/walk_to_metro_sun_share.tif",
+   "legend": [
+    {
+     "value": 0.0,
+     "color": "#ffffcc"
+    },
+    {
+     "value": 0.167,
+     "color": "#ffe793"
+    },
+    {
+     "value": 0.333,
+     "color": "#febf5a"
+    },
+    {
+     "value": 0.5,
+     "color": "#fd8c3c"
+    },
+    {
+     "value": 0.667,
+     "color": "#f43d25"
+    },
+    {
+     "value": 0.833,
+     "color": "#c90823"
+    },
+    {
+     "value": 1.0,
+     "color": "#800026"
+    }
+   ],
+   "note": "Shortest walk along the street network, streets within about 1.2 km of a station; geometric shade"
+  },
+  {
    "id": "ndvi_mean",
    "title": "NDVI (mean of build scenes)",
    "group": "Factors",
@@ -2530,9 +2637,31 @@
    "id": "streets_priority",
    "file": "../vectors/streets_priority.geojson",
    "title": "500 street pieces to shade first (hot, sunny, people living along them)"
+  },
+  {
+   "id": "open_places_shade",
+   "file": "../vectors/open_places_shade.geojson",
+   "title": "Bus stops, school and kindergarten grounds, playgrounds: shade at 10:00, 13:00 and 16:00, ranked by need"
+  },
+  {
+   "id": "parking_lots",
+   "file": "../vectors/parking_lots.geojson",
+   "title": "Open-air car parks: area, tree canopy, heat, trees that would fit"
+  },
+  {
+   "id": "walk_graph",
+   "file": "../vectors/walk_graph.parquet",
+   "format": "GeoParquet, EPSG:32642",
+   "title": "Walking graph with shade by hour; used by `python -m uhi.route` for the coolest route between two points"
+  },
+  {
+   "id": "green_spaces",
+   "file": "../vectors/green_spaces.geojson",
+   "title": "Parks and gardens: tree canopy against the field-measured canopy rule, trees needed, residents within 300 m"
   }
  ],
  "tables": [
+  "actions_summary.json",
   "archive_by_year.csv",
   "archive_scenes.csv",
   "day_night_classes.csv",
@@ -2543,6 +2672,10 @@
   "district_trends.csv",
   "factor_correlations.csv",
   "factor_correlations_by_date.csv",
+  "green_by_district.csv",
+  "green_spaces.csv",
+  "green_spaces_by_class.csv",
+  "green_spaces_summary.json",
   "holdout_metrics.csv",
   "hot_mask_jaccard.csv",
   "hot_mask_kappa.csv",
@@ -2553,6 +2686,12 @@
   "hotspots_ranked.csv",
   "landcover_anomaly_by_date.csv",
   "leave_one_date_out.csv",
+  "levers_best.csv",
+  "levers_by_scene.csv",
+  "levers_canopy_by_water.csv",
+  "levers_per_m2.csv",
+  "levers_scenario.csv",
+  "levers_summary.json",
   "model_cv.csv",
   "model_summary.json",
   "model_transfer_in_time.csv",
@@ -2562,13 +2701,25 @@
   "modis_summary.json",
   "modis_vs_landsat.csv",
   "ols_standardised.csv",
+  "open_places_shade.csv",
+  "open_places_summary.csv",
   "park_before_after.csv",
   "park_cooling.csv",
+  "parking_lots.csv",
+  "planting_plan.csv",
+  "planting_plan_by_district.csv",
   "population_check.csv",
   "priority_by_district.csv",
   "priority_ranked.csv",
   "priority_summary.json",
+  "published_built_up_by_year.csv",
   "published_comparison.csv",
+  "published_field_canopy.csv",
+  "published_green_area.csv",
+  "published_green_by_district.csv",
+  "published_hydromet.csv",
+  "published_muslimbekov.csv",
+  "published_tashkent.json",
   "qa_pixel_inventory.csv",
   "reference_zones.csv",
   "reference_zones_by_date.csv",
@@ -2590,7 +2741,9 @@
   "streets_ranked.csv",
   "technical_check.csv",
   "trend_summary.json",
-  "validation_summary.json"
+  "validation_summary.json",
+  "walk_access.csv",
+  "walk_access_by_district.csv"
  ],
  "vector_tiles": {
   "tilejson": "3.0.0",

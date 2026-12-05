@@ -72,6 +72,8 @@ Layer groups: `LST by date`, `Anomaly by date`, `Composite`, `Hotspots`, `Priori
 | `dominant_warming_factor`, `shap_<group>_c` | Factor group contributions to the anomaly (TreeSHAP), deg C |
 | `model_prediction_c`, `model_residual_c` | Model fit and what it does not explain |
 | `scenario_canopy_plus{5,10,20}_delta_c` | Model-implied change for more tree canopy |
+| `lever_package_delta_c` | Association-based change for trees + light roofs + less asphalt together (definitions in the layer `note` and in `summary.json` -> `levers`) |
+| `lever_best` | Lever with the largest effect in the cell: 1 trees, 2 light roofs, 3 less asphalt |
 | `anomaly_trend_c_per_decade`, `anomaly_trend_significant_c_per_decade` | Theil-Sen trend of the anomaly since 2013 |
 | `anomaly_change_c`, `ndvi_change`, `hot_frequency_2013_2017`, `hot_frequency_2022_2026` | Early versus late period |
 | `hot_change_class` | 1 emerging, 2 persistent in both periods, 3 faded hotspot |
@@ -79,6 +81,7 @@ Layer groups: `LST by date`, `Anomaly by date`, `Composite`, `Hotspots`, `Priori
 | `day_night_class` | 1 hot by day (Landsat) and warm at night (MODIS), 2 hot by day and cools at night, 3 warm at night only; 1 km |
 | `street_heat_c` | **Modelled** 10 m anomaly of the space between buildings, tied to the Landsat measurement at 90 m; buildings are transparent |
 | `street_shade` | Share of open ground in the shade of trees and buildings, mean of 10:00, 13:00 and 16:00 on 15 July; 10 m |
+| `walk_to_metro_sun_share` | Share of the shortest walk to the nearest metro station that is in the sun at 16:00 on 15 July; streets within about 1.2 km of a station, 30 m |
 | `ndvi_mean`, `ndbi_mean`, `bsi_mean`, `albedo_mean`, `canopy_frac`, `bldg_frac`, `road_frac`, `pop_per_cell` | Urban factors |
 
 ## 2. Vectors: `vectors/*.geojson` (EPSG:4326)
@@ -89,6 +92,10 @@ Layer groups: `LST by date`, `Anomaly by date`, `Composite`, `Hotspots`, `Priori
 | `hotspots.geojson` | persistent hotspot patches | `hotspot_id`, `rank_hazard` (1 = worst), `district`, `surface_type`, `area_ha`, `mean_anomaly_c`, `max_anomaly_c`, `mean_hot_frequency`, `population`, `degree_hectares`, `night_anomaly_c`, `warm_at_night`, `lon`, `lat` |
 | `priority_grid.geojson` | 300 m cells | `priority_rank`, `priority_score` (0-100), `priority_class`, `robust_priority` (stays in the top decile under 90 % of random weightings), `H`, `E`, `G` (heat, exposure, green gap; 0-1), `population`, `canopy_frac`, `dist_park_m`, `action_key`, `action`, `night_anomaly_c`, `warm_at_night` |
 | `streets_priority.geojson` | the 500 street pieces (<= 100 m each) to shade first | `priority_rank`, `shade_priority` (0-100), `street`, `highway`, `district`, `length_m`, `anomaly_c` (modelled, 10 m), `landsat_anomaly_c` (measured), `heat_class`, `canopy_share`, `shade_share`, `pop_150m` |
+| `open_places_shade.geojson` | 3,274 points: bus stops, school and kindergarten grounds, playgrounds | `kind`, `rank_in_kind` (1 = shade first), `need_score` (0-100), `name`, `district`, `shade_10`, `shade_13`, `shade_16`, `shade_share` (0-1), `no_shade` (true: under 10 % shade), `canopy_share`, `anomaly_c` (modelled, 10 m), `landsat_anomaly_c`, `residents_150m` (stops), `open_m2` (grounds), `mapped_as_point` |
+| `parking_lots.geojson` | 1,799 open-air car parks (polygons) | `rank`, `need_score`, `name`, `district`, `area_m2`, `canopy_share`, `shade_13`, `anomaly_c`, `landsat_anomaly_c`, `treeless`, `trees_to_30pct_canopy` |
+| `green_spaces.geojson` | 91 parks and gardens of 0.1 ha or more (polygons), ranked for replanting | `rank`, `replant_score`, `name`, `kind`, `district`, `lat`, `lon`, `area_ha`, `canopy_share`, `canopy_class`, `shade_13`, `landsat_anomaly_c` (empty under 1 ha), `street_level_anomaly_c`, `field_rule_air_contrast_c`, `trees_to_45pct_canopy`, `trees_to_75pct_canopy`, `residents_300m` |
+| `walk_graph.parquet` | walking graph, 148,508 edges (GeoParquet, EPSG:32642; not for the browser) | `u`, `v`, `length_m`, `street`, `highway`, `anomaly_c`, `shade_10`, `shade_13`, `shade_16`; read by `uhi.route` |
 | `sensitive_sites.geojson` | schools, kindergartens, hospitals, clinics, playgrounds | `kind`, `name`, `district`, `anomaly_100m_c`, `hot_frequency_100m`, `canopy_share_100m`, `rank_in_kind` |
 | `hotspot_change.geojson` | emerging and faded hotspots since 2013-2017 | `change` (`emerging` / `faded`), `district`, `area_ha`, `hot_frequency_early`, `hot_frequency_late`, `anomaly_change_c`, `ndvi_change`, `likely_reason` |
 | `reference_zones.geojson` | the brief's hot and cool reference zones | `name`, `expected`, `anomaly_mean_c`, `dates_as_expected` |
@@ -130,13 +137,21 @@ A complete working example (MapLibre, 3-D buildings over the 10 m heat map, clic
 [`street_level_preview.html`](street_level_preview.html): run `python -m http.server 8000` in the
 repository root and open `http://localhost:8000/docs/street_level_preview.html`. Its base map is the
 OpenStreetMap tile server, which needs no key and is meant for light use; put your own base map there.
+The same page shows the outputs of step 12b as three switchable layers: `open_places_shade.geojson`
+(red: no shade), `parking_lots.geojson` (orange: treeless) and one example of the route service,
+[`example_route.geojson`](example_route.geojson) (shortest walk in red, coolest in blue).
 
 ## 3. Headline numbers: `web/summary.json`
 
 One file with the numbers for cards and slides: `city`, `data`, `hotspots`, `districts`, `stability`,
-`drivers`, `validation`, `priority`, `scenario`, `trends`, `day_and_night`, `street_level`,
-`limitations`. The `limitations` lists (the general one and the one inside `street_level`) are meant
-to be shown in the application as they are.
+`drivers`, `validation`, `priority`, `scenario`, `levers`, `trends`, `day_and_night`, `street_level`,
+`actions`, `green_spaces`, `published_tashkent`, `limitations`. The `limitations` lists (the general one and the ones inside
+`street_level`, `actions` and `green_spaces`) are meant to be shown in the application as they are.
+
+`green_spaces` holds the field line (`field_line`: degrees of air temperature per 10 points of canopy, with its interval and
+source), the number and area of parks under 45 % canopy, the trees needed, the four canopy classes (`by_class`) and the district
+table of green space per resident against walking access (`districts.table`). `published_tashkent` now also carries
+`fayzullaev_2024` (green area on three scenes), `mukhamedjanov_2024` (ground measurements) and `context`.
 
 ## 4. Tables: `tables/`
 
@@ -148,11 +163,17 @@ to be shown in the application as they are.
 | `factor_correlations.csv`, `ols_standardised.csv`, `shap_feature_importance.csv`, `shap_group_contribution.csv`, `shap_dependence.json` | Factor analysis charts |
 | `model_cv.csv`, `model_summary.json`, `model_transfer_in_time.csv` | Model quality |
 | `scenario_canopy.csv`, `scenario_canopy.json` | What-if curves by district |
+| `levers_summary.json`, `levers_per_m2.csv` (effect of treating one square metre, with intervals), `levers_scenario.csv` (city, hotspots and districts by lever), `levers_best.csv`, `levers_by_scene.csv`, `levers_canopy_by_water.csv` | Trees, light roofs and less asphalt side by side |
 | `holdout_metrics.csv`, `leave_one_date_out.csv`, `hot_mask_jaccard.csv`, `hotspot_rule_sensitivity.csv` | Stability |
 | `technical_check.csv`, `qa_pixel_inventory.csv`, `reference_zones.csv`, `landcover_anomaly_by_date.csv`, `park_cooling.csv`, `published_comparison.csv` | Validation |
+| `published_tashkent.json`, `published_muslimbekov.csv`, `published_hydromet.csv`, `published_built_up_by_year.csv` | Our numbers next to three published studies of Tashkent |
+| `published_green_area.csv`, `published_green_by_district.csv` | Green area on the three Landsat scenes of Fayzullaev 2024 (published and ours, with and without cropland), and green share by district next to our canopy share |
+| `published_field_canopy.csv` | Degrees per 10 points of canopy: air measured in 30 green spaces in 2022 (three months and their mean) and the Landsat surface of our green spaces, each with a bootstrap interval |
+| `green_spaces_summary.json`, `green_spaces.csv`, `green_spaces_by_class.csv`, `green_by_district.csv` | Step 12c: every mapped park and garden with canopy, shade, heat, the air difference predicted by the field line and trees needed; the four canopy classes; green space per resident (thesis figure, our canopy, mapped park area) next to the share of residents who can walk to a park |
 | `archive_scenes.csv`, `hotspot_change_ranked.csv`, `park_before_after.csv`, `trend_summary.json` | Change since 2013 |
 | `modis_summary.json`, `modis_overpasses.csv`, `modis_vs_landsat.csv`, `modis_pattern_correlation.csv`, `modis_factor_correlation.csv`, `district_day_night.csv`, `day_night_classes.csv` | Second sensor; afternoon and night |
 | `street_summary.json`, `streets_ranked.csv` (named streets, at least 400 m, by shade-first priority), `street_stats_by_district.csv`, `street_canopy_response.csv`, `street_surface_classes.csv`, `street_downscaling_validation.csv` (the scale-step test of the sharpening), `street_sharpening_slopes.csv` (slopes of the detail model with their leave-one-district-out range) | Street level |
+| `actions_summary.json`, `open_places_shade.csv`, `open_places_summary.csv`, `parking_lots.csv`, `planting_plan.csv`, `planting_plan_by_district.csv`, `walk_access.csv` (sun on the walk to metro, park and school: shortest against cool route), `walk_access_by_district.csv` | Places without shade, car parks, planting plan, cool walks |
 
 ## 5. Point and district queries from Python
 
@@ -167,11 +188,45 @@ street-level anomaly, shade and tree canopy, and the MODIS afternoon, evening an
 LST and anomaly by date, the hotspot the point lies in (or the nearest one), its 300 m priority cell
 with the recommended action, and the factor contributions. It reads only `ml/outputs/`.
 
+## 5a. Cool route between two points
+
+```python
+from uhi.route import route          # run with ml/ as the working directory; the graph loads once (0.7 s)
+fc = route(41.3111, 69.2797, 41.3265, 69.2281, hour=16, penalty=1.0)   # lat, lon, lat, lon
+```
+
+```bash
+python -m uhi.route --from 41.3111,69.2797 --to 41.3265,69.2281 --hour 16 --out route.geojson
+```
+
+Returns a GeoJSON FeatureCollection (WGS 84) with two LineStrings, about 0.2 s per call:
+
+| Property of a feature | Meaning |
+|---|---|
+| `route` | `shortest` or `coolest` |
+| `length_m`, `minutes` | length and walking time at 4.8 km/h |
+| `sun_m`, `shade_m`, `sun_share` | metres in the sun and in shade at the chosen hour |
+| `modelled_anomaly_c` | length-weighted modelled 10 m anomaly along the walk |
+| `streets` | names of the streets used, in order (at most 12) |
+
+The collection's own `properties` hold `hour`, `sun_penalty`, `snapped_m` (distance from each point to
+the network), `detour_m` and `sun_m_saved`. `hour` is 10, 13 or 16. `penalty` is the extra cost of a
+metre in full sun: 1 means a metre of sun counts as two metres of shade. A point farther than 400 m
+from any street raises `ValueError`.
+
 ## 6. Wording that must stay with the numbers
 
 - "Land surface temperature at about 11:04 local time", never "air temperature".
 - Factor contributions and scenarios: "model-implied association", never "will reduce by".
 - Priority: "screening for where to look first", not a budget decision.
 - Street level (10 m): "modelled", never "measured". No thermal sensor finer than Landsat exists.
+- Levers (trees, light roofs, less asphalt): "association across the city, not a forecast". Keep the
+  definitions of the scenario next to the numbers.
+- Cool route: "least sun on a clear 15 July, from geometric shade"; it is an indication, not navigation.
+- Places and car parks come from OpenStreetMap: say "mapped", the counts are lower bounds.
+- `field_rule_air_contrast_c`: "air in the shade at midday against the forecast of the day, estimated from 2022 field
+  measurements in 30 Tashkent green spaces". It is an estimate from a fitted line, not a measurement of that park, and it is the
+  only air-temperature figure in the project.
+- Green space per resident is the figure of Fayzullaev (2024); the norm of 17 m2 is quoted from the same source.
 - Shade: "geometric shade on a clear 15 July", not thermal comfort.
 - Night: "MODIS, 1 km: neighbourhoods, not blocks"; surface temperature, not air temperature.

@@ -1,0 +1,612 @@
+{
+ "city_area_km2": 437.7015,
+ "muslimbekov_2026": {
+  "source": "Muslimbekov et al. 2026, BIO Web of Conferences 257, 01020: Landsat 8/9 composite, June-August 2025",
+  "published": {
+   "urban_mean_c": 47.71,
+   "rural_mean_c": 40.23,
+   "urban_minus_rural_c": 7.48,
+   "area_mean_minus_rural_c": 5.84
+  },
+  "thresholds": {
+   "urban": {
+    "ndbi_above": 0.1,
+    "ndvi_below": 0.3
+   },
+   "rural": {
+    "ndvi_above": 0.5,
+    "ndbi_below": 0.0
+   }
+  },
+  "ours": [
+   {
+    "composite": "median",
+    "scenes": 10,
+    "city_mean_c": 46.1003532409668,
+    "urban_share": 0.0870572753349029,
+    "rural_share": 0.07481057295896862,
+    "urban_mean_c": 47.7484016418457,
+    "rural_mean_c": 40.320343017578125,
+    "urban_minus_rural_c": 7.428058624267578,
+    "area_mean_minus_rural_c": 5.780010223388672,
+    "ndvi_below_0_20_share": 0.496567181058324,
+    "ndvi_below_0_20_mean_c": 47.77626419067383,
+    "ndvi_above_0_50_mean_c": 40.32309341430664,
+    "ndvi_split_contrast_c": 7.4531707763671875,
+    "ndbi_city_p50": 0.010411379858851433,
+    "ndbi_city_p95": 0.12282173335552216
+   },
+   {
+    "composite": "mean",
+    "scenes": 10,
+    "city_mean_c": 45.6086540222168,
+    "urban_share": 0.08766590930120184,
+    "rural_share": 0.07429652400094584,
+    "urban_mean_c": 47.27048110961914,
+    "rural_mean_c": 39.954490661621094,
+    "urban_minus_rural_c": 7.315990447998047,
+    "area_mean_minus_rural_c": 5.654163360595703,
+    "ndvi_below_0_20_share": 0.4933039982727955,
+    "ndvi_below_0_20_mean_c": 47.267086029052734,
+    "ndvi_above_0_50_mean_c": 39.95801544189453,
+    "ndvi_split_contrast_c": 7.309070587158203,
+    "ndbi_city_p50": 0.01039604377001524,
+    "ndbi_city_p95": 0.1231309100985527
+   }
+  ],
+  "ours_scene_medians_c": {
+   "min": 42.28364944458008,
+   "max": 49.87848663330078
+  },
+  "reading": "With the paper's thresholds applied to our median composite."
+ },
+ "hydromet_2026": {
+  "source": "Hydrometeorology and Environmental Monitoring 2026 (2): mean LST of single clear July-August scenes by period",
+  "published": {
+   "1990-2002": {
+    "lst_c": 36.7,
+    "ndvi": 0.16
+   },
+   "2003-2016": {
+    "lst_c": 41.4,
+    "ndvi": 0.15
+   },
+   "2017-2025": {
+    "lst_c": 45.8,
+    "ndvi": 0.13
+   }
+  },
+  "ours_by_period": {
+   "2003-2016": {
+    "scenes": 1,
+    "lst_c": 46.98568344116211,
+    "ndvi": 0.30445706844329834
+   },
+   "2017-2025": {
+    "scenes": 4,
+    "lst_c": 46.555935859680176,
+    "ndvi": 0.2518489174544811
+   }
+  },
+  "scenes": [
+   {
+    "period": "2003-2016",
+    "date": "2015-07-14",
+    "in_our_archive": true,
+    "lst_city_mean_c": 46.98568344116211,
+    "lst_city_median_c": 47.42776870727539,
+    "ndvi_city_mean": 0.30445706844329834,
+    "air_temp_overpass_c": 37.6
+   },
+   {
+    "period": "2017-2025",
+    "date": "2021-07-30",
+    "in_our_archive": true,
+    "lst_city_mean_c": 43.08026123046875,
+    "lst_city_median_c": 43.43893814086914,
+    "ndvi_city_mean": 0.24377314746379852,
+    "air_temp_overpass_c": 31.1
+   },
+   {
+    "period": "2017-2025",
+    "date": "2022-07-17",
+    "in_our_archive": false,
+    "lst_city_mean_c": NaN,
+    "lst_city_median_c": NaN,
+    "ndvi_city_mean": NaN,
+    "air_temp_overpass_c": NaN
+   },
+   {
+    "period": "2017-2025",
+    "date": "2023-07-12",
+    "in_our_archive": true,
+    "lst_city_mean_c": 48.75489807128906,
+    "lst_city_median_c": 49.468326568603516,
+    "ndvi_city_mean": 0.2564028203487396,
+    "air_temp_overpass_c": 38.0
+   },
+   {
+    "period": "2017-2025",
+    "date": "2024-07-22",
+    "in_our_archive": true,
+    "lst_city_mean_c": 47.03788375854492,
+    "lst_city_median_c": 47.824256896972656,
+    "ndvi_city_mean": 0.2669321596622467,
+    "air_temp_overpass_c": 35.0
+   },
+   {
+    "period": "2017-2025",
+    "date": "2025-07-17",
+    "in_our_archive": true,
+    "lst_city_mean_c": 47.35070037841797,
+    "lst_city_median_c": 47.99515914916992,
+    "ndvi_city_mean": 0.24028754234313965,
+    "air_temp_overpass_c": 37.0
+   }
+  ],
+  "weather": {
+   "scenes": 87,
+   "r_lst_vs_air_temperature": 0.8454641327903626,
+   "slope_c_per_c": 0.9209023264179509,
+   "scene_median_min_c": 35.18442153930664,
+   "scene_median_max_c": 49.87848663330078,
+   "yearly_median_trend_c_per_decade": {
+    "value": 1.7830679151746962,
+    "lo": 0.32043933868408203,
+    "hi": 3.9008140563964844
+   },
+   "trend_after_removing_air_temperature_c_per_decade": {
+    "value": 1.395341932514751,
+    "lo": 0.29161322256785027,
+    "hi": 2.2554906258380747
+   }
+  },
+  "reading": "A period mean built from one scene a year moves with the weather of the chosen days."
+ },
+ "nurjanah_2026": {
+  "source": "Nurjanah et al. 2026, Korean Journal of Remote Sensing 42(5-2): built-up area of the Tashkent Region, 1991-2026",
+  "published": {
+   "built_up_km2": {
+    "1991": 229.78,
+    "2026": 271.8
+   },
+   "rate_pct_per_year": {
+    "2017-2022": 2.27,
+    "2022-2026": 1.28
+   },
+   "before_2017": "limited and fluctuating, with two periods of decline"
+  },
+  "ours_definition": "city land with a summer NDVI below 0.2 (yearly median composite), water excluded",
+  "ours_by_year": [
+   {
+    "year": 2013,
+    "scenes": 5,
+    "sparse_km2": 101.7495,
+    "sparse_share": 0.232467521785798,
+    "ndvi_city_mean": 0.32592013478279114
+   },
+   {
+    "year": 2014,
+    "scenes": 6,
+    "sparse_km2": 112.4766,
+    "sparse_share": 0.2569710179197467,
+    "ndvi_city_mean": 0.3165353536605835
+   },
+   {
+    "year": 2015,
+    "scenes": 6,
+    "sparse_km2": 123.2487,
+    "sparse_share": 0.28164127412428636,
+    "ndvi_city_mean": 0.31096383929252625
+   },
+   {
+    "year": 2016,
+    "scenes": 4,
+    "sparse_km2": 120.7062,
+    "sparse_share": 0.27583979992472496,
+    "ndvi_city_mean": 0.30348074436187744
+   },
+   {
+    "year": 2017,
+    "scenes": 5,
+    "sparse_km2": 125.7606,
+    "sparse_share": 0.2875842013299334,
+    "ndvi_city_mean": 0.2932049036026001
+   },
+   {
+    "year": 2018,
+    "scenes": 4,
+    "sparse_km2": 157.9437,
+    "sparse_share": 0.36100831277938117,
+    "ndvi_city_mean": 0.27282923460006714
+   },
+   {
+    "year": 2019,
+    "scenes": 5,
+    "sparse_km2": 165.7926,
+    "sparse_share": 0.37891328851992334,
+    "ndvi_city_mean": 0.2690749168395996
+   },
+   {
+    "year": 2020,
+    "scenes": 5,
+    "sparse_km2": 156.3966,
+    "sparse_share": 0.3575501066843891,
+    "ndvi_city_mean": 0.2767450511455536
+   },
+   {
+    "year": 2021,
+    "scenes": 4,
+    "sparse_km2": 196.6671,
+    "sparse_share": 0.44931785703270377,
+    "ndvi_city_mean": 0.24449217319488525
+   },
+   {
+    "year": 2022,
+    "scenes": 6,
+    "sparse_km2": 180.7236,
+    "sparse_share": 0.4128940458492432,
+    "ndvi_city_mean": 0.2542252242565155
+   },
+   {
+    "year": 2023,
+    "scenes": 8,
+    "sparse_km2": 193.5936,
+    "sparse_share": 0.44229594826611285,
+    "ndvi_city_mean": 0.2516584098339081
+   },
+   {
+    "year": 2024,
+    "scenes": 10,
+    "sparse_km2": 179.748,
+    "sparse_share": 0.41066343158522417,
+    "ndvi_city_mean": 0.2634163200855255
+   },
+   {
+    "year": 2025,
+    "scenes": 10,
+    "sparse_km2": 216.8712,
+    "sparse_share": 0.49547739726731577,
+    "ndvi_city_mean": 0.24013756215572357
+   },
+   {
+    "year": 2026,
+    "scenes": 9,
+    "sparse_km2": 186.822,
+    "sparse_share": 0.4268251308254598,
+    "ndvi_city_mean": 0.25657954812049866
+   }
+  ],
+  "ours_rate_pct_per_year": {
+   "2013-2017": 5.899562160010613,
+   "2017-2022": 8.740893411768074,
+   "2022-2026": 0.843608693053921
+  },
+  "ours_rate_three_year_median_pct_per_year": {
+   "2013-2017": 4.352305811476754,
+   "2017-2022": 10.787639371949563,
+   "2022-2026": 1.065763537637604
+  },
+  "ours_trend_km2_per_year": {
+   "value": 8.418214285714283,
+   "lo": 6.002775,
+   "hi": 10.727100000000007,
+   "kendall_tau": 0.7582417582417583,
+   "p": 3.947712157037554e-05
+  },
+  "worldcover_2021_built_up_in_city_km2": 322.5087890625,
+  "reading": "Different study areas and different quantities (classified built-up land against land that lost its vegetation), so only the timing is comparable."
+ },
+ "fayzullaev_2024": {
+  "source": "Fayzullaev 2024, MSc thesis, Akdeniz University: green area of Tashkent on Landsat scenes of 2013, 2019 and 2022",
+  "published": {
+   "green_km2": {
+    "2013": 77.38,
+    "2019": 57.21,
+    "2022": 41.57
+   },
+   "green_m2_per_resident": {
+    "2013": 33.05,
+    "2019": 22.79,
+    "2022": 14.5
+   },
+   "norm_m2_per_resident": 17.0
+  },
+  "ndvi_threshold": 0.33,
+  "scenes": [
+   {
+    "year": 2013,
+    "date": "2013-06-22",
+    "published_km2": 77.38,
+    "ours_km2": 176.1354,
+    "ours_without_cropland_km2": 146.3643,
+    "ours_ndvi_above_0_40_km2": 117.414,
+    "clear_share": 0.997855387747129,
+    "ndvi_city_mean": 0.3155211806297302
+   },
+   {
+    "year": 2019,
+    "date": "2019-06-23",
+    "published_km2": 57.21,
+    "ours_km2": 138.1752,
+    "ours_without_cropland_km2": 114.4296,
+    "ours_ndvi_above_0_40_km2": 88.5177,
+    "clear_share": 0.9965908273103931,
+    "ndvi_city_mean": 0.2819831669330597
+   },
+   {
+    "year": 2022,
+    "date": "2022-06-07",
+    "published_km2": 41.57,
+    "ours_km2": 113.4531,
+    "ours_without_cropland_km2": 93.825,
+    "ours_ndvi_above_0_40_km2": 70.0911,
+    "clear_share": 0.9995538055044363,
+    "ndvi_city_mean": 0.25903263688087463
+   }
+  ],
+  "change_first_to_last": {
+   "published_km2": -0.46278108038252774,
+   "ours_km2": -0.3558756502100089,
+   "ours_without_cropland_km2": -0.3589625338965854,
+   "ours_ndvi_above_0_40_km2": -0.403043078338188
+  },
+  "districts": [
+   {
+    "district": "Mirzo Ulug'bek",
+    "published_green_share": 0.20158206568712186,
+    "ours_green_share_same_scene": 0.4387868928654427,
+    "ours_canopy_share": 0.26355546712875366,
+    "published_green_m2_per_resident": 22.283164012738855,
+    "population_2022": 314000,
+    "population_2025": 337090.03125
+   },
+   {
+    "district": "Chilonzor",
+    "published_green_share": 0.17737226688632618,
+    "ours_green_share_same_scene": 0.33658608927776956,
+    "ours_canopy_share": 0.236979678273201,
+    "published_green_m2_per_resident": 20.192229182295574,
+    "population_2022": 266600,
+    "population_2025": 276680.0
+   },
+   {
+    "district": "Yunusobod",
+    "published_green_share": 0.11867734155781323,
+    "ours_green_share_same_scene": 0.27563167860018717,
+    "ours_canopy_share": 0.20182296633720398,
+    "published_green_m2_per_resident": 13.666076044568245,
+    "population_2022": 359000,
+    "population_2025": 385199.0
+   },
+   {
+    "district": "Yakkasaroy",
+    "published_green_share": 0.10666031960227274,
+    "ours_green_share_same_scene": 0.2568659127625202,
+    "ours_canopy_share": 0.19370649755001068,
+    "published_green_m2_per_resident": 12.111107258064516,
+    "population_2022": 124000,
+    "population_2025": 139687.0
+   },
+   {
+    "district": "Yashnobod",
+    "published_green_share": 0.08990800493891345,
+    "ours_green_share_same_scene": 0.181603719303091,
+    "ours_canopy_share": 0.10188639909029007,
+    "published_green_m2_per_resident": 24.838498743267508,
+    "population_2022": 278500,
+    "population_2025": 309730.0
+   },
+   {
+    "district": "Uchtepa",
+    "published_green_share": 0.08883152428216944,
+    "ours_green_share_same_scene": 0.21025935496219733,
+    "ours_canopy_share": 0.18701334297657013,
+    "published_green_m2_per_resident": 8.765083245890171,
+    "population_2022": 285900,
+    "population_2025": 301653.0
+   },
+   {
+    "district": "Olmazor",
+    "published_green_share": 0.07459959062592703,
+    "ours_green_share_same_scene": 0.19751702042450942,
+    "ours_canopy_share": 0.16356223821640015,
+    "published_green_m2_per_resident": 6.5233520103761355,
+    "population_2022": 385500,
+    "population_2025": 412011.03125
+   },
+   {
+    "district": "Shayxontohur",
+    "published_green_share": 0.07381525222551928,
+    "ours_green_share_same_scene": 0.17246676908690134,
+    "ours_canopy_share": 0.13411135971546173,
+    "published_green_m2_per_resident": 5.613707193229901,
+    "population_2022": 354500,
+    "population_2025": 369635.0
+   },
+   {
+    "district": "Yangihayot",
+    "published_green_share": 0.07046515473659344,
+    "ours_green_share_same_scene": 0.1597228144989339,
+    "ours_canopy_share": 0.0754687637090683,
+    "published_green_m2_per_resident": 19.766666666666666,
+    "population_2022": 150900,
+    "population_2025": 188221.0
+   },
+   {
+    "district": "Mirobod",
+    "published_green_share": 0.06054429510155317,
+    "ours_green_share_same_scene": 0.20057999033349444,
+    "ours_canopy_share": 0.1691124588251114,
+    "published_green_m2_per_resident": 6.941859589041096,
+    "population_2022": 146000,
+    "population_2025": 154172.0
+   },
+   {
+    "district": "Bektemir",
+    "published_green_share": 0.055200769230769234,
+    "ours_green_share_same_scene": 0.08765061001793427,
+    "ours_canopy_share": 0.04908892139792442,
+    "published_green_m2_per_resident": 39.945087890625,
+    "population_2022": 51200,
+    "population_2025": 65514.0
+   },
+   {
+    "district": "Sergeli",
+    "published_green_share": 0.05364985825242719,
+    "ours_green_share_same_scene": 0.1355141003898806,
+    "ours_canopy_share": 0.06806211918592453,
+    "published_green_m2_per_resident": 18.859847781569968,
+    "population_2022": 146500,
+    "population_2025": 173156.0
+   }
+  ],
+  "district_rank_agreement": {
+   "ours_green_share_same_scene": {
+    "rho": 0.8951048951048951,
+    "p": 8.366586429091718e-05
+   },
+   "ours_canopy_share": {
+    "rho": 0.8741258741258742,
+    "p": 0.00020071307332423182
+   }
+  },
+  "reading": "Same scenes and same threshold. The thesis removes farmland and other OpenStreetMap classes and does not use surface reflectance, so its areas are about half of ours; the decline is the comparable part."
+ },
+ "mukhamedjanov_2024": {
+  "source": "Mukhamedjanov, Isamukhamedova and Tang 2024, IRSPSD International 12(2): air temperature in 30 green spaces, summer 2022",
+  "cool_rule_canopy_pct": 75.0,
+  "sites": 30,
+  "area_ha": {
+   "min": 0.09,
+   "max": 7.67
+  },
+  "air_c_per_10pp_canopy": {
+   "n": 30,
+   "c_per_10pp": -0.6521561601779065,
+   "lo": -0.7379797168306446,
+   "hi": -0.5695540177442905,
+   "r2": 0.9055304210649167
+  },
+  "no_effect_at_canopy_pct": 42.94097952157369,
+  "sites_with_canopy_75_or_more": 4,
+  "their_mean_contrast_c": -2.108333333333333,
+  "sites_with_canopy_under_20": 8,
+  "their_mean_contrast_c_under_20": 2.1125,
+  "landsat_surface_c_per_10pp_canopy": {
+   "green_spaces_5_to_8_ha": {
+    "n": 41,
+    "c_per_10pp": -0.91839833128684,
+    "lo": -1.1665084656661378,
+    "hi": -0.657362764682492,
+    "r2": 0.49488504117631005
+   },
+   "green_spaces_5_ha_or_more": {
+    "n": 113,
+    "c_per_10pp": -1.1251147088076512,
+    "lo": -1.3494610960132043,
+    "hi": -0.8914324634107318,
+    "r2": 0.4155064589512804
+   }
+  },
+  "slopes": [
+   {
+    "measure": "air at 1.5 m in the shade, measured",
+    "sample": "30 green spaces, June 2022",
+    "n": 30,
+    "c_per_10pp": -0.690537109392406,
+    "lo": -0.8273183304699648,
+    "hi": -0.556230942859073,
+    "r2": 0.7690872284675305,
+    "no_effect_at_canopy_pct": 49.86633281442932
+   },
+   {
+    "measure": "air at 1.5 m in the shade, measured",
+    "sample": "30 green spaces, July 2022",
+    "n": 30,
+    "c_per_10pp": -0.7045671031945382,
+    "lo": -0.8060006452018621,
+    "hi": -0.6365247513932821,
+    "r2": 0.9009083898012421,
+    "no_effect_at_canopy_pct": 43.61974066267916
+   },
+   {
+    "measure": "air at 1.5 m in the shade, measured",
+    "sample": "30 green spaces, August 2022",
+    "n": 30,
+    "c_per_10pp": -0.5613642679467749,
+    "lo": -0.6660438547826315,
+    "hi": -0.45173314965182904,
+    "r2": 0.8013145832932405,
+    "no_effect_at_canopy_pct": 33.57015470124833
+   },
+   {
+    "measure": "air at 1.5 m in the shade, measured",
+    "sample": "30 green spaces, mean of the three visits",
+    "n": 30,
+    "c_per_10pp": -0.6521561601779065,
+    "lo": -0.7379797168306446,
+    "hi": -0.5695540177442905,
+    "r2": 0.9055304210649167,
+    "no_effect_at_canopy_pct": 42.94097952157369
+   },
+   {
+    "measure": "surface at 11:04, Landsat",
+    "sample": "our green spaces of 5 to 8 ha",
+    "n": 41,
+    "c_per_10pp": -0.91839833128684,
+    "lo": -1.1665084656661378,
+    "hi": -0.657362764682492,
+    "r2": 0.49488504117631005,
+    "no_effect_at_canopy_pct": NaN
+   },
+   {
+    "measure": "surface at 11:04, Landsat",
+    "sample": "all our green spaces of 5 ha or more",
+    "n": 113,
+    "c_per_10pp": -1.1251147088076512,
+    "lo": -1.3494610960132043,
+    "hi": -0.8914324634107318,
+    "r2": 0.4155064589512804,
+    "no_effect_at_canopy_pct": NaN
+   }
+  ],
+  "reading": "Air in the shade against the forecast of the day on the ground, surface from orbit: different quantities, so only sign and order of magnitude are compared. The sites are not georeferenced: slopes are compared, not places."
+ },
+ "context": {
+  "sources": [
+   "Sharipov and Khayitmurodov 2024, BIO Web of Conferences 105, 06013",
+   "Ruziev, Babajanonov and Zokirov 2026, Journal of Hydraulic and Environmental Engineering 4(1)"
+  ],
+  "built_share": {
+   "published_impervious": 0.78,
+   "ours_worldcover_built": 0.7368235865367151
+  },
+  "canopy_effect_c_per_10pp": {
+   "published_two_squares": -1.0638297872340425,
+   "ours_parks": -1.1251147088076512
+  },
+  "hottest_districts_by_hot_share": {
+   "Sergeli": 0.12912633298782522,
+   "Shayxontohur": 0.08253584500184681,
+   "Yashnobod": 0.0696622682090333
+  },
+  "coolest_districts_by_hot_share": {
+   "Chilonzor": 0.013467510750119446,
+   "Yakkasaroy": 0.01205437291613234,
+   "Mirzo Ulug'bek": 0.01099846533041901
+  },
+  "air_trend_c_per_decade": {
+   "published_station": {
+    "lo": 0.7,
+    "hi": 1.0,
+    "years": "2008-2024"
+   },
+   "ours_surface_after_removing_air": {
+    "value": 1.395341932514751,
+    "lo": 0.29161322256785027,
+    "hi": 2.2554906258380747
+   }
+  }
+ }
+}

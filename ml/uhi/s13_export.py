@@ -167,6 +167,17 @@ def main() -> None:
         add(key, f"What-if: +{d} pp tree canopy (model-implied change)", "Scenario", "deg C",
             continuous_png(key, read(key), "BuGn_r", -4, 0),
             note="Association learned across the city; late-morning surface temperature; not a forecast")
+    lever_file = TABLES / "levers_summary.json"
+    if lever_file.exists():  # step 8b
+        lev = json.loads(lever_file.read_text(encoding="utf-8"))
+        add("lever_package_delta_c", "What-if: trees + light roofs + less asphalt (association-based change)", "Scenario", "deg C",
+            continuous_png("lever_package_delta_c", read("lever_package_delta_c"), "BuGn_r", -5, 0),
+            note="; ".join(f"{k}: {v}" for k, v in lev["definitions"].items()) + ". " + lev["label"])
+        best = read("lever_best")
+        add("lever_best", "Which lever cools the cell most", "Scenario", "class",
+            categorical_png("lever_best", np.where(best > 0, best, np.nan),
+                            {1: ("Trees", "#1b9e77"), 2: ("Light roofs", "#7570b3"), 3: ("Less asphalt", "#d95f02")}), kind="categorical",
+            note="Largest association-based effect of the three levers at the scenario's intensity")
     trend_file = TABLES / "trend_summary.json"
     if trend_file.exists():  # step 10 is optional (large download)
         tr = json.loads(trend_file.read_text())
@@ -222,6 +233,12 @@ def main() -> None:
         add("street_shade", "Street level: share of open ground in shade (15 July, 10:00 / 13:00 / 16:00)", "Street level", "share 0-1",
             fine_png("street_shade", np.where(open_ground, read_fine("street_shade"), np.nan), "YlGnBu", 0, 1),
             note="Geometric shade of trees (1 m canopy heights) and buildings (approximate heights)", **fine_size)
+    action_file = TABLES / "actions_summary.json"
+    green_file = TABLES / "green_spaces_summary.json"  # step 12c
+    if action_file.exists():  # step 12b
+        add("walk_to_metro_sun_share", "Share of the walk to the nearest metro station that is in the sun (16:00, 15 July)", "Street level",
+            "share 0-1", continuous_png("walk_to_metro_sun_share", read("walk_to_metro_sun_share"), "YlOrRd", 0, 1),
+            note="Shortest walk along the street network, streets within about 1.2 km of a station; geometric shade")
     add("ndvi_mean", "NDVI (mean of build scenes)", "Factors", "index", continuous_png("ndvi_mean", read("ndvi_mean"), "YlGn", 0, 0.7))
     add("ndbi_mean", "NDBI (mean of build scenes)", "Factors", "index", continuous_png("ndbi_mean", read("ndbi_mean"), "PuOr", -0.3, 0.3))
     add("bsi_mean", "Bare soil index (mean of build scenes)", "Factors", "index", continuous_png("bsi_mean", read("bsi_mean"), "YlOrBr", -0.2, 0.3))
@@ -319,6 +336,33 @@ def main() -> None:
             shade=s["shade"], buildings=s["buildings"],
             streets={k: v for k, v in s["streets"].items() if k != "canopy_response"},
             canopy_response=s["streets"]["canopy_response"], limitations=s["limitations"]))(json.loads(street_file.read_text(encoding="utf-8"))),
+        levers=None if not lever_file.exists() else dict(
+            label=lev["label"], definitions=lev["definitions"], per_m2=lev["per_m2"], city=lev["city"], hotspots=lev["hotspots"],
+            light_roofs_city_energy_balance_c=lev["light_roofs_city_energy_balance_c"], best_lever=lev["best_lever"],
+            canopy_by_distance_to_water=lev["canopy_by_distance_to_water"], canopy_slope_vs_scene_heat=lev["canopy_slope_vs_scene_heat"],
+            limitations=lev["limitations"]),
+        actions=None if not action_file.exists() else (lambda a: dict(
+            shade_date=a["shade_date"], open_places=a["open_places"], parking=a["parking"],
+            planting={k: v for k, v in a["planting"].items() if k != "by_district"},
+            walks=a["walks"], limitations=a["limitations"]))(json.loads(action_file.read_text(encoding="utf-8"))),
+        published_tashkent=None if not (TABLES / "published_tashkent.json").exists() else (lambda p: dict(
+            muslimbekov_2026=dict(source=p["muslimbekov_2026"]["source"], published=p["muslimbekov_2026"]["published"],
+                                  ours_median_composite={k: p["muslimbekov_2026"]["ours"][0][k] for k in p["muslimbekov_2026"]["published"]}),
+            hydromet_2026=dict(source=p["hydromet_2026"]["source"], published=p["hydromet_2026"]["published"],
+                               ours_by_period=p["hydromet_2026"]["ours_by_period"], weather=p["hydromet_2026"]["weather"]),
+            nurjanah_2026=dict(source=p["nurjanah_2026"]["source"], published=p["nurjanah_2026"]["published"],
+                               ours_definition=p["nurjanah_2026"]["ours_definition"],
+                               ours_rate_pct_per_year=p["nurjanah_2026"]["ours_rate_pct_per_year"],
+                               reading=p["nurjanah_2026"]["reading"]),
+            **({} if "fayzullaev_2024" not in p else dict(
+                fayzullaev_2024={k: p["fayzullaev_2024"][k] for k in ("source", "published", "ndvi_threshold", "scenes", "change_first_to_last",
+                                                                        "district_rank_agreement", "reading")},
+                mukhamedjanov_2024={k: p["mukhamedjanov_2024"][k] for k in (
+                    "source", "sites", "air_c_per_10pp_canopy", "no_effect_at_canopy_pct", "cool_rule_canopy_pct",
+                    "landsat_surface_c_per_10pp_canopy", "reading")},
+                context=p["context"]))))(json.loads((TABLES / "published_tashkent.json").read_text(encoding="utf-8"))),
+        green_spaces=None if not green_file.exists() else (lambda g: {k: v for k, v in g.items() if k != "by_class"} | dict(by_class=g["by_class"]))(
+            json.loads(green_file.read_text(encoding="utf-8"))),
         limitations=[
             "Land surface temperature at about 11:04 local time; not air temperature and not the daily peak.",
             "The thermal band is acquired at 100 m and resampled to 30 m by USGS; objects smaller than ~1 ha are blended.",
@@ -343,7 +387,17 @@ def main() -> None:
         ] + ([dict(id="hotspot_change", file="../vectors/hotspot_change.geojson",
                    title="Emerging and faded hotspots since 2013-2017")] if trend_file.exists() else [])
         + ([dict(id="streets_priority", file="../vectors/streets_priority.geojson",
-                 title="500 street pieces to shade first (hot, sunny, people living along them)")] if street_file.exists() else []),
+                 title="500 street pieces to shade first (hot, sunny, people living along them)")] if street_file.exists() else [])
+        + ([dict(id="open_places_shade", file="../vectors/open_places_shade.geojson",
+                 title="Bus stops, school and kindergarten grounds, playgrounds: shade at 10:00, 13:00 and 16:00, ranked by need"),
+            dict(id="parking_lots", file="../vectors/parking_lots.geojson",
+                 title="Open-air car parks: area, tree canopy, heat, trees that would fit"),
+            dict(id="walk_graph", file="../vectors/walk_graph.parquet", format="GeoParquet, EPSG:32642",
+                 title="Walking graph with shade by hour; used by `python -m uhi.route` for the coolest route between two points")]
+           if action_file.exists() else [])
+        + ([dict(id="green_spaces", file="../vectors/green_spaces.geojson",
+                 title="Parks and gardens: tree canopy against the field-measured canopy rule, trees needed, residents within 300 m")]
+           if green_file.exists() else []),
         tables=sorted(p.name for p in TABLES.glob("*")),
     )
     if street_file.exists():

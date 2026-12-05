@@ -43,6 +43,10 @@
   <div class="group">Buildings</div>
   <label><input type="checkbox" id="b3d" checked> 3-D</label>
   <label><input type="checkbox" id="bheat"> colour by modelled heat</label>
+  <div class="group">Shade and action</div>
+  <label><input type="checkbox" id="places" disabled> Bus stops, school grounds, playgrounds (red: no shade)</label>
+  <label><input type="checkbox" id="parking" disabled> Open-air car parks (orange: treeless)</label>
+  <label><input type="checkbox" id="walk" disabled> Example walk at 16:00: shortest (red), coolest (blue)</label>
   <div id="legend"></div>
   <div id="note"></div>
 </div>
@@ -109,6 +113,45 @@ fetch(WEB + "manifest.json").then(r => r.json()).then(m => {
     map.setPaintProperty("buildings", "fill-extrusion-color", ev.target.checked
       ? ["interpolate", ["linear"], ["get", "anomaly_c"], -6, "#2166ac", -2, "#92c5de", 0, "#f7f7f7", 2, "#f4a582", 6, "#b2182b"]
       : "#d9d9d9"));
+
+  // step 12b: places without shade, car parks, and one example of the cool route (written by `python -m uhi.route --out`)
+  const VEC = new URL("../ml/outputs/vectors/", location.href).href;
+  map.on("load", () => {
+    map.addSource("places", { type: "geojson", data: VEC + "open_places_shade.geojson" });
+    map.addSource("parking", { type: "geojson", data: VEC + "parking_lots.geojson" });
+    map.addSource("walk", { type: "geojson", data: "example_route.geojson" });
+    map.addLayer({ id: "parking", type: "fill", source: "parking", layout: { visibility: "none" },
+      paint: { "fill-color": ["case", ["get", "treeless"], "#f16913", "#74c476"], "fill-opacity": 0.75, "fill-outline-color": "#333" } }, "buildings");
+    map.addLayer({ id: "walk", type: "line", source: "walk", layout: { visibility: "none", "line-cap": "round", "line-join": "round" },
+      paint: { "line-width": ["match", ["get", "route"], "coolest", 5, 8], "line-color": ["match", ["get", "route"], "coolest", "#2b8cbe", "#e31a1c"],
+               "line-opacity": 0.9 } });
+    map.addLayer({ id: "places", type: "circle", source: "places", layout: { visibility: "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 16, 8], "circle-stroke-color": "#fff", "circle-stroke-width": 1,
+               "circle-color": ["case", ["get", "no_shade"], "#d73027", "#4575b4"] } });
+    for (const id of ["places", "parking", "walk"]) {  // the boxes are enabled once their layers exist
+      const el = document.getElementById(id);
+      el.disabled = false;
+      el.addEventListener("change", () => map.setLayoutProperty(id, "visibility", el.checked ? "visible" : "none"));
+    }
+  });
+  const pct = v => Math.round(100 * v) + " %";
+  map.on("click", "places", ev => {
+    const p = ev.features[0].properties;
+    new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(
+      `<b>${p.name || "(unnamed)"}</b> - ${p.kind.replace("_", " ")}<br>shade 10:00 / 13:00 / 16:00: ${pct(p.shade_10)} / ${pct(p.shade_13)} / ${pct(p.shade_16)}` +
+      `<br>tree canopy ${pct(p.canopy_share)}, modelled anomaly ${p.anomaly_c} &deg;C<br>rank ${p.rank_in_kind} of its kind for shade`).addTo(map);
+  });
+  map.on("click", "parking", ev => {
+    const p = ev.features[0].properties;
+    new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(
+      `<b>${p.name || "Car park"}</b><br>${Math.round(p.area_m2).toLocaleString()} m&sup2;, tree canopy ${pct(p.canopy_share)}` +
+      `<br>modelled anomaly ${p.anomaly_c} &deg;C<br>${p.trees_to_30pct_canopy} trees to reach 30 % canopy`).addTo(map);
+  });
+  map.on("click", "walk", ev => {
+    const p = ev.features[0].properties;
+    new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(
+      `<b>${p.route} walk, ${p.hour}</b><br>${p.length_m} m, ${p.minutes} min<br>${p.sun_m} m in the sun (${pct(p.sun_share)})`).addTo(map);
+  });
 
   map.on("click", "streets", ev => {
     const p = ev.features[0].properties;
