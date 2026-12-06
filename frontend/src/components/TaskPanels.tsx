@@ -8,10 +8,14 @@ import { SITE_GROUPS, groupOf, kindName, loadSites, setActiveSites, type Site, t
 import type { Tool } from "./MapView";
 import type { Selection } from "../lib/area";
 import { SEL_COLORS } from "../lib/area";
-import { Btn, Icon, MapKey, Note, Section, Segmented, Stat, selectCls } from "./ui";
+import { Btn, Icon, MapKey, Note, Section, Segmented, Stat, selectCls, type SwatchKind } from "./ui";
+import { REFUGE_COLOR, loadParks, setActiveParks, type Parks } from "../lib/parks";
 
 /** Surroundings at least this much hotter than the city median count as "hot" for a facility. */
 const HOT_C = 1;
+/** A shaded park within this distance is a 10-minute walk. */
+const WALK_M = 800;
+const fmtM = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
 
 // ------------------------------------------------------------------ Heatwave
 export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: string | null; onFlyTo: (lon: number, lat: number) => void }) {
@@ -20,7 +24,8 @@ export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: s
   const [district, setDistrict] = useState<string | null>(selected);
   const [focus, setFocus] = useState<string | null>(null);
   const [limit, setLimit] = useState(25);
-  useEffect(() => { loadSites().then(setSites); }, []);
+  const [parks, setParks] = useState<Parks | null>(null);
+  useEffect(() => { loadSites().then(setSites); loadParks().then(setParks); }, []);
   useEffect(() => { if (selected) setDistrict(selected); }, [selected]);
   useEffect(() => setLimit(25), [group, district]);
 
@@ -30,17 +35,23 @@ export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: s
     .sort((x, y) => (y.anomaly_c ?? 0) - (x.anomaly_c ?? 0)), [sites, group, district]);
   const hot = rows.filter((s) => (s.anomaly_c ?? 0) >= HOT_C);
   const bare = hot.filter((s) => (s.canopy ?? 0) < 0.1);
+  const farShade = hot.filter((s) => s.refuge && s.refuge.m > WALK_M);
+  const hasRefuge = rows.some((s) => s.refuge);
   const g = SITE_GROUPS.find((x) => x.id === group)!;
 
   useEffect(() => { setActiveSites(sites ? { sites: rows, focus } : null); }, [rows, focus, sites]);
   useEffect(() => () => setActiveSites(null), []);
+  // the shaded parks, and the one nearest the chosen site outlined
+  const focusPark = rows.find((s) => s.id === focus)?.refuge?.park ?? null;
+  useEffect(() => { setActiveParks(parks ? { parks, colorBy: "refuge", focus: focusPark } : null); }, [parks, focusPark]);
+  useEffect(() => () => setActiveParks(null), []);
 
   const exportCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
     const lines = [
-      `# Tashkent Heat Atlas: ${g.label.toLowerCase()}${district ? ` in ${district}` : ""}, hottest surroundings first. anomaly_c = land surface temperature of the 100 m surroundings minus the city median, mean of the summer scenes (Landsat, ~11:04); not indoor or air temperature.`,
-      "rank,osm_id,kind,name,district,lon,lat,anomaly_c,hot_share_of_scenes,canopy_share_100m",
-      ...rows.map((s, i) => [i + 1, s.id, s.kind, q(s.name ?? ""), s.district, s.lon.toFixed(5), s.lat.toFixed(5), (s.anomaly_c ?? 0).toFixed(2), (s.hot_freq ?? 0).toFixed(2), (s.canopy ?? 0).toFixed(3)].join(",")),
+      `# Centrum Heat: ${g.label.toLowerCase()}${district ? ` in ${district}` : ""}, hottest surroundings first. anomaly_c = land surface temperature of the 100 m surroundings minus the city median, mean of the summer scenes (Landsat, ~11:04); not indoor or air temperature.`,
+      "rank,osm_id,kind,name,district,lon,lat,anomaly_c,hot_share_of_scenes,canopy_share_100m,nearest_shaded_park,shaded_park_distance_m",
+      ...rows.map((s, i) => [i + 1, s.id, s.kind, q(s.name ?? ""), s.district, s.lon.toFixed(5), s.lat.toFixed(5), (s.anomaly_c ?? 0).toFixed(2), (s.hot_freq ?? 0).toFixed(2), (s.canopy ?? 0).toFixed(3), q(s.refuge?.name ?? (s.refuge ? "unnamed park" : "")), s.refuge?.m ?? ""].join(",")),
     ];
     downloadText(`heat_${group}_${(district ?? "tashkent").toLowerCase().replace(/[^a-z]+/g, "_")}.csv`, lines.join("\n"));
   };
@@ -64,6 +75,7 @@ export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: s
         ["ring", "Black ring with a name:", "the site chosen in the list below.", "#18181b"],
         ["line", "Thick black line:", "the chosen district.", "#18181b"],
         ["outline", "Thin black outlines:", "persistent hotspots, hot on most summer scenes (toggle under Layers).", "#18181b"],
+        ...(parks ? [["fill", "Blue patches:", "shaded parks, at least half the ground in shade at 13:00: the nearest cool place to bring children or patients. The chosen site's nearest one is outlined.", REFUGE_COLOR]] as [SwatchKind, string, string, string][] : []),
       ]} />
 
       <div className="space-y-2">
@@ -74,10 +86,11 @@ export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: s
         </select>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className={`grid gap-2 ${hasRefuge ? "grid-cols-2" : "grid-cols-3"}`}>
         <Stat label="Listed" value={fmt.int(rows.length)} sub={g.short} />
         <Stat label={`≥ ${HOT_C} °C hotter`} value={fmt.int(hot.length)} sub="than the city median" tone="hot" />
         <Stat label="Little shade" value={fmt.int(bare.length)} sub="of those, < 10% canopy" />
+        {hasRefuge && <Stat label="Far from shade" value={fmt.int(farShade.length)} sub={`of those, > ${WALK_M} m (10 min walk) to a shaded park`} tone="hot" />}
       </div>
 
       <Section title="Hottest surroundings first" aside="vs city median">
@@ -89,6 +102,7 @@ export function HeatwavePanel({ b, selected, onFlyTo }: { b: Bundle; selected: s
               <span className="min-w-0">
                 <span className="block truncate text-ink-900">{s.name ?? `Unnamed ${kindName(s.kind)}`}</span>
                 <span className="block truncate text-[11px] text-ink-500">{kindName(s.kind)} · {s.district} · canopy {fmt.pct(s.canopy ?? 0)}</span>
+                {s.refuge && <span className={`block truncate text-[11px] ${s.refuge.m > WALK_M ? "text-heat-700" : "text-ink-500"}`}>Shaded park {fmtM(s.refuge.m)}{s.refuge.name ? `: ${s.refuge.name}` : ""}</span>}
               </span>
               <span className={`text-right font-mono tabular-nums ${(s.anomaly_c ?? 0) >= HOT_C ? "text-heat-700" : "text-ink-700"}`}>{fmt.dc(s.anomaly_c)}</span>
             </button>

@@ -8,6 +8,7 @@ import { NDVI_SEQ, PERSIST_SEQ, PRIORITY_SEQ, TEMP_DIV, TEMP_SEQ, fmt, rampColor
 import { SEL_COLORS, type Selection } from "../lib/area";
 import { useActivePlan, type PlanHover } from "../lib/planner";
 import { useWebView, webLayerFor } from "../lib/webLayers";
+import { PARK_COLORS, REFUGE_COLOR, parkName, parkStatus, useActiveParks, type ParkProps } from "../lib/parks";
 import { kindName, useActiveSites } from "../lib/sites";
 
 export type Mode = "none" | "rgb" | "lst" | "anomaly" | "ndvi" | "persistence" | "priority" | "night" | "street";
@@ -127,7 +128,7 @@ const OFFLINE_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [{ 
 /** What is under the pointer: a facility dot beats a planned cell beats a grid cell. */
 type SiteHover = { name: string; kind: string; district: string; a: number; canopy: number; hot: number };
 type StreetHover = { street?: string; highway: string; anomaly_c: number; heat_class: string; shade_pct: number; canopy_pct: number; priority?: number };
-type HoverIn = { x: number; y: number } & ({ cell: CellProps } | { plan: PlanHover } | { site: SiteHover } | { street: StreetHover });
+type HoverIn = { x: number; y: number } & ({ cell: CellProps } | { plan: PlanHover } | { site: SiteHover } | { street: StreetHover } | { park: ParkProps });
 type Hover = (HoverIn & { date: string; median?: number }) | null;
 type Draft = { kind: "rect" | "poly"; pts: [number, number][]; cursor: [number, number] | null } | null;
 
@@ -263,6 +264,25 @@ const tipCls = "pointer-events-none absolute z-20 w-60 rounded-lg bg-ink-900/95 
 const Row = ({ k, v }: { k: string; v: string }) => <><span className="text-white/60">{k}</span><span className="text-right font-mono">{v}</span></>;
 
 function Tooltip({ h }: { h: NonNullable<Hover> }) {
+  if ("park" in h) {
+    const q = h.park, st = parkStatus(q);
+    return (
+      <div className={tipCls} style={{ left: h.x + 14, top: h.y + 14 }}>
+        <div className="text-[11px] uppercase tracking-wide text-white/60">{q.kind === "woodland" ? "Wood or tree belt" : q.kind === "cemetery" ? "Cemetery" : "Park or garden"} · {q.district}</div>
+        <div className="mt-1 text-[13px] font-semibold leading-snug">{parkName(q)}</div>
+        <div className="mt-1 text-[12px]" style={{ color: st === "cools" ? "#86efac" : st === "warm" ? "#c4b5fd" : "#d4d4d8" }}>
+          {st === "cools" ? `Cools the streets around it by ${(q.cooling_c ?? 0).toFixed(1)} °C, reaching ~${Math.round(q.reach_m ?? 0)} m` : st === "warm" ? "Not cooler than the streets around it" : "Too narrow for the satellite to measure"}
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 tabular-nums">
+          <Row k="Area" v={`${q.area_ha} ha`} />
+          <Row k="Tree canopy" v={`${Math.round(q.canopy * 100)}%`} />
+          <Row k="Shade at 13:00" v={`${Math.round(q.shade13 * 100)}%`} />
+          <Row k="Residents within 300 m" v={fmt.int(Math.round(q.residents_300m / 100) * 100)} />
+        </div>
+        <div className="mt-2 text-[11px] leading-snug text-white/70">{q.action.charAt(0).toUpperCase() + q.action.slice(1)}.</div>
+      </div>
+    );
+  }
   if ("street" in h) {
     const s = h.street;
     return (
@@ -521,6 +541,9 @@ function PaneInner(p: PaneProps) {
   // Heatwave task: the listed facilities hotter than the city; Plant task: every facility inside a planned cell.
   // Coloured by how much hotter their surroundings are.
   const act = useActiveSites();
+  // Parks task: every park coloured by its card; Heatwave task: the shaded refuges
+  const ap = useActiveParks();
+  const parksOn = !!ap;
   const siteGeo = useMemo(() => ({
     type: "FeatureCollection" as const,
     features: (act?.sites ?? []).map((x) => ({ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [x.lon, x.lat] },
@@ -581,6 +604,8 @@ function PaneInner(p: PaneProps) {
   const onMove = (e: MapLayerMouseEvent) => {
     p.draw.move(e);
     if (drawing) { setHoverId(null); p.onHover(null); return; }
+    const pk = e.features?.find((x) => x.layer.id === "park-fill");
+    if (pk && !e.features?.some((x) => x.layer.id === "site-dot")) { setHoverId(null); p.onHover({ park: pk.properties as ParkProps, x: e.point.x, y: e.point.y }); return; }
     const st = e.features?.find((x) => x.layer.id === "street-line");
     if (st) { setHoverId(null); p.onHover({ street: st.properties as StreetHover, x: e.point.x, y: e.point.y }); return; }
     const site = e.features?.find((x) => x.layer.id === "site-dot");
@@ -609,7 +634,7 @@ function PaneInner(p: PaneProps) {
       onStyleData={onStyleData}
       onLoad={onStyleData}
       onError={(e) => { if (!ready && !offline && typeof style === "string" && /style|fetch|Failed/i.test(String(e.error?.message))) setStyle(OFFLINE_STYLE); }}
-      interactiveLayerIds={ready ? ["hotspot-hit", "grid-hit", ...(plan ? ["plan-hit"] : []), ...(act ? ["site-dot"] : []), ...(streetMode && tiles && !offline ? ["street-line"] : [])] : []}
+      interactiveLayerIds={ready ? ["hotspot-hit", "grid-hit", ...(plan ? ["plan-hit"] : []), ...(act ? ["site-dot"] : []), ...(parksOn ? ["park-fill"] : []), ...(streetMode && tiles && !offline ? ["street-line"] : [])] : []}
       onMouseMove={onMove}
       onMouseDown={p.draw.down}
       onMouseUp={p.draw.up}
@@ -733,6 +758,17 @@ function PaneInner(p: PaneProps) {
             <Source id="district-labels" type="geojson" data={p.labels}>
               <Layer id="district-label" type="symbol" layout={{ visibility: vis.districts ? "visible" : "none", "text-field": ["upcase", ["get", "name"]], "text-font": ["Noto Sans Bold"], "text-size": 10.5, "text-letter-spacing": 0.12 }}
                      paint={{ "text-color": ink, "text-halo-color": halo, "text-halo-width": 1.6 }} />
+            </Source>
+          )}
+          {ap && (
+            <Source id="parks" type="geojson" data={ap.parks}>
+              <Layer id="park-fill" type="fill" filter={ap.colorBy === "refuge" ? ["==", ["get", "refuge"], "shaded refuge"] : ["has", "id"]}
+                     paint={{ "fill-color": (ap.colorBy === "refuge" ? REFUGE_COLOR
+                              : ["case", ["!", ["get", "resolved"]], PARK_COLORS.unknown, ["get", "cools"], PARK_COLORS.cools, PARK_COLORS.warm]) as never,
+                              "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.92, 15, 0.8] as never }} />
+              <Layer id="park-line" type="line" filter={ap.colorBy === "refuge" ? ["==", ["get", "refuge"], "shaded refuge"] : ["has", "id"]}
+                     paint={{ "line-color": dark ? "#000" : "#fff", "line-width": 1.2, "line-opacity": 0.95 }} />
+              <Layer id="park-focus" type="line" filter={["==", ["get", "id"], ap.focus ?? ""]} paint={{ "line-color": ink, "line-width": 2.6 }} />
             </Source>
           )}
           <Source id="sites" type="geojson" data={siteGeo}>

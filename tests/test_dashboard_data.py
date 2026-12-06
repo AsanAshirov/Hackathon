@@ -165,3 +165,26 @@ def test_planner_overlays_exist(grid):
     assert all("water_m" in c for c in grid)
     sites = [f["properties"] for f in load(DATA / "sites.geojson")["features"]]
     assert sum(1 for s in sites if s["cell90"]) == len(sites)
+
+
+@pytest.mark.skipif(not (ML / "vectors" / "park_cards.geojson").exists(), reason="ML research step 20 has not run")
+def test_research_additions_reach_the_dashboard():
+    parks = [f["properties"] for f in load(DATA / "parks.geojson")["features"]]
+    ml = [f["properties"] for f in load(ML / "vectors" / "park_cards.geojson")["features"]]
+    assert len(parks) == len(ml)
+    assert sum(p["cools"] for p in parks) == sum(bool(p["cools"]) for p in ml)
+    assert all(not p["cools"] or p["resolved"] for p in parks)  # a park too narrow to measure is never said to cool
+    ids = {p["id"] for p in parks}
+    sites = [f["properties"] for f in load(DATA / "sites.geojson")["features"]]
+    with_refuge = [s for s in sites if "refuge" in s]
+    assert len(with_refuge) == len(table("sensitive_sites_nearest_refuge.csv"))
+    assert all(s["refuge"]["park"] in ids for s in with_refuge if s["refuge"]["park"])
+    by_id = {p["id"]: p for p in parks}
+    assert all(by_id[s["refuge"]["park"]]["refuge"] == "shaded refuge" for s in with_refuge if s["refuge"]["park"])
+    hs = [f["properties"] for f in load(DATA / "hotspots.geojson")["features"]]
+    assert all("levers" in h for h in hs)
+    meta = load(DATA / "meta.json")["research"]
+    city = next(r for r in table("green_norm_by_district.csv") if r["district"] == "Olmazor")
+    olm = next(f["properties"] for f in load(DATA / "districts.geojson")["features"] if f["properties"]["name"] == "Olmazor")
+    assert olm["green"]["green_m2"] == pytest.approx(float(city["public_green_m2_per_resident"]), abs=0.01)
+    assert meta["metal_roofs"]["scenario_km2"][0] > meta["metal_roofs"]["published_km2"]

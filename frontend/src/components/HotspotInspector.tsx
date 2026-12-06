@@ -88,6 +88,8 @@ export default function HotspotInspector({ b, rows, id, onGo, onClose, onCompare
           {h.action_text ? ` Suggested measure: ${h.action_text}.` : ""}
         </Note>
 
+        {h.levers && <Levers h={h} />}
+
         <div className="grid grid-cols-2 gap-2">
           <button onClick={() => onGo(h)} className="rounded-lg px-3 py-2 text-[12px] font-medium text-ink-800 ring-1 ring-ink-200 hover:bg-ink-100">Zoom to zone</button>
           <button onClick={() => onCompare(h)} className="rounded-lg px-3 py-2 text-[12px] font-medium text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-50">+ Add to compare</button>
@@ -98,5 +100,35 @@ export default function HotspotInspector({ b, rows, id, onGo, onClose, onCompare
         </div>
       </div>
     </aside>
+  );
+}
+
+/** Which fix would cool this zone most: +10 points of tree canopy, every roof coated, paving brightened (ML step 16). */
+function Levers({ h }: { h: RankedHotspot }) {
+  const l = h.levers!;
+  const items: [string, string, number | null][] = [["trees", "Trees, +10 pts canopy", l.trees_c], ["cool roofs", "Cool roofs, all coated", l.roofs_c], ["cool paving", "Cool paving", l.paving_c]];
+  const max = Math.max(0.1, ...items.map(([, , v]) => Math.abs(v ?? 0)));
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between">
+        <div className="text-[12px] font-semibold text-ink-900">What would cool it most</div>
+        <div className="text-[11px] text-ink-500">modelled surface cooling</div>
+      </div>
+      <div className="space-y-1.5">
+        {items.map(([k, label, v]) => (
+          <div key={k} className="grid grid-cols-[136px_1fr_52px] items-center gap-2 text-[12px]">
+            <span className={l.first === k ? "font-semibold text-ink-900" : "text-ink-700"}>{label}</span>
+            <span className="h-2 rounded-sm bg-ink-100"><span className="block h-2 rounded-sm" style={{ width: `${(Math.abs(v ?? 0) / max) * 100}%`, background: l.first === k ? "#0e7490" : "#a1a1aa" }} /></span>
+            <span className="text-right font-mono tabular-nums text-ink-900">{v == null ? "–" : `${v.toFixed(1)}°`}</span>
+          </div>
+        ))}
+      </div>
+      <Note>
+        {l.first === "trees" || l.first === "cool roofs" || l.first === "cool paving" ? <>First lever here: <b className="font-semibold">{l.first}</b>. </>
+          : l.first.includes("airfield") ? <>Mostly airfield: no roof or planting target; heat safety for staff. </>
+          : l.first.includes("construction") ? <>Mostly a construction site: set shade-tree and roof rules for what is being built. </> : <>{l.first}. </>}
+        Roofs are {fmt.pct(l.roof_share ?? 0)} of the zone. Late-morning surface temperature of the whole zone; cool roofs and paving from an energy balance (roofs to albedo 0.6, paving to 0.3), trees from the model's canopy scenario. Roof coatings need no water; trees need irrigation and planting room.
+      </Note>
+    </div>
   );
 }

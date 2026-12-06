@@ -27,7 +27,7 @@ FONTS = ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"]
 # Latin, Latin extended (incl. the Uzbek oʻ / gʻ letters), Greek, Cyrillic and its supplement, Latin extended additional,
 # punctuation, letter-like symbols (№), arrows and maths, Latin extended C/D, presentation forms
 RANGES = [0, 256, 512, 768, 1024, 1280, 7680, 7936, 8192, 8448, 8704, 11264, 42752, 64256, 65024, 65280]
-UA = {"User-Agent": "tashkent-heat-atlas/0.1 (hackathon dashboard; offline basemap)"}
+UA = {"User-Agent": "centrum-heat/0.1 (hackathon dashboard; offline basemap)"}
 
 
 def get(url: str) -> bytes:

@@ -47,6 +47,14 @@ export default function DistrictDrawer({ b, name, onClose, onCompare }: { b: Bun
           <Stat label="Hotspot area" value={fmt.km2(d.hotspot_area_km2)} sub={`${fmt.pct(d.hotspot_share)} of district`} />
           <Stat label="Mean NDVI" value={d.ndvi_mean.toFixed(2)} sub={`priority avg ${d.priority_mean.toFixed(0)}/100`} />
         </div>
+        {d.green?.green_m2 != null && b.meta.research?.green_norm && (
+          <div className="grid grid-cols-2 gap-2">
+            <Stat label="Public green" value={`${d.green.green_m2.toFixed(1)} m²`} sub={`per resident; norm ${b.meta.research.green_norm.m2[0]}–${b.meta.research.green_norm.m2[1]} m²${d.green.gap_ha ? `, ${fmt.int(Math.round(d.green.gap_ha))} ha short` : ""}`} tone={d.green.green_m2 < b.meta.research.green_norm.m2[0] ? "hot" : undefined} />
+            <Stat label="Shade in 10 min" value={fmt.pct(d.green.walk_refuge ?? 0)} sub={`of residents; ${fmt.pct(d.green.near_cooling_park ?? 0)} within 300 m of a park that cools`} />
+            {d.green.under5 != null && <Stat label="Most at risk" value={fmt.pct((d.green.under5 ?? 0) + (d.green.over65 ?? 0))} sub={`children under 5 (${fmt.pct(d.green.under5 ?? 0, 1)}) and people 65+ (${fmt.pct(d.green.over65 ?? 0, 1)})`} />}
+            <Stat label="3-30-300" value={fmt.pct(d.green.rule_all ?? 0, 1)} sub="of residents meet all three: 3 trees in view, 30% canopy, park within 300 m" />
+          </div>
+        )}
 
         <div>
           <div className="mb-1 flex items-baseline justify-between text-[12px]"><span className="font-semibold text-ink-900">Median LST by date</span><span className="text-ink-500">grey = city median</span></div>

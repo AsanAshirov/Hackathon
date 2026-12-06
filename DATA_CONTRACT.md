@@ -169,3 +169,13 @@ The backend mounts `ml/outputs/web` at `/ml-web`; `build_dashboard_data.py` reco
 - `meta.street_level`: wording, limitations, building count, `height_source_share`, `streets_km`, `hot_and_unshaded_km`.
 - `meta.night_overpass`: local time of the MODIS night overpass.
 - `grid.geojson` cells carry `night_anomaly` (°C vs city median, MODIS ~03:00, 1 km pixel; shown on hover, not used in the priority).
+
+## Research additions (ML steps 15-21)
+
+Written only when the research steps have run; the dashboard hides what is missing.
+
+- `parks.geojson`: one polygon per green space of at least 0.5 ha (step 20 park cooling cards), simplified to ~4 m. `id` (`p001`...), `name` (null if unnamed), `kind` (park / woodland / cemetery), `district`, `card`, `action` (advice as the ML step wrote it), `area_ha`, `canopy` and `shade13` (0-1, tree canopy and ground in shade at 13:00), `refuge` (`shaded refuge` / `part shade` / `open: hot for people at midday` / `not a public refuge (cemetery)`), `resolved` (wide enough for the 100 m thermal pixel), `cools` (significantly cooler than the streets within 300 m; only when resolved), `contrast_c`, `cooling_c`, `reach_m`, `falling` (greenness falling since 2013), `residents_300m`, `lon`/`lat` (a point inside).
+- `sites.geojson`: `refuge: {park, name, m}`, the nearest shaded park and the distance in metres.
+- `hotspots.geojson`: `levers: {trees_c, roofs_c, paving_c, roof_share, first}`, modelled surface cooling of +10 points of canopy, every roof coated and paving brightened (step 16), and the largest of them (`first`, or `none (airfield)` / `planting rules for the construction site`).
+- `districts.geojson`: `green: {green_m2, green_broad_m2, gap_ha, near_green, near_cooling_park, walk_refuge, rule3, rule30, rule300, rule_all, under5, over65}` (steps 17, 20, 21; shares 0-1).
+- `meta.research`: `parks` (city summary, share cooling by canopy band), `green_norm` (17-19 m² per resident, its source and the note to verify it on lex.uz, city values), `metal_roofs` (hotspot area corrected for large metal roofs), `cool_surfaces` (city and hotspot results per lever), `benchmarks` (our numbers against published Tashkent studies), `utfvi`.

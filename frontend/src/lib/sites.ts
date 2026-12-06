@@ -6,6 +6,8 @@ import { useSyncExternalStore } from "react";
 export type Site = {
   id: string; kind: string; name: string | null; district: string; cell: string | null; cell90?: string | null;
   anomaly_c: number | null; hot_freq: number | null; canopy: number | null; rank_in_kind: number; lon: number; lat: number;
+  /** nearest shaded park (at least half its ground in shade at 13:00), research step 20 */
+  refuge?: { park: string | null; name: string | null; m: number };
 };
 
 export const SITE_GROUPS = [

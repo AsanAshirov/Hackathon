@@ -29,7 +29,7 @@ def main() -> None:
     els, errors = None, []
     for url in OVERPASS:  # the public servers are often busy: try the next one
         req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": query}).encode(),
-                                     headers={"User-Agent": "tashkent-heat-atlas/0.1 (hackathon dashboard)"})
+                                     headers={"User-Agent": "centrum-heat/0.1 (hackathon dashboard)"})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 els = json.load(r)["elements"]

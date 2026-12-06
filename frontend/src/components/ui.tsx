@@ -151,6 +151,7 @@ const svg = (d: ReactNode, size = 18) => <svg width={size} height={size} viewBox
 export const Icon = {
   overview: svg(<><circle cx="9" cy="9" r="6.5" /><path d="M2.5 9h13M9 2.5c2 2 2.8 4.2 2.8 6.5S11 13.5 9 15.5M9 2.5C7 4.5 6.2 6.7 6.2 9S7 13.5 9 15.5" /></>),
   tree: svg(<><circle cx="9" cy="6" r="3.4" /><circle cx="5.6" cy="9.4" r="2.8" /><circle cx="12.4" cy="9.4" r="2.8" /><path d="M9 10.5V16M6 16h6" /></>),
+  park: svg(<><circle cx="6" cy="6.5" r="3" /><path d="M6 9.5V15" /><circle cx="12.5" cy="8" r="2.4" /><path d="M12.5 10.4V15M2.5 15h13" /></>),
   heat: svg(<><path d="M7.5 10.6V3.8a1.5 1.5 0 0 1 3 0v6.8a3.2 3.2 0 1 1-3 0z" /><path d="M9 12.2V7" /><path d="M13.2 4.5h2M13.2 7h1.4" /></>),
   plot: svg(<><path d="M3.5 5.5 9 2.8l5.5 3.4-1.6 8.4-8.2-1.2z" strokeDasharray="2.2 1.6" /><circle cx="3.5" cy="5.5" r="1.1" fill="currentColor" /><circle cx="14.5" cy="6.2" r="1.1" fill="currentColor" /><circle cx="12.9" cy="14.6" r="1.1" fill="currentColor" /></>),
   districts: svg(<><path d="M2.8 4.2 7 2.8l4.2 1.6 4-1.2v10.6l-4 1.4-4.2-1.6-4.2 1.4z" /><path d="M7 2.8v10.8M11.2 4.4v10.8" /></>),
@@ -166,7 +167,7 @@ export const Icon = {
 };
 
 // ------------------------------------------------------------------ map key of a task panel
-type SwatchKind = "outline" | "fill" | "dot" | "ring" | "pixels" | "line";
+export type SwatchKind = "outline" | "fill" | "dot" | "ring" | "pixels" | "line";
 export function Swatch({ kind, color = "#18181b" }: { kind: SwatchKind; color?: string }) {
   if (kind === "dot") return <span className="inline-block size-2.5 shrink-0 rounded-full ring-2 ring-white" style={{ background: color }} />;
   if (kind === "ring") return <span className="inline-block size-3 shrink-0 rounded-full border-2" style={{ borderColor: color }} />;

@@ -436,7 +436,7 @@ def main() -> None:
     cb = shape(city_feats[0]["geometry"]).bounds
     years = sorted({d[:4] for d in build})
     meta = {
-        "synthetic": False, "title": "Tashkent Urban Heat - Land Surface Temperature", "city": "Tashkent", "crs": "EPSG:4326",
+        "synthetic": False, "title": "Centrum Heat - Tashkent land surface temperature", "city": "Tashkent", "crs": "EPSG:4326",
         "bounds": [round(v, 6) for v in cb], "raster_bounds": [[round(x, 6), round(y, 6)] for x, y in raster_bounds],
         "raster_shape": [H, W], "raster_crs": "EPSG:3857", "pixel_m": 30, "grid_cell_m": prio["cell_size_m"],
         "lst_domain_c": list(LST_DOMAIN), "colormap": "ipcc_temp_seq", "overpass_local_time": "~11:04 (UTC+5)",
@@ -591,6 +591,92 @@ def main() -> None:
         meta["night_overpass"] = next((f"{o['local_time']} (UTC+5)" for o in dn["overpasses"] if o["overpass"] == "aqua_night"), None)
     print(f"  planner: {len(ww)} waterways, {grid90['n']} cells of 90 m, plantable ground {plantable.sum() * px_m ** 2 / 1e6:.1f} km2")
 
+    # ------------------------------------------------------------------ research additions (ML steps 15-21)
+    # Optional: present when the research steps have run. Park cooling cards and shaded refuges (s20), green space
+    # per resident against the national norm (s21), the first cooling lever per hotspot (s16), vulnerable residents
+    # and the 3-30-300 rule (s17), the metal-roof check of the hotspot area (s15), benchmarks (s19).
+    T = args.ml / "tables"
+    def rows(name):
+        f = T / name
+        return list(csv.DictReader(f.open(encoding="utf-8"))) if f.exists() else []
+    def jload(name):
+        f = T / name
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    fl = lambda v, nd=2: None if v in (None, "", "nan") else num(float(v), nd)  # noqa: E731
+    research = {}
+    parks = []
+    pc_path = args.ml / "vectors" / "park_cards.geojson"
+    if pc_path.exists():
+        for f in json.loads(pc_path.read_text(encoding="utf-8"))["features"]:
+            q = f["properties"]
+            g = shape(f["geometry"]).simplify(0.00004, preserve_topology=True)
+            c = g.representative_point()
+            parks.append({"type": "Feature", "geometry": json.loads(json.dumps(g.__geo_interface__, default=list)), "properties": {
+                "id": f"p{int(q['park_id']):03d}", "name": q["name"] if q["name"] and q["name"] != "(unnamed)" else None,
+                "kind": q["kind"], "district": q["district"], "card": q["card"], "action": q["action"],
+                "area_ha": num(q["area_ha"], 1), "canopy": num(q["canopy_share"], 2), "shade13": num(q["shade_13_share"], 2),
+                "refuge": q["refuge_class"], "resolved": bool(q["resolved"]), "cools": bool(q["cools"]),
+                "contrast_c": num(q["contrast_c"]), "cooling_c": num(q["cooling_intensity_c"]), "reach_m": num(q["cooling_distance_m"], 0),
+                "falling": bool(q["greenness_falling"]), "residents_300m": num(q["residents_300m"], 0),
+                "lon": round(c.x, 5), "lat": round(c.y, 5),
+            }})
+        ps = jload("park_cards_summary.json") or {}
+        research["parks"] = {"n": ps["units"]["n"], "area_ha": num(ps["units"]["area_ha"], 0), "resolved": ps["resolved"]["n"],
+                             "cool": ps["cooling"]["n_cool"], "median_cooling_c": num(ps["cooling"]["median_intensity_c"], 1),
+                             "median_reach_m": num(ps["cooling"]["median_distance_m"], 0), "refuge_classes": ps["refuges"]["classes"],
+                             "sites_within_800m": num(ps["refuges"]["sites_within_800m_of_shaded_park"], 3),
+                             "median_site_distance_m": ps["refuges"]["median_site_distance_m"],
+                             "by_canopy": [{"band": r["canopy_class"], "parks": int(r["parks"]), "share_cool": fl(r["share_that_cool"], 3),
+                                            "median_contrast_c": fl(r["median_contrast_c"], 2)} for r in rows("park_cards_by_canopy.csv")]}
+    refuge = {r["feature_id"]: r for r in rows("sensitive_sites_nearest_refuge.csv")}
+    levers = {int(r["patch"]): r for r in rows("hotspot_levers.csv")}
+    for h in hotspots:
+        lv = levers.get(int(h["properties"]["id"][1:]))
+        if lv:
+            h["properties"]["levers"] = {"trees_c": fl(lv["trees_10pp_c"]), "roofs_c": fl(lv["cool_roofs_c"]), "paving_c": fl(lv["cool_paving_c"]),
+                                         "roof_share": fl(lv["roof_share"], 3), "first": lv["first_lever"]}
+    by_d = {}
+    for name, cols in (("green_norm_by_district.csv", {"public_green_m2_per_resident": "green_m2", "public_green_broad_m2_per_resident": "green_broad_m2", "gap_to_17_ha": "gap_ha"}),
+                       ("park_cards_access_by_district.csv", {"share_300m_any_green_1ha": "near_green", "share_300m_cooling_park": "near_cooling_park", "share_800m_shaded_refuge": "walk_refuge"}),
+                       ("rule_3_30_300_by_district.csv", {"share_3_trees": "rule3", "share_30_canopy": "rule30", "share_300_park": "rule300", "share_all_three": "rule_all"}),
+                       ("vulnerability_by_district.csv", {"share_under5": "under5", "share_65plus": "over65"})):
+        for r in rows(name):
+            by_d.setdefault(r["district"], {}).update({k: fl(r[c], 3) for c, k in cols.items()})
+    for d in districts:
+        if d["properties"]["name"] in by_d:
+            d["properties"]["green"] = by_d[d["properties"]["name"]]
+    gn = jload("green_norm_summary.json")
+    if gn:
+        research["green_norm"] = {"m2": gn["norm"]["m2_per_resident"], "floor_m2": gn["norm"]["floor_with_max_allowance"], "code": gn["norm"]["code"],
+                                  "source": gn["norm"]["source"], "verify": gn["norm"]["verify"], "city": {k: num(v, 2) for k, v in gn["city"].items()},
+                                  "city_access": by_d.get("city", {})}
+    em = jload("emissivity_summary.json")
+    if em:
+        large = [x for x in em["scenarios"] if x["roofs"].startswith("large")]
+        research["metal_roofs"] = {"published_km2": num(large[0]["hotspot_area_published_km2"], 1),
+                                   "scenario_km2": [num(min(x["hotspot_area_scenario_km2"] for x in large), 1), num(max(x["hotspot_area_scenario_km2"] for x in large), 1)],
+                                   "kept": [num(min(x["share_of_published_kept"] for x in large), 2), num(max(x["share_of_published_kept"] for x in large), 2)],
+                                   "district_rank_rho": num(min(x["district_rank_spearman"] for x in large), 2)}
+    cs = rows("cool_surfaces.csv")
+    if cs:
+        research["cool_surfaces"] = [{"scope": r["scope"], "lever": r["lever"], "treated_ha": fl(r["treated_ha"], 0), "treated_pct": fl(r["treated_pp_of_area"], 1),
+                                      "energy_c": fl(r["delta_lst_energy_balance_c"]), "model_c": fl(r["delta_lst_model_c"])} for r in cs]
+    bm = jload("benchmarks_summary.json")
+    if bm:
+        u = {c["utfvi_class"]: c for c in bm["utfvi"]["classes"]}
+        research["benchmarks"] = [
+            {"what": "Yunusobod mean LST, July scenes", "ours": num(bm["bulgakova_2026"]["our_mean_lst_c"], 2), "published": bm["bulgakova_2026"]["published"]["mean_lst_2017_2025_c"],
+             "unit": "°C", "source": "Bulgakova et al. 2026, Hydrometeorology and Environmental Monitoring No. 2"},
+            {"what": "Urban minus vegetated surface, summer 2025", "ours": num(bm["muslimbekov_2026"]["suhi_c"], 2), "published": bm["muslimbekov_2026"]["published"]["suhi_c"],
+             "unit": "°C", "source": "Muslimbekov et al. 2026, BIO Web of Conferences"},
+        ]
+        research["utfvi"] = {"strongest_share": num(u["strongest"]["share"], 3), "strongest_in_hotspots": num(u["strongest"]["share_in_persistent_hotspots"], 3),
+                             "stronger_in_hotspots": num(u["stronger"]["share_in_persistent_hotspots"], 3)}
+    if research:
+        meta["research"] = research
+    if parks:
+        print(f"  research: {len(parks)} park cards, {len(refuge)} sites with a refuge, {len(levers)} hotspot levers, {len(by_d)} district rows")
+
     # ------------------------------------------------------------------ write
     def dump(name: str, obj, **kw) -> None:
         (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False, **kw), encoding="utf-8")
@@ -604,6 +690,8 @@ def main() -> None:
     dump("whatif.json", whatif, indent=1)
     dump("validation.json", validation, indent=1)
     dump("grid90.json", grid90, separators=(",", ":"))
+    if parks:
+        dump("parks.geojson", fc(parks), separators=(",", ":"))
 
     # ------------------------------------------------------------------ sensitive sites (planner, map)
     # schools, kindergartens, hospitals, clinics, playgrounds, care homes; each tagged with its 300 m cell
@@ -623,6 +711,9 @@ def main() -> None:
             "cell90": (lambda x, y: f"n{int((top_m - y) // (3 * px_m)):03d}_{int((x - left_m) // (3 * px_m)):03d}")(*[v[0] for v in transform("EPSG:4326", O.crs, [lon], [lat])]),
             "anomaly_c": num(p["anomaly_100m_c"]), "hot_freq": num(p["hot_frequency_100m"]),
             "canopy": num(p["canopy_share_100m"], 3), "rank_in_kind": p["rank_in_kind"],
+            **({"refuge": {"park": (lambda r: f"p{int(r['nearest_shaded_park_id']):03d}" if r["nearest_shaded_park_id"] else None)(refuge[p["feature_id"]]),
+                           "name": None if refuge[p["feature_id"]]["nearest_shaded_park"] in ("", "(unnamed)") else refuge[p["feature_id"]]["nearest_shaded_park"],
+                           "m": num(float(refuge[p["feature_id"]]["distance_m"]), 0)}} if p["feature_id"] in refuge else {}),
         }})
     dump("sites.geojson", fc(sites), separators=(",", ":"))
 

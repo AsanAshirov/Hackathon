@@ -1,6 +1,6 @@
 {
  "synthetic": false,
- "title": "Tashkent Urban Heat - Land Surface Temperature",
+ "title": "Centrum Heat - Tashkent land surface temperature",
  "city": "Tashkent",
  "crs": "EPSG:4326",
  "bounds": [
@@ -507,5 +507,566 @@
   "streets_km": 7670.0,
   "hot_and_unshaded_km": 348.0
  },
- "night_overpass": "03:00 (UTC+5)"
+ "night_overpass": "03:00 (UTC+5)",
+ "research": {
+  "parks": {
+   "n": 427,
+   "area_ha": 1479.0,
+   "resolved": 128,
+   "cool": 81,
+   "median_cooling_c": 3.8,
+   "median_reach_m": 243.0,
+   "refuge_classes": {
+    "shaded refuge": 235,
+    "open: hot for people at midday": 62,
+    "part shade": 58
+   },
+   "sites_within_800m": 0.653,
+   "median_site_distance_m": 545.0,
+   "by_canopy": [
+    {
+     "band": "< 30 %",
+     "parks": 59,
+     "share_cool": 0.288,
+     "median_contrast_c": -0.52
+    },
+    {
+     "band": "30-50 %",
+     "parks": 19,
+     "share_cool": 0.737,
+     "median_contrast_c": 1.72
+    },
+    {
+     "band": "50-75 %",
+     "parks": 32,
+     "share_cool": 1.0,
+     "median_contrast_c": 3.15
+    },
+    {
+     "band": ">= 75 %",
+     "parks": 18,
+     "share_cool": 1.0,
+     "median_contrast_c": 3.0
+    }
+   ]
+  },
+  "green_norm": {
+   "m2": [
+    17.0,
+    19.0
+   ],
+   "floor_m2": 10.2,
+   "code": "ShNQ 2.07.01-03*, article 82 (general-use green space, extra-large and large cities on plains and foothills); allowance of up to 30-40 % where housing has private plots",
+   "source": "as quoted by Fayzullaev 2024 (MSc thesis, Akdeniz University, table 2.5)",
+   "verify": "check against the official text on lex.uz before presenting it as the legal norm",
+   "city": {
+    "population": 3112748.06,
+    "public_green_ha": 1279.36,
+    "public_green_m2_per_resident": 4.11,
+    "public_green_broad_m2_per_resident": 8.37,
+    "active_green_m2_per_resident": 3.45,
+    "green_cover_ndvi_m2_per_resident": 26.49,
+    "public_green_m2_per_resident_at_4m": 3.2,
+    "gap_to_17_ha": 4012.31,
+    "gap_to_17_ha_broad": 2966.49,
+    "walk_share_below_17": 0.96,
+    "walk_share_below_10_2": 0.93
+   },
+   "city_access": {
+    "green_m2": 4.11,
+    "green_broad_m2": 8.375,
+    "gap_ha": 4012.314,
+    "near_green": 0.31,
+    "near_cooling_park": 0.108,
+    "walk_refuge": 0.504,
+    "rule3": 0.926,
+    "rule30": 0.152,
+    "rule300": 0.31,
+    "rule_all": 0.068
+   }
+  },
+  "metal_roofs": {
+   "published_km2": 22.1,
+   "scenario_km2": [
+    27.0,
+    30.2
+   ],
+   "kept": [
+    0.79,
+    0.84
+   ],
+   "district_rank_rho": 0.98
+  },
+  "cool_surfaces": [
+   {
+    "scope": "city",
+    "lever": "cool roofs",
+    "treated_ha": 8311.0,
+    "treated_pct": 19.0,
+    "energy_c": -3.24,
+    "model_c": -2.17
+   },
+   {
+    "scope": "city",
+    "lever": "cool paving",
+    "treated_ha": 3391.0,
+    "treated_pct": 7.7,
+    "energy_c": -0.45,
+    "model_c": -0.45
+   },
+   {
+    "scope": "city",
+    "lever": "cool roofs + paving",
+    "treated_ha": 11702.0,
+    "treated_pct": 26.7,
+    "energy_c": -3.69,
+    "model_c": -2.24
+   },
+   {
+    "scope": "city",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 4237.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.22
+   },
+   {
+    "scope": "persistent hotspots",
+    "lever": "cool roofs",
+    "treated_ha": 469.0,
+    "treated_pct": 21.2,
+    "energy_c": -3.66,
+    "model_c": -2.31
+   },
+   {
+    "scope": "persistent hotspots",
+    "lever": "cool paving",
+    "treated_ha": 129.0,
+    "treated_pct": 5.8,
+    "energy_c": -0.31,
+    "model_c": -0.42
+   },
+   {
+    "scope": "persistent hotspots",
+    "lever": "cool roofs + paving",
+    "treated_ha": 598.0,
+    "treated_pct": 27.0,
+    "energy_c": -3.97,
+    "model_c": -2.4
+   },
+   {
+    "scope": "persistent hotspots",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 205.0,
+    "treated_pct": 9.3,
+    "energy_c": null,
+    "model_c": -1.81
+   },
+   {
+    "scope": "Bektemir",
+    "lever": "cool roofs",
+    "treated_ha": 530.0,
+    "treated_pct": 14.9,
+    "energy_c": -2.41,
+    "model_c": -1.18
+   },
+   {
+    "scope": "Bektemir",
+    "lever": "cool paving",
+    "treated_ha": 230.0,
+    "treated_pct": 6.5,
+    "energy_c": -0.33,
+    "model_c": -0.15
+   },
+   {
+    "scope": "Bektemir",
+    "lever": "cool roofs + paving",
+    "treated_ha": 760.0,
+    "treated_pct": 21.3,
+    "energy_c": -2.74,
+    "model_c": -1.21
+   },
+   {
+    "scope": "Bektemir",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 350.0,
+    "treated_pct": 9.8,
+    "energy_c": null,
+    "model_c": -0.86
+   },
+   {
+    "scope": "Chilonzor",
+    "lever": "cool roofs",
+    "treated_ha": 580.0,
+    "treated_pct": 19.1,
+    "energy_c": -3.19,
+    "model_c": -2.36
+   },
+   {
+    "scope": "Chilonzor",
+    "lever": "cool paving",
+    "treated_ha": 259.0,
+    "treated_pct": 8.5,
+    "energy_c": -0.54,
+    "model_c": -0.67
+   },
+   {
+    "scope": "Chilonzor",
+    "lever": "cool roofs + paving",
+    "treated_ha": 839.0,
+    "treated_pct": 27.6,
+    "energy_c": -3.73,
+    "model_c": -2.47
+   },
+   {
+    "scope": "Chilonzor",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 283.0,
+    "treated_pct": 9.3,
+    "energy_c": null,
+    "model_c": -1.25
+   },
+   {
+    "scope": "Mirobod",
+    "lever": "cool roofs",
+    "treated_ha": 384.0,
+    "treated_pct": 22.9,
+    "energy_c": -3.95,
+    "model_c": -3.1
+   },
+   {
+    "scope": "Mirobod",
+    "lever": "cool paving",
+    "treated_ha": 175.0,
+    "treated_pct": 10.4,
+    "energy_c": -0.66,
+    "model_c": -0.86
+   },
+   {
+    "scope": "Mirobod",
+    "lever": "cool roofs + paving",
+    "treated_ha": 559.0,
+    "treated_pct": 33.3,
+    "energy_c": -4.62,
+    "model_c": -3.18
+   },
+   {
+    "scope": "Mirobod",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 163.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.31
+   },
+   {
+    "scope": "Mirzo Ulug'bek",
+    "lever": "cool roofs",
+    "treated_ha": 745.0,
+    "treated_pct": 19.2,
+    "energy_c": -3.38,
+    "model_c": -2.56
+   },
+   {
+    "scope": "Mirzo Ulug'bek",
+    "lever": "cool paving",
+    "treated_ha": 224.0,
+    "treated_pct": 5.8,
+    "energy_c": -0.38,
+    "model_c": -0.51
+   },
+   {
+    "scope": "Mirzo Ulug'bek",
+    "lever": "cool roofs + paving",
+    "treated_ha": 969.0,
+    "treated_pct": 25.0,
+    "energy_c": -3.75,
+    "model_c": -2.63
+   },
+   {
+    "scope": "Mirzo Ulug'bek",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 365.0,
+    "treated_pct": 9.4,
+    "energy_c": null,
+    "model_c": -1.13
+   },
+   {
+    "scope": "Olmazor",
+    "lever": "cool roofs",
+    "treated_ha": 766.0,
+    "treated_pct": 22.7,
+    "energy_c": -3.88,
+    "model_c": -2.79
+   },
+   {
+    "scope": "Olmazor",
+    "lever": "cool paving",
+    "treated_ha": 289.0,
+    "treated_pct": 8.6,
+    "energy_c": -0.5,
+    "model_c": -0.59
+   },
+   {
+    "scope": "Olmazor",
+    "lever": "cool roofs + paving",
+    "treated_ha": 1056.0,
+    "treated_pct": 31.3,
+    "energy_c": -4.38,
+    "model_c": -2.85
+   },
+   {
+    "scope": "Olmazor",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 327.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.51
+   },
+   {
+    "scope": "Sergeli",
+    "lever": "cool roofs",
+    "treated_ha": 968.0,
+    "treated_pct": 18.8,
+    "energy_c": -3.15,
+    "model_c": -1.67
+   },
+   {
+    "scope": "Sergeli",
+    "lever": "cool paving",
+    "treated_ha": 430.0,
+    "treated_pct": 8.3,
+    "energy_c": -0.45,
+    "model_c": -0.33
+   },
+   {
+    "scope": "Sergeli",
+    "lever": "cool roofs + paving",
+    "treated_ha": 1397.0,
+    "treated_pct": 27.1,
+    "energy_c": -3.59,
+    "model_c": -1.75
+   },
+   {
+    "scope": "Sergeli",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 501.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.12
+   },
+   {
+    "scope": "Shayxontohur",
+    "lever": "cool roofs",
+    "treated_ha": 728.0,
+    "treated_pct": 27.0,
+    "energy_c": -4.73,
+    "model_c": -3.14
+   },
+   {
+    "scope": "Shayxontohur",
+    "lever": "cool paving",
+    "treated_ha": 287.0,
+    "treated_pct": 10.6,
+    "energy_c": -0.65,
+    "model_c": -0.75
+   },
+   {
+    "scope": "Shayxontohur",
+    "lever": "cool roofs + paving",
+    "treated_ha": 1015.0,
+    "treated_pct": 37.7,
+    "energy_c": -5.38,
+    "model_c": -3.21
+   },
+   {
+    "scope": "Shayxontohur",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 259.0,
+    "treated_pct": 9.6,
+    "energy_c": null,
+    "model_c": -1.43
+   },
+   {
+    "scope": "Uchtepa",
+    "lever": "cool roofs",
+    "treated_ha": 697.0,
+    "treated_pct": 24.7,
+    "energy_c": -4.27,
+    "model_c": -2.9
+   },
+   {
+    "scope": "Uchtepa",
+    "lever": "cool paving",
+    "treated_ha": 210.0,
+    "treated_pct": 7.5,
+    "energy_c": -0.43,
+    "model_c": -0.51
+   },
+   {
+    "scope": "Uchtepa",
+    "lever": "cool roofs + paving",
+    "treated_ha": 908.0,
+    "treated_pct": 32.2,
+    "energy_c": -4.7,
+    "model_c": -2.94
+   },
+   {
+    "scope": "Uchtepa",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 275.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.45
+   },
+   {
+    "scope": "Yakkasaroy",
+    "lever": "cool roofs",
+    "treated_ha": 336.0,
+    "treated_pct": 23.8,
+    "energy_c": -4.13,
+    "model_c": -3.21
+   },
+   {
+    "scope": "Yakkasaroy",
+    "lever": "cool paving",
+    "treated_ha": 131.0,
+    "treated_pct": 9.3,
+    "energy_c": -0.62,
+    "model_c": -0.76
+   },
+   {
+    "scope": "Yakkasaroy",
+    "lever": "cool roofs + paving",
+    "treated_ha": 467.0,
+    "treated_pct": 33.1,
+    "energy_c": -4.75,
+    "model_c": -3.32
+   },
+   {
+    "scope": "Yakkasaroy",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 135.0,
+    "treated_pct": 9.6,
+    "energy_c": null,
+    "model_c": -1.25
+   },
+   {
+    "scope": "Yangihayot",
+    "lever": "cool roofs",
+    "treated_ha": 574.0,
+    "treated_pct": 13.6,
+    "energy_c": -2.3,
+    "model_c": -1.33
+   },
+   {
+    "scope": "Yangihayot",
+    "lever": "cool paving",
+    "treated_ha": 306.0,
+    "treated_pct": 7.2,
+    "energy_c": -0.39,
+    "model_c": -0.18
+   },
+   {
+    "scope": "Yangihayot",
+    "lever": "cool roofs + paving",
+    "treated_ha": 879.0,
+    "treated_pct": 20.8,
+    "energy_c": -2.68,
+    "model_c": -1.38
+   },
+   {
+    "scope": "Yangihayot",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 413.0,
+    "treated_pct": 9.8,
+    "energy_c": null,
+    "model_c": -0.82
+   },
+   {
+    "scope": "Yashnobod",
+    "lever": "cool roofs",
+    "treated_ha": 1209.0,
+    "treated_pct": 15.5,
+    "energy_c": -2.62,
+    "model_c": -1.67
+   },
+   {
+    "scope": "Yashnobod",
+    "lever": "cool paving",
+    "treated_ha": 531.0,
+    "treated_pct": 6.8,
+    "energy_c": -0.37,
+    "model_c": -0.32
+   },
+   {
+    "scope": "Yashnobod",
+    "lever": "cool roofs + paving",
+    "treated_ha": 1741.0,
+    "treated_pct": 22.3,
+    "energy_c": -2.99,
+    "model_c": -1.74
+   },
+   {
+    "scope": "Yashnobod",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 765.0,
+    "treated_pct": 9.8,
+    "energy_c": null,
+    "model_c": -1.26
+   },
+   {
+    "scope": "Yunusobod",
+    "lever": "cool roofs",
+    "treated_ha": 793.0,
+    "treated_pct": 19.2,
+    "energy_c": -3.34,
+    "model_c": -2.48
+   },
+   {
+    "scope": "Yunusobod",
+    "lever": "cool paving",
+    "treated_ha": 319.0,
+    "treated_pct": 7.7,
+    "energy_c": -0.47,
+    "model_c": -0.52
+   },
+   {
+    "scope": "Yunusobod",
+    "lever": "cool roofs + paving",
+    "treated_ha": 1113.0,
+    "treated_pct": 26.9,
+    "energy_c": -3.81,
+    "model_c": -2.57
+   },
+   {
+    "scope": "Yunusobod",
+    "lever": "trees +10 pp canopy (step 8)",
+    "treated_ha": 401.0,
+    "treated_pct": 9.7,
+    "energy_c": null,
+    "model_c": -1.43
+   }
+  ],
+  "benchmarks": [
+   {
+    "what": "Yunusobod mean LST, July scenes",
+    "ours": 45.75,
+    "published": 45.8,
+    "unit": "°C",
+    "source": "Bulgakova et al. 2026, Hydrometeorology and Environmental Monitoring No. 2"
+   },
+   {
+    "what": "Urban minus vegetated surface, summer 2025",
+    "ours": 8.41,
+    "published": 7.48,
+    "unit": "°C",
+    "source": "Muslimbekov et al. 2026, BIO Web of Conferences"
+   }
+  ],
+  "utfvi": {
+   "strongest_share": 0.01,
+   "strongest_in_hotspots": 0.978,
+   "stronger_in_hotspots": 0.776
+  }
+ }
 }

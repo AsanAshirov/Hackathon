@@ -261,6 +261,14 @@ function PlanBody({ b, budget, setBudget, draft, setDraft, scope, setScope, show
           The cells say where to plant; the 30 m open-ground layer narrows down the spots; a site visit decides whether a street or courtyard can take trees.
           Distance to water uses canals, rivers, streams and ariqs mapped in OpenStreetMap, which misses some ariqs.
         </Note>
+        {b.meta.research?.cool_surfaces && (() => {
+          const r = b.meta.research.cool_surfaces.find((x) => x.scope === "city" && x.lever === "cool roofs");
+          const n = b.hotspots.features.filter((f) => f.properties.levers?.first === "cool roofs").length;
+          return r ? <Note>
+            Trees are not the only lever. Coating every roof (about {fmt.pct((r.treated_pct ?? 0) / 100)} of the city) would cool surfaces by roughly {Math.abs(r.model_c ?? 0).toFixed(1)}–{Math.abs(r.energy_c ?? 0).toFixed(1)} °C and needs no water;
+            in {n} of the {b.hotspots.features.length} persistent hotspots it is the bigger lever (open a hotspot to compare).
+          </Note> : null;
+        })()}
       </Section>
     </div>
   );

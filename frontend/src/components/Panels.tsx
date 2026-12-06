@@ -6,7 +6,7 @@ import { Badge, Note, Section, Stat } from "./ui";
 
 export type EvidenceTab = "overview" | "districts" | "drivers" | "priority" | "validation" | "method";
 /** Rail entries: the evidence panels in this file plus the three task panels (PlannerPanel, TaskPanels). */
-export type Tab = EvidenceTab | "plant" | "heatwave" | "plot";
+export type Tab = EvidenceTab | "plant" | "heatwave" | "plot" | "parks";
 export const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" }, { id: "districts", label: "Districts" }, { id: "drivers", label: "Drivers" },
   { id: "priority", label: "Priority" }, { id: "validation", label: "Validation" }, { id: "method", label: "Method" },
@@ -25,6 +25,11 @@ export function Overview(p: P) {
           {fmt.km2(s.hotspot_area_km2, 0)} of Tashkent is a <span className="text-heat-700">persistent surface hotspot</span>
         </h2>
         <Note>{fmt.pct(s.hotspot_share, 1)} of the city's land, in {s.hotspot_patches} patches, was hot (z ≥ 1) on at least 75% of {b.meta.build_dates.length} clear summer scenes from {b.meta.build_period.replace("-", "–")}. About {fmt.int(Math.round(s.population_in_hotspots / 1000) * 1000)} people live inside them.</Note>
+        {b.meta.research?.metal_roofs && (() => { const m = b.meta.research.metal_roofs; return (
+          <p className="mt-1.5 border-l-2 border-amber-400 pl-2.5 text-[12px] leading-snug text-ink-600">
+            Probably more: sheet-metal roofs give off less heat than the satellite assumes, so they read too cold. Corrected for large metal roofs the area is {m.scenario_km2[0]}–{m.scenario_km2[1]} km²;
+            {" "}{fmt.pct(m.kept[0])}–{fmt.pct(m.kept[1])} of today's zones stay, and the district ranking holds.
+          </p>); })()}
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Stat label="City median LST" value={fmt.c(s.lst_median_c)} sub="core summer 2026 mean" />
@@ -98,6 +103,7 @@ export function Districts(p: P) {
         </table>
         <Note>Areas in km². "vs green" = district median LST minus the median LST of in-city green reference areas.</Note>
       </Section>
+      <GreenNorm {...p} />
     </div>
   );
 }
@@ -231,6 +237,29 @@ export function Validation({ b, onFlyTo }: P) {
         </div>
         <Note>Zones were fixed from OpenStreetMap before any temperature was computed; markers sit inside each zone. Anomaly = mean LST of the zone minus the city median, averaged over all scenes.</Note>
       </Section>
+      {(b.meta.research?.benchmarks || b.meta.research?.utfvi) && (
+        <Section title="Against published studies of Tashkent">
+          <table className="w-full text-[12px] tabular-nums">
+            <thead className="text-[10.5px] uppercase tracking-wide text-ink-500">
+              <tr><th className="py-1 text-left font-medium">Measure</th><th className="pl-3 text-right font-medium">Ours</th><th className="pl-3 text-right font-medium">Published</th></tr>
+            </thead>
+            <tbody>
+              {(b.meta.research?.benchmarks ?? []).map((r) => (
+                <tr key={r.what} className="border-t border-ink-100" title={r.source}>
+                  <td className="py-1.5 text-ink-800">{r.what}<span className="block text-[10.5px] text-ink-500">{r.source}</span></td>
+                  <td className="text-right align-top font-mono text-ink-900">{r.ours.toFixed(1)}{r.unit}</td>
+                  <td className="text-right align-top font-mono text-ink-600">{r.published.toFixed(1)}{r.unit}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {b.meta.research?.utfvi && (
+            <Note>
+              The standard heat-stress index UTFVI agrees: {fmt.pct(b.meta.research.utfvi.strongest_in_hotspots)} of its strongest class ({fmt.pct(b.meta.research.utfvi.strongest_share, 1)} of the city) lies inside our persistent hotspots, which are the larger layer because they also require heat on most dates.
+            </Note>
+          )}
+        </Section>
+      )}
       <Section title="Technical checks">
         {v.checks.map((c) => (
           <div key={c.name} className="rounded-lg bg-white p-2.5 text-[12px] ring-1 ring-ink-200/70">
@@ -269,3 +298,57 @@ export function Method({ b }: P) {
 }
 
 export const PANELS: Record<EvidenceTab, (p: P) => React.ReactElement> = { overview: Overview, districts: Districts, drivers: Drivers, priority: Priority, validation: Validation, method: Method };
+
+/** Public green space per resident against the national norm, and who lives within reach of cool green (ML steps 17, 20, 21). */
+function GreenNorm(p: P) {
+  const gn = p.b.meta.research?.green_norm;
+  const rows = p.b.districts.features.map((f) => f.properties).filter((d) => d.green?.green_m2 != null)
+    .sort((a, c) => (a.green!.green_m2 ?? 0) - (c.green!.green_m2 ?? 0));
+  if (!gn || !rows.length) return null;
+  const [lo, hi] = gn.m2;
+  const max = Math.max(hi + 1, ...rows.map((d) => d.green!.green_m2 ?? 0));
+  const x = (v: number) => `${(v / max) * 100}%`;
+  const city = gn.city_access;
+  return (
+    <>
+      <Section title="Public green space per resident" aside={`norm ${lo}–${hi} m²`}>
+        <div className="space-y-1">
+          {rows.map((d) => { const g = d.green!; return (
+            <button key={d.name} onClick={() => p.onSelect(d.name)}
+                    className={`grid w-full grid-cols-[104px_1fr_44px] items-center gap-2 rounded-md px-1.5 py-1 text-left text-[12px] hover:bg-ink-100 ${p.selected === d.name ? "bg-ink-100 ring-1 ring-ink-300" : ""}`}>
+              <span className="truncate text-ink-800">{d.name}</span>
+              <span className="relative h-3.5">
+                <span className="absolute inset-y-[3px] left-0 rounded-sm bg-[#2f8f4e]/25" style={{ width: x(g.green_broad_m2 ?? 0) }} />
+                <span className="absolute inset-y-[3px] left-0 rounded-sm bg-[#2f8f4e]" style={{ width: x(g.green_m2 ?? 0) }} />
+                <span className="absolute inset-y-0 w-px bg-ink-900" style={{ left: x(lo) }} />
+              </span>
+              <span className="text-right font-mono tabular-nums text-ink-900">{(g.green_m2 ?? 0).toFixed(1)}</span>
+            </button>); })}
+        </div>
+        <Note>
+          m² per resident of parks, gardens and woods open to the public (dark bar), with squares, boulevards and verges (light bar); the line is the norm of {lo} m².
+          City: {gn.city.public_green_m2_per_resident.toFixed(1)} m² ({gn.city.public_green_broad_m2_per_resident.toFixed(1)} m² with squares). Reaching {lo} m² would take about {fmt.int(Math.round(gn.city.gap_to_17_ha / 10) * 10)} ha of new public green.
+          Norm: {gn.code}, {gn.source}; {gn.verify}.
+        </Note>
+      </Section>
+      <Section title="Who lives within reach" aside="share of residents">
+        <table className="w-full text-[12px] tabular-nums">
+          <thead className="text-[10.5px] uppercase tracking-wide text-ink-500">
+            <tr><th className="py-1 text-left font-medium">District</th><th className="text-right font-medium" title="within 300 m of a park that measurably cools">Cooling park</th><th className="text-right font-medium" title="within 800 m, 10 minutes on foot, of a park at least half shaded at 13:00">Shade, 10 min</th><th className="text-right font-medium" title="3 trees in view, 30% canopy around the home, a park within 300 m">3-30-300</th></tr>
+          </thead>
+          <tbody>
+            {[...rows].sort((a, c) => (a.green!.near_cooling_park ?? 0) - (c.green!.near_cooling_park ?? 0)).map((d) => { const g = d.green!; return (
+              <tr key={d.name} onClick={() => p.onSelect(d.name)} className={`cursor-pointer border-t border-ink-100 hover:bg-ink-50 ${p.selected === d.name ? "bg-ink-100" : ""}`}>
+                <td className="py-1.5 text-ink-800">{d.name}</td>
+                <td className="text-right font-mono">{fmt.pct(g.near_cooling_park ?? 0)}</td>
+                <td className={`text-right font-mono ${(g.walk_refuge ?? 0) < 0.3 ? "text-heat-700" : ""}`}>{fmt.pct(g.walk_refuge ?? 0)}</td>
+                <td className="text-right font-mono">{fmt.pct(g.rule_all ?? 0, 1)}</td>
+              </tr>); })}
+            <tr className="border-t border-ink-300 font-semibold"><td className="py-1.5 text-ink-900">City</td><td className="text-right font-mono">{fmt.pct(city.near_cooling_park ?? 0)}</td><td className="text-right font-mono">{fmt.pct(city.walk_refuge ?? 0)}</td><td className="text-right font-mono">{fmt.pct(city.rule_all ?? 0, 1)}</td></tr>
+          </tbody>
+        </table>
+        <Note>Cooling park: within 300 m of a park that is measurably cooler than its streets. Shade, 10 min: within 800 m of a park at least half shaded at 13:00. 3-30-300: three trees in view, 30% canopy around the home and a park within 300 m, all three.</Note>
+      </Section>
+    </>
+  );
+}

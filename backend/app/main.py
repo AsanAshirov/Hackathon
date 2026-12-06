@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data"))
 DIST_DIR = ROOT / "frontend" / "dist"
 
-app = FastAPI(title="Tashkent LST dashboard API", version="0.2.0")
+app = FastAPI(title="Centrum Heat API", version="0.2.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 

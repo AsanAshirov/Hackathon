@@ -308,7 +308,7 @@ export function planCsv(r: PlanResult, res: Resolution, district: string | null,
   const q = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
   const rows = r.cells.map((c) => [c.order, c.id, res, c.district, c.lon.toFixed(5), c.lat.toFixed(5), c.trees, c.pp.toFixed(1), (c.canopy * 100).toFixed(1),
     c.capPp.toFixed(1), (-c.coolingC).toFixed(2), Math.round(c.population), c.lst.toFixed(1), c.water_m ?? "", q(c.action ?? ""), q(siteSummary(sites?.get(c.id), 9))].join(","));
-  const note = `# Tashkent Heat Atlas planting list: ${r.treesUsed} trees, ${district ?? "whole city"}, ${res} m cells. Cooling is a model-implied association for late-morning land surface temperature (Landsat, ~11:04), an upper bound, not a forecast. nearest_water_m: distance to the nearest canal, river, stream or ariq in OpenStreetMap.`;
+  const note = `# Centrum Heat planting list: ${r.treesUsed} trees, ${district ?? "whole city"}, ${res} m cells. Cooling is a model-implied association for late-morning land surface temperature (Landsat, ~11:04), an upper bound, not a forecast. nearest_water_m: distance to the nearest canal, river, stream or ariq in OpenStreetMap.`;
   return [note, head.join(","), ...rows].join("\n");
 }
 

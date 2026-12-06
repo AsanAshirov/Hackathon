@@ -1,11 +1,11 @@
-# Tashkent Urban Heat Map
+# Centrum Heat: Tashkent urban heat map
 
 Uzspace Hackathon, Challenge 3 - Urban Heat Islands: an urban overheating map.
 
 Where does Tashkent overheat, is it the same place every summer, what is it made of, who lives
 there, and where would cooling help most people? The answer is built from open satellite data with
 a reproducible pipeline (`ml/`), checked on scenes the method has never seen, and delivered as an
-interactive map (`backend/` + `frontend/`, the "Tashkent Heat Atlas").
+interactive map, Centrum Heat (`backend/` + `frontend/`).
 
 ![LST, anomaly, persistent hotspots and priority](ml/outputs/figures/maps_overview.png)
 

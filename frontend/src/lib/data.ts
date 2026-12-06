@@ -13,7 +13,18 @@ export type Meta = {
   web_layers?: Partial<Record<"street_heat" | "street_shade" | "night" | "evening" | "afternoon" | "day_night", WebLayer>>;
   street_tiles?: { tiles: string[]; minzoom: number; maxzoom: number };
   street_level?: { wording: string; limitations: string[]; buildings: number; height_source_share: Record<string, number>; streets_km: number; hot_and_unshaded_km: number };
-  night_overpass?: string | null; lst_domain_c: [number, number]; overpass_local_time: string; variable: string;
+  night_overpass?: string | null;
+  /** research steps 15-21 (ml/outputs/tables), when they have run */
+  research?: {
+    parks?: { n: number; area_ha: number; resolved: number; cool: number; median_cooling_c: number; median_reach_m: number;
+              refuge_classes: Record<string, number>; sites_within_800m: number; median_site_distance_m: number;
+              by_canopy: { band: string; parks: number; share_cool: number | null; median_contrast_c: number | null }[] };
+    green_norm?: { m2: [number, number]; floor_m2: number; code: string; source: string; verify: string; city: Record<string, number>; city_access: DistrictGreen };
+    metal_roofs?: { published_km2: number; scenario_km2: [number, number]; kept: [number, number]; district_rank_rho: number };
+    cool_surfaces?: { scope: string; lever: string; treated_ha: number | null; treated_pct: number | null; energy_c: number | null; model_c: number | null }[];
+    benchmarks?: { what: string; ours: number; published: number; unit: string; source: string }[];
+    utfvi?: { strongest_share: number; strongest_in_hotspots: number; stronger_in_hotspots: number };
+  }; lst_domain_c: [number, number]; overpass_local_time: string; variable: string;
   scenes: Scene[]; core_dates: string[]; build_dates: string[]; build_period: string; holdout_date: string; holdout_dates: string[];
   city_stats: { area_km2: number; lst_median_c: number; lst_p90_c: number; green_reference_c: number; hotspot_area_km2: number; hotspot_share: number; hotspot_patches: number; population: number; population_in_hotspots: number };
   hotspot_rule: { anomaly: string; score: string; hot: string; zone: string; grades: Record<string, string> };
@@ -39,10 +50,18 @@ export type DistrictProps = {
   name: string; area_km2: number; lst_mean: number; lst_median: number; lst_p90: number; anomaly_urban: number; anomaly_green: number;
   hotspot_area_km2: number; hotspot_share: number; ndvi_mean: number; ndbi_mean: number; population: number; priority_mean: number;
   act_first_cells: number; rank_lst: number; by_date: Record<string, { median: number; p90: number }>;
+  /** research steps 17, 20, 21: public green m2 per resident, gap to the 17 m2 norm, shares of residents within reach */
+  green?: DistrictGreen;
+};
+export type DistrictGreen = {
+  green_m2?: number; green_broad_m2?: number; gap_ha?: number; near_green?: number; near_cooling_park?: number; walk_refuge?: number;
+  rule3?: number; rule30?: number; rule300?: number; rule_all?: number; under5?: number; over65?: number;
 };
 export type HotspotProps = {
   id: string; rank: number; area_km2: number; lst_core_mean: number; anomaly_urban: number; anomaly_green: number; surface: string; districts: string[]; persistence: string;
   heat_load: number; population: number; ndvi: number; priority: number; status: "ACT FIRST" | "REQUIRES SURVEY" | "MONITOR"; action_text: string | null; lon: number; lat: number;
+  /** research step 16: modelled surface cooling (deg C, negative = cooler) of each lever, and the largest one */
+  levers?: { trees_c: number | null; roofs_c: number | null; paving_c: number | null; roof_share: number | null; first: string };
 };
 export type Factor = { name: string; group: string; spearman_rho: number; coef_per_sd_c: number | null; importance_share: number; curve: { x: number; y: number }[] };
 export type Drivers = { source: string; unit: string; n: number; target: string; model: { name: string; r2_cv: number; r2_random: number; r2_leave_one_district_out: number; rmse_c: number; cv: string }; groups: { name: string; share: number }[]; factors: Factor[]; scatter: { ndvi: number; ndbi: number; lst: number }[]; wording: string };

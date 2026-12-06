@@ -6,6 +6,7 @@ import type { Bundle, Health } from "../lib/data";
 import type { Selection } from "../lib/area";
 import type { Tool } from "./MapView";
 import { PANELS, type Tab } from "./Panels";
+import ParksPanel from "./ParksPanel";
 import PlannerPanel from "./PlannerPanel";
 import { CheckPlotPanel, HeatwavePanel } from "./TaskPanels";
 import { Icon } from "./ui";
@@ -15,6 +16,7 @@ export const ITEMS: Item[] = [
   { id: "overview", label: "Overview", icon: Icon.overview, title: "Overview", decides: "Where Tashkent's surfaces overheat, and how many people live there", group: "home" },
   { id: "plant", label: "Plant", icon: Icon.tree, title: "Plant trees", user: "district hokimiyats and Yashil Makon", decides: "where this season's saplings cool the most residents", group: "act" },
   { id: "heatwave", label: "Heatwave", icon: Icon.heat, title: "Prepare for a heatwave", user: "emergency services, health and education departments", decides: "which schools, kindergartens and clinics to protect first", group: "act" },
+  { id: "parks", label: "Parks", icon: Icon.park, title: "Parks that cool", user: "Yashil Makon and park managers", decides: "which parks cool the streets, which need trees or water, and where to find shade at midday", group: "act" },
   { id: "plot", label: "Plot", icon: Icon.plot, title: "Check a plot", user: "planners and project reviewers", decides: "how hot a site is, and what more greenery would change", group: "act" },
   { id: "districts", label: "Districts", icon: Icon.districts, title: "Districts", decides: "How the 12 districts compare", group: "evidence" },
   { id: "drivers", label: "Drivers", icon: Icon.drivers, title: "Drivers", decides: "What makes surfaces hot: bare ground, missing trees, buildings", group: "evidence" },
@@ -53,6 +55,7 @@ export default function Sidebar(p: Props) {
   let body: ReactNode;
   if (p.tab === "plant") body = <PlannerPanel b={p.b} selected={p.selected} onSelect={(d) => p.onSelect(d)} onFlyTo={p.onFlyTo} />;
   else if (p.tab === "heatwave") body = <HeatwavePanel b={p.b} selected={p.selected} onFlyTo={p.onFlyTo} />;
+  else if (p.tab === "parks") body = <ParksPanel b={p.b} selected={p.selected} onFlyTo={p.onFlyTo} />;
   else if (p.tab === "plot") body = <CheckPlotPanel b={p.b} tool={p.tool} onTool={p.onTool} selections={p.selections} onCompareDistrict={p.onCompareDistrict} onClear={p.onClearSelections} />;
   else { const Panel = PANELS[p.tab as keyof typeof PANELS]; body = <Panel b={p.b} date={p.date} selected={p.selected} onSelect={(d) => p.onSelect(d)} onFlyTo={p.onFlyTo} />; }
 
@@ -60,7 +63,7 @@ export default function Sidebar(p: Props) {
     <div className="z-20 flex shrink-0">
       {/* rail */}
       <nav aria-label="Tasks" className="flex w-[72px] shrink-0 flex-col items-center border-r border-ink-200 bg-white pb-2">
-        <div className="grid h-14 w-full place-items-center border-b border-ink-100" title="Tashkent Heat Atlas">
+        <div className="grid h-14 w-full place-items-center border-b border-ink-100" title="Centrum Heat">
           <div className="size-7 rounded-md" style={{ background: "conic-gradient(from 200deg, #fae892, #dd744f, #7f3b34, #fae892)" }} />
         </div>
         {group("home")}
@@ -79,7 +82,7 @@ export default function Sidebar(p: Props) {
         <aside className="flex w-[368px] shrink-0 flex-col border-r border-ink-200 bg-ink-50">
           <header className="border-b border-ink-200 px-5 pb-3 pt-3.5">
             <div className="flex items-center gap-2 text-[11px] text-ink-500">
-              <span className="font-semibold tracking-tight text-ink-700">Tashkent Heat Atlas</span>
+              <span className="font-semibold tracking-tight text-ink-700">Centrum Heat</span>
               <span>·</span><span>Landsat 8/9 surface temperature</span>
               {p.b.meta.synthetic && <span className="ml-auto rounded bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-900 ring-1 ring-amber-300">SYNTHETIC DATA</span>}
             </div>
