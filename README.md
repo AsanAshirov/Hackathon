@@ -31,7 +31,7 @@ brief and against a second satellite.
 | 6. Running the prototype and reproducing the results | [Run](#run) |
 | 7. Disclosure of AI-assisted components | [Disclosure of AI-assisted components](#disclosure-of-ai-assisted-components) |
 
-**Technical paper (10 pages, 48 references with DOIs):** [Persistent Urban Overheating in Tashkent from Landsat 8/9: Hotspots, Drivers, Validation and Priorities for Cooling](docs/paper/Centrum_Heat_Tashkent_urban_heat_2026.pdf)
+**Technical paper (10 pages, 48 references with DOIs):** [Persistent Urban Overheating in Tashkent from Landsat 8/9: Hotspots, Drivers, Validation and Priorities for Cooling](docs/paper/Centrum_Heat_Tashkent_urban_heat_2026.pdf) · [same PDF on Google Drive](https://drive.google.com/file/d/1ng_zyHixOVZ2s7Wk3dDKcuFYckJEO3pp/view?usp=sharing)
 
 Evidence for the jury's criteria: validation in [Validation](#validation) and
 [`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validation_report.md); limitations in
