@@ -1,0 +1,441 @@
+{
+ "shade_date": "15 July, clear sky",
+ "hours": [
+  "10:00",
+  "13:00",
+  "16:00"
+ ],
+ "open_places": [
+  {
+   "kind": "bus_stop",
+   "places": 2023,
+   "no_shade": 742,
+   "no_shade_share": 0.36678200692041524,
+   "shade_share": 0.19713072343952714,
+   "canopy_share": 0.14529095974843353,
+   "anomaly_c": -0.7516599323211406
+  },
+  {
+   "kind": "kindergarten",
+   "places": 477,
+   "no_shade": 31,
+   "no_shade_share": 0.0649895178197065,
+   "shade_share": 0.4752573829810771,
+   "canopy_share": 0.40304675034655163,
+   "anomaly_c": -3.6393560351732703
+  },
+  {
+   "kind": "playground",
+   "places": 272,
+   "no_shade": 44,
+   "no_shade_share": 0.16176470588235295,
+   "shade_share": 0.4769848527635818,
+   "canopy_share": 0.3939876457482943,
+   "anomaly_c": -4.372925686688277
+  },
+  {
+   "kind": "school",
+   "places": 502,
+   "no_shade": 45,
+   "no_shade_share": 0.08964143426294821,
+   "shade_share": 0.3482591579836437,
+   "canopy_share": 0.2612484727254242,
+   "anomaly_c": -1.972458261218723
+  }
+ ],
+ "parking": {
+  "lots": 1799,
+  "area_ha": 322.1542353947899,
+  "treeless_lots": 645,
+  "treeless_area_share": 0.4826041407301217,
+  "canopy_share": 0.11956271068692799,
+  "modelled_anomaly_c": -0.2666211710088579,
+  "lots_of_half_a_hectare_or_more": 117,
+  "landsat_anomaly_of_those_c": 1.0757499562720378,
+  "trees_to_30pct_canopy": 13784,
+  "note": "Car parks mapped in OpenStreetMap only: a lower bound. Lots under 0.5 ha are smaller than a Landsat thermal pixel; their anomaly is the modelled 10 m value."
+ },
+ "planting": {
+  "target_canopy_share": 0.3,
+  "corridor_m": 30.0,
+  "crown": "medium crown, 8 m",
+  "plan": [
+   {
+    "streets": "priority streets (top decile)",
+    "crown": "small crown, 6 m",
+    "street_km": 707.7349444875935,
+    "km_below_target": 707.7349444875935,
+    "mean_canopy_share": 0.0292962955701069,
+    "new_canopy_ha": 574.759413681829,
+    "trees": 205272,
+    "trees_per_100m_where_planted": 29.003968331774264
+   },
+   {
+    "streets": "priority streets (top decile)",
+    "crown": "medium crown, 8 m",
+    "street_km": 707.7349444875935,
+    "km_below_target": 707.7349444875935,
+    "mean_canopy_share": 0.0292962955701069,
+    "new_canopy_ha": 574.759413681829,
+    "trees": 114952,
+    "trees_per_100m_where_planted": 16.242222265793586
+   },
+   {
+    "streets": "priority streets (top decile)",
+    "crown": "large crown, 10 m",
+    "street_km": 707.7349444875935,
+    "km_below_target": 707.7349444875935,
+    "mean_canopy_share": 0.0292962955701069,
+    "new_canopy_ha": 574.759413681829,
+    "trees": 72755,
+    "trees_per_100m_where_planted": 10.279887509995943
+   },
+   {
+    "streets": "all streets with pedestrians",
+    "crown": "small crown, 6 m",
+    "street_km": 7294.032493442175,
+    "km_below_target": 5686.404171239532,
+    "mean_canopy_share": 0.17877428207515894,
+    "new_canopy_ha": 3582.8988865797037,
+    "trees": 1279607,
+    "trees_per_100m_where_planted": 22.502915844058027
+   },
+   {
+    "streets": "all streets with pedestrians",
+    "crown": "medium crown, 8 m",
+    "street_km": 7294.032493442175,
+    "km_below_target": 5686.404171239532,
+    "mean_canopy_share": 0.17877428207515894,
+    "new_canopy_ha": 3582.8988865797037,
+    "trees": 716580,
+    "trees_per_100m_where_planted": 12.601632872672495
+   },
+   {
+    "streets": "all streets with pedestrians",
+    "crown": "large crown, 10 m",
+    "street_km": 7294.032493442175,
+    "km_below_target": 5686.404171239532,
+    "mean_canopy_share": 0.17877428207515894,
+    "new_canopy_ha": 3582.8988865797037,
+    "trees": 453532,
+    "trees_per_100m_where_planted": 7.975717008020566
+   }
+  ],
+  "by_district": [
+   {
+    "district": "Shayxontohur",
+    "priority_street_km": 152.39597584020387,
+    "mean_canopy_share": 0.03526834061869153,
+    "trees": 24207,
+    "residents_along": 1530.26543903979,
+    "landsat_anomaly_c": 2.4337711369307495
+   },
+   {
+    "district": "Olmazor",
+    "priority_street_km": 123.56207258518265,
+    "mean_canopy_share": 0.03898534393078755,
+    "trees": 19351,
+    "residents_along": 1556.9112960486045,
+    "landsat_anomaly_c": 1.8888209040533688
+   },
+   {
+    "district": "Yashnobod",
+    "priority_street_km": 78.13215173979049,
+    "mean_canopy_share": 0.016186900929423872,
+    "trees": 13305,
+    "residents_along": 748.5264790513758,
+    "landsat_anomaly_c": 2.3241928444068964
+   },
+   {
+    "district": "Yunusobod",
+    "priority_street_km": 77.63853423446335,
+    "mean_canopy_share": 0.02843041078731207,
+    "trees": 12651,
+    "residents_along": 1086.6424140755746,
+    "landsat_anomaly_c": 2.089509268362477
+   },
+   {
+    "district": "Uchtepa",
+    "priority_street_km": 80.86496058830868,
+    "mean_canopy_share": 0.042838471045937125,
+    "trees": 12478,
+    "residents_along": 1138.1052367440232,
+    "landsat_anomaly_c": 2.327930650595183
+   },
+   {
+    "district": "Sergeli",
+    "priority_street_km": 45.00589445609683,
+    "mean_canopy_share": 0.010302104794109592,
+    "trees": 7823,
+    "residents_along": 565.4474340149167,
+    "landsat_anomaly_c": 2.4046950218126253
+   },
+   {
+    "district": "Mirobod",
+    "priority_street_km": 36.44823959203542,
+    "mean_canopy_share": 0.018699994939481494,
+    "trees": 6152,
+    "residents_along": 834.262762567852,
+    "landsat_anomaly_c": 2.0489141558633137
+   },
+   {
+    "district": "Yangihayot",
+    "priority_street_km": 35.66402718354243,
+    "mean_canopy_share": 0.015712785300874568,
+    "trees": 6084,
+    "residents_along": 1083.0442836821007,
+    "landsat_anomaly_c": 1.7539447182341157
+   },
+   {
+    "district": "Chilonzor",
+    "priority_street_km": 31.42942572768449,
+    "mean_canopy_share": 0.026881825148492713,
+    "trees": 5151,
+    "residents_along": 1187.6258370045061,
+    "landsat_anomaly_c": 1.997191695984027
+   },
+   {
+    "district": "Mirzo Ulug'bek",
+    "priority_street_km": 21.78000925618395,
+    "mean_canopy_share": 0.023861111072317084,
+    "trees": 3609,
+    "residents_along": 1130.673387053126,
+    "landsat_anomaly_c": 1.5344142565269492
+   },
+   {
+    "district": "Yakkasaroy",
+    "priority_street_km": 17.869716423687958,
+    "mean_canopy_share": 0.02700165908949266,
+    "trees": 2928,
+    "residents_along": 1122.6228113991874,
+    "landsat_anomaly_c": 1.7657940934455751
+   },
+   {
+    "district": "Bektemir",
+    "priority_street_km": 6.943936860413412,
+    "mean_canopy_share": 0.00767559788660531,
+    "trees": 1218,
+    "residents_along": 442.5571151714185,
+    "landsat_anomaly_c": 2.625096071352082
+   }
+  ],
+  "measured_difference_c": -3.531349141146162,
+  "measured_difference_vs_priority_streets_c": -5.022132730667203,
+  "measured_difference_note": "Landsat anomaly of streets that already have 30-50 % canopy minus that of streets with under 5 % canopy, compared inside each district and averaged by length. An association, not the effect of planting: leafy streets also differ in width, building type and irrigation. The difference against the priority streets is larger because those were chosen for being hot.",
+  "note": "Canopy area at maturity; crowns of 6 to 10 m. Trees in Tashkent need irrigation: without water, shade structures or light surfaces are the alternative."
+ },
+ "walks": {
+  "sun_penalty": 1.0,
+  "walk_m": 800,
+  "graph_km": 7291.24699036444,
+  "nodes": 129050,
+  "residents_on_the_graph_share": 0.9994018358616996,
+  "destinations": {
+   "metro stations and entrances": 195,
+   "parks": 51,
+   "schools": 644
+  },
+  "access": [
+   {
+    "destination": "metro station",
+    "residents_within_walk": 357316.10152277653,
+    "residents_within_walk_share": 0.11479120748701037,
+    "median_walk_m": 546.9246085230261,
+    "hour": "13:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.7565839662059054,
+    "sun_share_cool_route": 0.736030859666237,
+    "median_sun_m_shortest": 396.03418201494446,
+    "median_sun_m_cool_route": 382.66825911444124,
+    "mostly_shaded_walk_share_shortest": 0.07423341310824406,
+    "mostly_shaded_walk_share_cool_route": 0.10306301216628365,
+    "mean_detour_m": 3.698345219661102,
+    "mean_sun_m_saved": 10.218936262865348
+   },
+   {
+    "destination": "metro station",
+    "residents_within_walk": 357316.10152277653,
+    "residents_within_walk_share": 0.11479120748701037,
+    "median_walk_m": 546.9246085230261,
+    "hour": "13:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.7565839662059054,
+    "sun_share_cool_route": 0.7217016365718835,
+    "median_sun_m_shortest": 396.03418201494446,
+    "median_sun_m_cool_route": 377.4941624581248,
+    "mostly_shaded_walk_share_shortest": 0.07423341310824406,
+    "mostly_shaded_walk_share_cool_route": 0.12165924736355133,
+    "mean_detour_m": 11.975137925466319,
+    "mean_sun_m_saved": 14.810011718621936
+   },
+   {
+    "destination": "metro station",
+    "residents_within_walk": 357316.10152277653,
+    "residents_within_walk_share": 0.11479120748701037,
+    "median_walk_m": 546.9246085230261,
+    "hour": "16:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.6414701153583331,
+    "sun_share_cool_route": 0.607817813278768,
+    "median_sun_m_shortest": 326.9676680697381,
+    "median_sun_m_cool_route": 308.31745581397155,
+    "mostly_shaded_walk_share_shortest": 0.22383499050634267,
+    "mostly_shaded_walk_share_cool_route": 0.29833359366781176,
+    "mean_detour_m": 6.774266862556664,
+    "mean_sun_m_saved": 16.85625314440955
+   },
+   {
+    "destination": "metro station",
+    "residents_within_walk": 357316.10152277653,
+    "residents_within_walk_share": 0.11479120748701037,
+    "median_walk_m": 546.9246085230261,
+    "hour": "16:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.6414701153583331,
+    "sun_share_cool_route": 0.5845519364893861,
+    "median_sun_m_shortest": 326.9676680697381,
+    "median_sun_m_cool_route": 298.3383123288062,
+    "mostly_shaded_walk_share_shortest": 0.22383499050634267,
+    "mostly_shaded_walk_share_cool_route": 0.3469178385875501,
+    "mean_detour_m": 21.700411851863077,
+    "mean_sun_m_saved": 25.10210818397217
+   },
+   {
+    "destination": "park of 1 ha or more",
+    "residents_within_walk": 412440.3790697463,
+    "residents_within_walk_share": 0.13250040770076674,
+    "median_walk_m": 497.4652273119427,
+    "hour": "13:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.6607525485981944,
+    "sun_share_cool_route": 0.643355173435685,
+    "median_sun_m_shortest": 324.6864097865976,
+    "median_sun_m_cool_route": 311.8023493600001,
+    "mostly_shaded_walk_share_shortest": 0.21408501610018452,
+    "mostly_shaded_walk_share_cool_route": 0.24717402685898235,
+    "mean_detour_m": 2.9978006267444837,
+    "mean_sun_m_saved": 8.543129963511074
+   },
+   {
+    "destination": "park of 1 ha or more",
+    "residents_within_walk": 412440.3790697463,
+    "residents_within_walk_share": 0.13250040770076674,
+    "median_walk_m": 497.4652273119427,
+    "hour": "13:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.6607525485981944,
+    "sun_share_cool_route": 0.6266029398882742,
+    "median_sun_m_shortest": 324.6864097865976,
+    "median_sun_m_cool_route": 305.5922051543647,
+    "mostly_shaded_walk_share_shortest": 0.21408501610018452,
+    "mostly_shaded_walk_share_cool_route": 0.28348084122932543,
+    "mean_detour_m": 12.226430070592713,
+    "mean_sun_m_saved": 13.661116805229824
+   },
+   {
+    "destination": "park of 1 ha or more",
+    "residents_within_walk": 412440.3790697463,
+    "residents_within_walk_share": 0.13250040770076674,
+    "median_walk_m": 497.4652273119427,
+    "hour": "16:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.5455979510814095,
+    "sun_share_cool_route": 0.5214213590993467,
+    "median_sun_m_shortest": 257.86559027127186,
+    "median_sun_m_cool_route": 243.7649613943646,
+    "mostly_shaded_walk_share_shortest": 0.38453966998073663,
+    "mostly_shaded_walk_share_cool_route": 0.42967832599076966,
+    "mean_detour_m": 4.313143168996979,
+    "mean_sun_m_saved": 11.927466831036527
+   },
+   {
+    "destination": "park of 1 ha or more",
+    "residents_within_walk": 412440.3790697463,
+    "residents_within_walk_share": 0.13250040770076674,
+    "median_walk_m": 497.4652273119427,
+    "hour": "16:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.5455979510814095,
+    "sun_share_cool_route": 0.49616280924841866,
+    "median_sun_m_shortest": 257.86559027127186,
+    "median_sun_m_cool_route": 231.22479118858664,
+    "mostly_shaded_walk_share_shortest": 0.38453966998073663,
+    "mostly_shaded_walk_share_cool_route": 0.48462822959471225,
+    "mean_detour_m": 20.0454108392665,
+    "mean_sun_m_saved": 20.94068301413788
+   },
+   {
+    "destination": "school",
+    "residents_within_walk": 1979246.4493654305,
+    "residents_within_walk_share": 0.6358518098366558,
+    "median_walk_m": 480.8669608598575,
+    "hour": "13:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.7034110143153978,
+    "sun_share_cool_route": 0.6891303293349466,
+    "median_sun_m_shortest": 332.4500522437467,
+    "median_sun_m_cool_route": 323.86929094849273,
+    "mostly_shaded_walk_share_shortest": 0.14332484538729018,
+    "mostly_shaded_walk_share_cool_route": 0.16657306119917198,
+    "mean_detour_m": 2.249919660714525,
+    "mean_sun_m_saved": 6.82289706230615
+   },
+   {
+    "destination": "school",
+    "residents_within_walk": 1979246.4493654305,
+    "residents_within_walk_share": 0.6358518098366558,
+    "median_walk_m": 480.8669608598575,
+    "hour": "13:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.7034110143153978,
+    "sun_share_cool_route": 0.6803115074741573,
+    "median_sun_m_shortest": 332.4500522437467,
+    "median_sun_m_cool_route": 320.0813366653588,
+    "mostly_shaded_walk_share_shortest": 0.14332484538729018,
+    "mostly_shaded_walk_share_cool_route": 0.18231466269051597,
+    "mean_detour_m": 6.823396136344307,
+    "mean_sun_m_saved": 9.51704965050457
+   },
+   {
+    "destination": "school",
+    "residents_within_walk": 1979246.4493654305,
+    "residents_within_walk_share": 0.6358518098366558,
+    "median_walk_m": 480.8669608598575,
+    "hour": "16:00",
+    "sun_penalty": 1.0,
+    "sun_share_shortest": 0.5682731595005396,
+    "sun_share_cool_route": 0.5486647473664145,
+    "median_sun_m_shortest": 263.7020414671125,
+    "median_sun_m_cool_route": 252.76624909717958,
+    "mostly_shaded_walk_share_shortest": 0.3324489935853779,
+    "mostly_shaded_walk_share_cool_route": 0.3715514117875782,
+    "mean_detour_m": 3.387824164534093,
+    "mean_sun_m_saved": 9.678813588267682
+   },
+   {
+    "destination": "school",
+    "residents_within_walk": 1979246.4493654305,
+    "residents_within_walk_share": 0.6358518098366558,
+    "median_walk_m": 480.8669608598575,
+    "hour": "16:00",
+    "sun_penalty": 3.0,
+    "sun_share_shortest": 0.5682731595005396,
+    "sun_share_cool_route": 0.5356715953156728,
+    "median_sun_m_shortest": 263.7020414671125,
+    "median_sun_m_cool_route": 246.76467702401465,
+    "mostly_shaded_walk_share_shortest": 0.3324489935853779,
+    "mostly_shaded_walk_share_cool_route": 0.3987862754513576,
+    "mean_detour_m": 11.116745020327393,
+    "mean_sun_m_saved": 14.006639441236091
+   }
+  ]
+ },
+ "limitations": [
+  "Shade is geometric, for a clear 15 July; only 10 % of buildings have a height in OpenStreetMap, so building shade is approximate.",
+  "Shade of a street is the shade of the open ground within about 15 m of its centre line, not of one pavement.",
+  "The walking graph is the OpenStreetMap street network: no footpaths through courtyards, no crossings or underpasses.",
+  "Places come from OpenStreetMap and are incomplete: counts of stops, playgrounds and car parks are lower bounds.",
+  "The cool route treats a metre in full sun as 2 (or 4) metres in shade; that trade-off is an assumption.",
+  "Schools are on holiday in July; the shade of their grounds in May and September is longer than on 15 July."
+ ]
+}

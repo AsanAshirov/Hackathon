@@ -1,0 +1,7 @@
+lever,change,source,effect_c,lo_c,hi_c
+trees,bare or sealed ground under a tree crown,"regression, all cells",-9.787288334147215,-10.723340980856953,-8.851235687437477
+light roofs,roof albedo 0.24 -> 0.55,"regression, built-up cells",-9.788480667512962,-11.020056956658122,-8.556904378367802
+light roofs,roof albedo 0.24 -> 0.55,"regression, all cells",-5.242946776581831,-7.674614232037287,-2.811279321126374
+light roofs,roof albedo 0.24 -> 0.55,energy balance of the roof,-11.840840103951368,-14.47213790482945,-10.419939291477204
+less asphalt,sealed ground -> low vegetation,"regression, all cells",-1.7584827874781095,-2.469187426022321,-1.0477781489338978
+less asphalt,sealed ground -> bare soil,"regression, all cells",0.9542099821119161,0.30803021769539507,1.6003897465284371

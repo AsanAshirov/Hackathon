@@ -376,6 +376,224 @@ def main() -> None:
         fig.tight_layout()
         fig.savefig(FIG / "street_level.png", dpi=140)
         plt.close(fig)
+
+    # 10. three levers (only if step 8b has been run)
+    if (TABLES / "levers_summary.json").exists():
+        lev = json.loads((TABLES / "levers_summary.json").read_text(encoding="utf-8"))
+        per = pd.read_csv(TABLES / "levers_per_m2.csv").iloc[::-1]
+        colors = {"trees": "#1b9e77", "light roofs": "#7570b3", "less asphalt": "#d95f02"}
+        fig, axes = plt.subplots(1, 3, figsize=(20, 6.8), gridspec_kw=dict(width_ratios=[1.25, 1, 1.05]))
+        ax = axes[0]
+        y = np.arange(len(per))
+        ax.barh(y, per["effect_c"], color=[colors[k] for k in per["lever"]],
+                xerr=[per["effect_c"] - per["lo_c"], per["hi_c"] - per["effect_c"]], ecolor="black", capsize=3)
+        ax.set_yticks(y, [f"{c}\n({src})" for c, src in zip(per["change"], per["source"])], fontsize=8)
+        ax.axvline(0, color="black", linewidth=0.8)
+        for yi, v in zip(y, per["effect_c"]):
+            ax.text(1.2 if v < 0 else -1.2, yi, f"{v:+.1f}", va="center", ha="left" if v < 0 else "right", fontsize=9, fontweight="bold")
+        ax.set_xlim(per["lo_c"].min() - 1, 4.5)
+        ax.set_xlabel("change of the surface temperature of the treated square metre, deg C (95 % interval)")
+        ax.set_title("What treating one square metre does (late morning)", fontsize=10)
+        ax = axes[1]
+        names = ["trees", "light roofs", "less asphalt", "all three"]
+        for i, (scope, key) in enumerate((("city", "city"), ("persistent hotspots", "hotspots"))):
+            v = np.array([lev[key][k]["delta_lst_c"] for k in names])
+            lo, hi = np.array([lev[key][k]["lo_c"] for k in names]), np.array([lev[key][k]["hi_c"] for k in names])
+            x = np.arange(len(names)) + (i - 0.5) * 0.38
+            ax.bar(x, v, 0.36, yerr=[v - lo, hi - v], capsize=3, color=[colors.get(k, "#444444") for k in names],
+                   alpha=1.0 if i == 0 else 0.55, edgecolor="black", linewidth=0.5, label=scope)
+            for xi, vi in zip(x, v):
+                ax.text(xi, 0.04, f"{vi:.2f}", ha="center", va="bottom", fontsize=8)
+        import textwrap
+        ax.set_xticks(np.arange(len(names)), [k + "\n" + textwrap.fill(lev["definitions"].get(k, "added together"), 24) for k in names], fontsize=7.5)
+        ax.axhline(0, color="black", linewidth=0.8)
+        ax.set_ylim(top=0.25)
+        ax.set_ylabel("mean change of the LST anomaly, deg C")
+        ax.set_title("The scenario: solid = whole city, pale = persistent hotspots", fontsize=10)
+        ax = axes[2]
+        best = read("lever_best")
+        from matplotlib.colors import ListedColormap
+        ax.imshow(np.where(best > 0, best, np.nan), extent=EXTENT, cmap=ListedColormap([colors[k] for k in ("trees", "light roofs", "less asphalt")]),
+                  vmin=0.5, vmax=3.5, interpolation="nearest")
+        base_map(ax, d, "Which lever cools the cell most", labels=False)
+        bl = lev["best_lever"]["city"]
+        ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=colors[k]) for k in ("trees", "light roofs")],
+                  labels=[f"trees ({bl['best_trees_share']:.0%} of cells)", f"light roofs ({bl['best_light_roofs_share']:.0%})"],
+                  loc="lower left", fontsize=8, framealpha=0.9)
+        fig.suptitle("Associations across the city for the late-morning surface temperature - not a forecast", fontsize=10, y=0.995)
+        fig.tight_layout()
+        fig.savefig(FIG / "levers.png", dpi=140)
+        plt.close(fig)
+
+    # 11. places without shade and cool walks (only if step 12b has been run)
+    if (TABLES / "actions_summary.json").exists():
+        act = json.loads((TABLES / "actions_summary.json").read_text(encoding="utf-8"))
+        places = gpd.read_file(VECTORS / "open_places_shade.geojson").to_crs(C.CRS)
+        fig, axes = plt.subplots(2, 2, figsize=(16, 13), gridspec_kw=dict(height_ratios=[1.35, 1]))
+        ax = axes[0, 0]
+        stops = places[places["kind"] == "bus_stop"]
+        shaded, bare = stops[~stops["no_shade"].astype(bool)], stops[stops["no_shade"].astype(bool)]
+        ax.scatter(shaded.geometry.x, shaded.geometry.y, s=5, color="#4575b4", alpha=0.7, label=f"some shade ({len(shaded):,})")
+        ax.scatter(bare.geometry.x, bare.geometry.y, s=7, color="#d73027", label=f"no shade at 10:00, 13:00 and 16:00 ({len(bare):,})")
+        base_map(ax, d, f"Bus stops: {len(bare) / len(stops):.0%} stand in the sun all day (15 July)", labels=False)
+        ax.legend(fontsize=8, loc="lower left", framealpha=0.9)
+        ax = axes[0, 1]
+        im = ax.imshow(read("walk_to_metro_sun_share") * 100, extent=EXTENT, cmap="YlOrRd", vmin=20, vmax=100)
+        base_map(ax, d, "Share of the walk to the nearest metro station that is in the sun, 16:00 (%)", labels=False)
+        fig.colorbar(im, ax=ax, fraction=0.035, pad=0.01)
+        ax = axes[1, 0]
+        t = pd.DataFrame(act["open_places"]).sort_values("no_shade_share")
+        labels = {"bus_stop": "bus stops", "school": "school grounds", "kindergarten": "kindergarten grounds", "playground": "playgrounds"}
+        ax.barh([labels[k] for k in t["kind"]], t["no_shade_share"] * 100, color="#d73027")
+        for i, r in enumerate(t.itertuples()):
+            ax.text(r.no_shade_share * 100 + 0.6, i, f"{int(r.no_shade):,} of {int(r.places):,}", va="center", fontsize=9)
+        ax.set_xlim(0, t["no_shade_share"].max() * 100 * 1.25)
+        ax.set_xlabel("places with less than 10 % of the open ground in shade, %")
+        pk = act["parking"]
+        ax.set_title(f"Where people wait or play in the sun. Car parks: {pk['area_ha']:,.0f} ha, {pk['treeless_area_share']:.0%} of it treeless", fontsize=10)
+        ax = axes[1, 1]
+        w = pd.DataFrame(act["walks"]["access"])
+        w = w[w["hour"] == "16:00"]
+        dest = list(dict.fromkeys(w["destination"]))
+        x = np.arange(len(dest))
+        first = w[w["sun_penalty"] == w["sun_penalty"].min()].set_index("destination").loc[dest]
+        strong = w[w["sun_penalty"] == w["sun_penalty"].max()].set_index("destination").loc[dest]
+        for k, (vals, lab, col) in enumerate(((first["sun_share_shortest"], "shortest walk", "#d73027"),
+                                              (first["sun_share_cool_route"], "cool route (a metre of sun = 2 m)", "#fdae61"),
+                                              (strong["sun_share_cool_route"], "cool route (a metre of sun = 4 m)", "#abd9e9"))):
+            ax.bar(x + (k - 1) * 0.27, vals * 100, 0.26, color=col, label=lab)
+            for xi, v in zip(x + (k - 1) * 0.27, vals * 100):
+                ax.text(xi, v + 0.8, f"{v:.0f}", ha="center", fontsize=8)
+        ax.set_xticks(x, [f"{k}\n({first.loc[k, 'residents_within_walk_share']:.0%} of residents within {act['walks']['walk_m']} m)" for k in dest], fontsize=8)
+        ax.set_ylabel("share of the walk in the sun at 16:00, %")
+        ax.set_ylim(0, 85)
+        ax.set_title("Routing around the sun helps little: shade has to be built", fontsize=10)
+        ax.legend(fontsize=8, loc="upper right")
+        fig.tight_layout()
+        fig.savefig(FIG / "shade_actions.png", dpi=140)
+        plt.close(fig)
+
+    # 12. published studies of Tashkent (only if step 10b has been run)
+    if (TABLES / "published_tashkent.json").exists():
+        pub = json.loads((TABLES / "published_tashkent.json").read_text(encoding="utf-8"))
+        fig, axes = plt.subplots(1, 3, figsize=(19, 5.8))
+        ax = axes[0]
+        a = pub["muslimbekov_2026"]
+        keys = list(a["published"])
+        names = ["urban pixels,\nmean LST", "vegetated pixels,\nmean LST", "urban minus\nvegetated", "city mean minus\nvegetated"]
+        x = np.arange(len(keys))
+        ax.bar(x - 0.2, [a["published"][k] for k in keys], 0.38, color="#bdbdbd", label="published (Muslimbekov et al. 2026)")
+        ax.bar(x + 0.2, [a["ours"][0][k] for k in keys], 0.38, color="#d94801", label=f"ours, same thresholds ({a['ours'][0]['scenes']} scenes)")
+        for xi, k in zip(x, keys):
+            ax.text(xi - 0.2, a["published"][k] + 0.6, f"{a['published'][k]:.2f}", ha="center", fontsize=8)
+            ax.text(xi + 0.2, a["ours"][0][k] + 0.6, f"{a['ours'][0][k]:.2f}", ha="center", fontsize=8)
+        ax.set_xticks(x, names, fontsize=8)
+        ax.set_ylabel("deg C")
+        ax.set_ylim(0, 56)
+        ax.set_title("Summer 2025 composite: urban against vegetated pixels", fontsize=10)
+        ax.legend(fontsize=8, loc="upper right")
+        ax = axes[1]
+        arch = pd.read_csv(TABLES / "archive_scenes.csv")
+        hb = pd.DataFrame(pub["hydromet_2026"]["scenes"])
+        used = arch["date"].isin(hb.loc[hb["in_our_archive"], "date"])
+        ax.scatter(arch.loc[~used, "air_temp_overpass_c"], arch.loc[~used, "lst_median_c"], s=14, color="#9e9e9e", label="our archive, 2013-2026")
+        ax.scatter(arch.loc[used, "air_temp_overpass_c"], arch.loc[used, "lst_median_c"], s=45, color="#d94801", zorder=3,
+                   label="scenes used in the published period means")
+        for r in arch[used].itertuples():
+            ax.annotate(r.date, (r.air_temp_overpass_c, r.lst_median_c), xytext=(4, -9), textcoords="offset points", fontsize=7)
+        wth = pub["hydromet_2026"]["weather"]
+        ax.set_xlabel("air temperature at the overpass, deg C")
+        ax.set_ylabel("city median LST of the scene, deg C")
+        ax.set_title(f"A single scene follows the weather of its day (r = {wth['r_lst_vs_air_temperature']:.2f}, {wth['scenes']} scenes)", fontsize=10)
+        ax.legend(fontsize=8, loc="upper left")
+        ax = axes[2]
+        c = pd.DataFrame(pub["nurjanah_2026"]["ours_by_year"])
+        ax.plot(c["year"], c["sparse_km2"], marker="o", color="#6a3d9a")
+        rates, rpub = pub["nurjanah_2026"]["ours_rate_three_year_median_pct_per_year"], pub["nurjanah_2026"]["published"]["rate_pct_per_year"]
+        for per_, v in rates.items():
+            y0, y1 = (int(t) for t in per_.split("-"))
+            ax.axvspan(y0, y1, color="#f0f0f0" if y0 != 2017 else "#fde0dd", zorder=0)
+            ax.text((y0 + y1) / 2, c["sparse_km2"].min() - 6, f"ours {v:+.1f} %/yr" + (f"\npublished built-up\n{rpub[per_]:+.2f} %/yr" if per_ in rpub else ""),
+                    ha="center", va="top", fontsize=8)
+        ax.set_ylim(c["sparse_km2"].min() - 45, c["sparse_km2"].max() + 10)
+        ax.set_ylabel("city land with a summer NDVI below 0.2, km2")
+        ax.set_title("Vegetation was lost fastest in 2017-2022, when built-up growth peaked", fontsize=10)
+        fig.tight_layout()
+        fig.savefig(FIG / "published_studies.png", dpi=140)
+        plt.close(fig)
+
+    # 13. ground measurements and green spaces (only if steps 10b and 12c have been run)
+    green_file = TABLES / "green_spaces_summary.json"
+    pub_file = TABLES / "published_tashkent.json"
+    if green_file.exists() and pub_file.exists() and "mukhamedjanov_2024" in json.loads(pub_file.read_text(encoding="utf-8")):
+        from .s10b_published import FIELD_MONTHS, REFERENCE
+        pub = json.loads(pub_file.read_text(encoding="utf-8"))
+        gs = json.loads(green_file.read_text(encoding="utf-8"))
+        fig, axes = plt.subplots(2, 2, figsize=(15, 11))
+        ax = axes[0, 0]
+        field = pd.read_csv(REFERENCE / "mukhamedjanov_2024_green_spaces.csv")
+        y = field[list(FIELD_MONTHS.values())].mean(axis=1)
+        line = gs["field_line"]
+        xs = np.array([0, 90])
+        ax.axhline(0, color="#636363", lw=0.8)
+        ax.scatter(field["canopy_pct"], y, s=np.sqrt(field["area_ha"]) * 60, color="#238b45", alpha=0.75, edgecolor="white", label="one green space (size: area)")
+        ax.plot(xs, line["intercept_c"] + line["c_per_10pp_canopy"] / 10 * xs, color="#00441b", lw=1.6,
+                label=f"{line['c_per_10pp_canopy']:.2f} deg C per 10 points of canopy (r2 = {line['r2']:.2f})")
+        for v, lab in ((line["no_effect_at_canopy_pct"], "no effect"), (gs["cool_canopy_share"] * 100, "target of the paper")):
+            ax.axvline(v, color="#9e9e9e", ls="--", lw=0.9)
+            ax.text(v + 1, 3.6, f"{lab}\n{v:.0f} %", fontsize=8, va="top")
+        ax.set_xlabel("tree canopy over the green space, % (field survey)")
+        ax.set_ylabel("air at 1.5 m in the shade minus the forecast of the day, deg C")
+        ax.set_title("Measured on the ground in Tashkent, summer 2022\n(Mukhamedjanov, Isamukhamedova and Tang 2024; our fit)", fontsize=10)
+        ax.legend(fontsize=8, loc="lower left")
+        ax = axes[0, 1]
+        cls = pd.read_csv(TABLES / "green_spaces_by_class.csv")
+        x = np.arange(len(cls))
+        ax.axhline(0, color="#636363", lw=0.8)
+        ax.bar(x - 0.2, cls["mean_landsat_anomaly_c"], 0.38, color="#2b8cbe", label="surface from orbit (Landsat anomaly, sites of 1 ha or more)")
+        ax.bar(x + 0.2, cls["mean_field_rule_air_contrast_c"], 0.38, color="#d94801", label="air in the shade, predicted by the field line")
+        for xi, r in zip(x, cls.itertuples()):
+            ax.text(xi - 0.2, r.mean_landsat_anomaly_c - 0.25, f"{r.mean_landsat_anomaly_c:+.1f}", ha="center", va="top", fontsize=8)
+            ax.text(xi + 0.2, r.mean_field_rule_air_contrast_c + (0.15 if r.mean_field_rule_air_contrast_c > 0 else -0.25), f"{r.mean_field_rule_air_contrast_c:+.1f}",
+                    ha="center", va="bottom" if r.mean_field_rule_air_contrast_c > 0 else "top", fontsize=8)
+        ax.set_xticks(x, [f"{r.canopy_class}\n{r.green_spaces:.0f} sites, {r.area_ha:.0f} ha" for r in cls.itertuples()], fontsize=8)
+        ax.set_ylim(cls["mean_landsat_anomaly_c"].min() - 1.5, cls["mean_field_rule_air_contrast_c"].max() + 1.5)
+        ax.set_ylabel("deg C")
+        u = gs["under_break_even"]
+        ax.set_title(f"{gs['green_spaces']} mapped parks and gardens by canopy class: {u['share_of_area']:.0%} of the park area\n"
+                     f"is under {gs['break_even_canopy_share']:.0%} canopy - cool from orbit, not in the shade", fontsize=10)
+        ax.legend(fontsize=8, loc="lower left")
+        ax = axes[1, 0]
+        d = pd.DataFrame(pub["fayzullaev_2024"]["scenes"])
+        for col, lab, colr in (("published_km2", "published (Fayzullaev 2024)", "#737373"), ("ours_without_cropland_km2", "ours, same scenes and threshold, cropland removed", "#238b45"),
+                               ("ours_km2", "ours, all land", "#74c476")):
+            ax.plot(d["year"], d[col] / d[col].iloc[0] * 100, marker="o", color=colr, label=f"{lab}: {d[col].iloc[0]:.0f} to {d[col].iloc[-1]:.0f} km2")
+        ax.set_xticks(d["year"])
+        ax.set_ylim(40, 105)
+        ax.set_ylabel("green area (NDVI above 0.33), first scene = 100")
+        ra = pub["fayzullaev_2024"]["district_rank_agreement"]["ours_green_share_same_scene"]["rho"]
+        ax.set_title(f"Green area of the city on three June scenes; districts rank alike (rho = {ra:.2f})", fontsize=10)
+        ax.legend(fontsize=8, loc="lower left")
+        ax = axes[1, 1]
+        gd = pd.read_csv(TABLES / "green_by_district.csv")
+        norm = gs["districts"]["norm_m2_per_resident"]
+        ax.axvline(norm, color="#9e9e9e", ls="--", lw=0.9)
+        ax.text(norm + 0.4, gd["residents_within_walk_of_park_share"].max() * 100, f"planning norm\n{norm:.0f} m2", fontsize=8, va="top")
+        ax.scatter(gd["published_green_m2_per_resident_2022"], gd["residents_within_walk_of_park_share"] * 100,
+                   s=gd["residents_2025"] / 1500, color=np.where(gd["meets_norm_on_paper"] & (gd["residents_within_walk_of_park_share"] < 0.10), "#d94801", "#6a51a3"), alpha=0.8)
+        for r in gd.itertuples():
+            # three neighbours on the plot: the label of one of them goes to the left of its point
+            left = r.district == "Chilonzor"
+            ax.annotate(r.district, (r.published_green_m2_per_resident_2022, r.residents_within_walk_of_park_share * 100),
+                        xytext=(-9, 3) if left else (6, 3), ha="right" if left else "left", textcoords="offset points", fontsize=8)
+        ax.set_xlabel("green space per resident in 2022, m2 (Fayzullaev 2024)")
+        ax.set_xlim(gd["published_green_m2_per_resident_2022"].min() - 2, gd["published_green_m2_per_resident_2022"].max() + 5)
+        ax.set_ylabel(f"residents with a park of 1 ha or more within {gs['districts']['walk_m']} m on foot, %")
+        rho = gs["districts"]["rank_against_walking_access"]["published_green_m2_per_resident_2022"]["rho"]
+        ax.set_title(f"Square metres per resident do not tell who can walk to a park (rho = {rho:+.2f})", fontsize=10)
+        fig.tight_layout()
+        fig.savefig(FIG / "ground_check.png", dpi=140)
+        plt.close(fig)
     print("figures:", sorted(p.name for p in FIG.glob("*.png")))
 
 

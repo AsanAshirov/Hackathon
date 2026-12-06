@@ -1,0 +1,256 @@
+{
+ "label": "association across the city for late-morning land surface temperature; not a forecast",
+ "definitions": {
+  "trees": "+10 points of canopy where it fits",
+  "light roofs": "50% of the roof area to albedo 0.55",
+  "less asphalt": "25% of the sealed ground that is neither building nor road to low vegetation"
+ },
+ "regression": {
+  "cells": 52631,
+  "r2_within": 0.35676434801612367,
+  "fixed_effects": "3 km blocks",
+  "se": "clustered by block",
+  "coefficients": {
+   "canopy_frac": {
+    "value": -9.787288334147215,
+    "lo": -10.723340980856953,
+    "hi": -8.851235687437477
+   },
+   "bldg_frac": {
+    "value": 1.5136340963750117,
+    "lo": 0.47999696442931383,
+    "hi": 2.5472712283207093
+   },
+   "road_frac": {
+    "value": -0.11899295480052378,
+    "lo": -1.4553704436999266,
+    "hi": 1.2173845340988791
+   },
+   "sealed_other": {
+    "value": 1.7584827874781095,
+    "lo": 1.0477781489338978,
+    "hi": 2.469187426022321
+   },
+   "wc_bare": {
+    "value": 2.7126927695900256,
+    "lo": 1.8043476379161647,
+    "hi": 3.6210379012638865
+   },
+   "water_frac": {
+    "value": -6.078878496722942,
+    "lo": -9.243872424639255,
+    "hi": -2.91388456880663
+   },
+   "albedo": {
+    "value": -17.10760354905204,
+    "lo": -25.0420733355612,
+    "hi": -9.173133762542882
+   },
+   "industrial_frac": {
+    "value": 1.5195479653247903,
+    "lo": 0.9084050684885934,
+    "hi": 2.1306908621609875
+   }
+  }
+ },
+ "albedo_slope_c_per_0_1": {
+  "built_up_cells": {
+   "value": -3.1939566381893902,
+   "lo": -3.5958168857359873,
+   "hi": -2.7920963906427936
+  },
+  "all_cells": {
+   "value": -1.7107603549052042,
+   "lo": -2.50420733355612,
+   "hi": -0.9173133762542882
+  },
+  "cells_with_few_buildings": {
+   "value": 3.9158853775967533,
+   "lo": 1.8066184497881044,
+   "hi": 6.025152305405403
+  },
+  "energy_balance_of_a_roof": {
+   "lo": -4.722222222222222,
+   "value": -3.8636363636363633,
+   "hi": -3.4
+  }
+ },
+ "roof_albedo_now": 0.24353119730949402,
+ "per_m2": [
+  {
+   "lever": "trees",
+   "change": "bare or sealed ground under a tree crown",
+   "source": "regression, all cells",
+   "effect_c": -9.787288334147215,
+   "lo_c": -10.723340980856953,
+   "hi_c": -8.851235687437477
+  },
+  {
+   "lever": "light roofs",
+   "change": "roof albedo 0.24 -> 0.55",
+   "source": "regression, built-up cells",
+   "effect_c": -9.788480667512962,
+   "lo_c": -11.020056956658122,
+   "hi_c": -8.556904378367802
+  },
+  {
+   "lever": "light roofs",
+   "change": "roof albedo 0.24 -> 0.55",
+   "source": "regression, all cells",
+   "effect_c": -5.242946776581831,
+   "lo_c": -7.674614232037287,
+   "hi_c": -2.811279321126374
+  },
+  {
+   "lever": "light roofs",
+   "change": "roof albedo 0.24 -> 0.55",
+   "source": "energy balance of the roof",
+   "effect_c": -11.840840103951368,
+   "lo_c": -14.47213790482945,
+   "hi_c": -10.419939291477204
+  },
+  {
+   "lever": "less asphalt",
+   "change": "sealed ground -> low vegetation",
+   "source": "regression, all cells",
+   "effect_c": -1.7584827874781095,
+   "lo_c": -2.469187426022321,
+   "hi_c": -1.0477781489338978
+  },
+  {
+   "lever": "less asphalt",
+   "change": "sealed ground -> bare soil",
+   "source": "regression, all cells",
+   "effect_c": 0.9542099821119161,
+   "lo_c": 0.30803021769539507,
+   "hi_c": 1.6003897465284371
+  }
+ ],
+ "city": {
+  "trees": {
+   "delta_lst_c": -0.9473357200622559,
+   "lo_c": -1.0379384756088257,
+   "hi_c": -0.8567327857017517,
+   "treated_ha": 4126.36962890625
+  },
+  "light roofs": {
+   "delta_lst_c": -1.000967264175415,
+   "lo_c": -1.1269079446792603,
+   "hi_c": -0.8750266432762146,
+   "treated_ha": 4139.7099609375
+  },
+  "less asphalt": {
+   "delta_lst_c": -0.19264701008796692,
+   "lo_c": -0.2705068290233612,
+   "hi_c": -0.11478722095489502,
+   "treated_ha": 4670.365234375
+  },
+  "all three": {
+   "delta_lst_c": -2.1409499645233154,
+   "lo_c": -2.4353532791137695,
+   "hi_c": -1.8465466499328613,
+   "treated_ha": 12936.4453125
+  }
+ },
+ "hotspots": {
+  "trees": {
+   "delta_lst_c": -0.9063024520874023,
+   "lo_c": -0.99298095703125,
+   "hi_c": -0.8196239471435547,
+   "treated_ha": 199.44085693359375
+  },
+  "light roofs": {
+   "delta_lst_c": -1.1546015739440918,
+   "lo_c": -1.2998722791671753,
+   "hi_c": -1.0093308687210083,
+   "treated_ha": 227.41748046875
+  },
+  "less asphalt": {
+   "delta_lst_c": -0.16769368946552277,
+   "lo_c": -0.23546840250492096,
+   "hi_c": -0.09991896152496338,
+   "treated_ha": 205.39125061035156
+  },
+  "all three": {
+   "delta_lst_c": -2.22859787940979,
+   "lo_c": -2.5283215045928955,
+   "hi_c": -1.9288737773895264,
+   "treated_ha": 632.2495727539062
+  }
+ },
+ "light_roofs_city_energy_balance_c": -1.2108410596847534,
+ "trees_city_step8_model_c": {
+  "canopy only": -0.5696002379377128,
+  "matched response": -1.2192457140588395
+ },
+ "best_lever": {
+  "city": {
+   "best_trees_share": 0.5104596150557656,
+   "best_light_roofs_share": 0.4893503828542114,
+   "best_less_asphalt_share": 0.0,
+   "no_lever_share": 0.00019000209002299024,
+   "no_room_for_trees_share": 0.009557105128156409
+  },
+  "persistent hotspots": {
+   "best_trees_share": 0.5829259119969914,
+   "best_light_roofs_share": 0.41707408800300866,
+   "best_less_asphalt_share": 0.0,
+   "no_lever_share": 0.0,
+   "no_room_for_trees_share": 0.0571643474990598
+  }
+ },
+ "canopy_by_distance_to_water": [
+  {
+   "distance_to_water": "nearest third",
+   "from_m": 3.3333332538604736,
+   "to_m": 277.6685791015625,
+   "canopy_c_per_10pp": -0.8405393807801075,
+   "lo": -0.9470460617559585,
+   "hi": -0.7340326998042564,
+   "ndvi_per_unit_canopy": 0.4530026942226961
+  },
+  {
+   "distance_to_water": "middle third",
+   "from_m": 277.6685791015625,
+   "to_m": 638.2788696289062,
+   "canopy_c_per_10pp": -1.0448729626019622,
+   "lo": -1.152585130754089,
+   "hi": -0.9371607944498351,
+   "ndvi_per_unit_canopy": 0.3944550934187469
+  },
+  {
+   "distance_to_water": "farthest third",
+   "from_m": 638.2788696289062,
+   "to_m": 2124.298583984375,
+   "canopy_c_per_10pp": -0.9963922236203073,
+   "lo": -1.14014522522294,
+   "hi": -0.8526392220176746,
+   "ndvi_per_unit_canopy": 0.3243640073453426
+  }
+ ],
+ "canopy_slope_vs_scene_heat": {
+  "scenes": 11,
+  "r": -0.14433464317037148,
+  "coolest_scene": {
+   "scene": "20260829",
+   "city_median_lst_c": 42.819515228271484,
+   "canopy_c_per_10pp": -0.8967864217454118,
+   "albedo_c_per_0_1": -1.3294765901034373,
+   "sealed_c": 1.2585494881068893
+  },
+  "hottest_scene": {
+   "scene": "20250725",
+   "city_median_lst_c": 49.88950729370117,
+   "canopy_c_per_10pp": -0.9688272236155395,
+   "albedo_c_per_0_1": -1.0161315228175636,
+   "sealed_c": 1.9975050831025156
+  }
+ },
+ "limitations": [
+  "Cross-sectional associations: places with more canopy or brighter roofs differ in other ways too.",
+  "Surface temperature at about 11:04; air temperature and the evening respond less.",
+  "Bright metal roofs have a low emissivity and read colder from space than they are, so the regression may overstate light roofs; the energy-balance estimate does not have this problem.",
+  "Low vegetation cools only while it is watered; unwatered ground behaves like bare soil, which is hotter than asphalt here.",
+  "Effects are added; shading of roofs by trees and other interactions are not modelled."
+ ]
+}

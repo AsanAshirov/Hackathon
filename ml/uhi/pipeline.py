@@ -9,10 +9,13 @@ Steps
     0 download ancillary data      5 90 m analysis table              10 trends 2013-2026 (large download)
     1 Landsat windows              6 correlation, OLS, LightGBM+SHAP  11 MODIS: second sensor, afternoon, night
     2 OSM districts and layers     7 priority index                   12 street level: 10 m heat, shade, streets, tiles
-    3 layers on the 30 m grid      8 canopy scenarios                 13 web export
+    3 layers on the 30 m grid      8 canopy scenarios, three levers   13 web export
     4 LST, hotspots, persistence   9 validation report                14 figures
 
 Steps 10, 11 and 12 are optional and independent of each other; 13 and 14 use whatever has been built.
+Three steps have follow-up parts that run right after them: 8b three levers (trees, light roofs, less asphalt),
+10b comparison with published Tashkent studies and field measurements, 12b places without shade, car parks,
+planting plan, cool walks, 12c parks against the field-measured canopy rule and green space per resident.
 
 Additions from the literature review (optional; they read the outputs of steps 4-8 and change none of them)
     15 metal roofs: emissivity sensitivity     18 sky view factor and shadows as drivers (experiment; needs 12's cache)
@@ -34,6 +37,7 @@ STEPS = {
     15: "s15_emissivity", 16: "s16_cool_surfaces", 17: "s17_vulnerability", 18: "s18_drivers", 19: "s19_benchmarks",
     20: "s20_parks", 21: "s21_green_norm",
 }
+FOLLOW_UP = {8: ["s08b_levers"], 10: ["s10b_published"], 12: ["s12b_actions", "s12c_green_spaces"]}  # run right after the step
 
 
 def main() -> None:
@@ -46,11 +50,12 @@ def main() -> None:
     import sys
     argv = sys.argv
     for k in todo:
-        print(f"\n===== step {k}: {STEPS[k]} =====", flush=True)
-        t0 = time.time()
-        sys.argv = [STEPS[k]]  # the step modules parse their own (empty) command line
-        importlib.import_module(f"uhi.{STEPS[k]}").main()
-        print(f"===== step {k} done in {time.time() - t0:.0f} s =====", flush=True)
+        for name in [STEPS[k]] + FOLLOW_UP.get(k, []):
+            print(f"\n===== step {k}: {name} =====", flush=True)
+            t0 = time.time()
+            sys.argv = [name]  # the step modules parse their own (empty) command line
+            importlib.import_module(f"uhi.{name}").main()
+            print(f"===== step {k} ({name}) done in {time.time() - t0:.0f} s =====", flush=True)
     sys.argv = argv
 
 

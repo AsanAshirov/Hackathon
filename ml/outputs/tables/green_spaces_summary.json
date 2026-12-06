@@ -1,0 +1,274 @@
+{
+ "source": "OpenStreetMap parks and gardens of 0.1 ha or more that are not marked private",
+ "field_line": {
+  "source": "Mukhamedjanov, Isamukhamedova and Tang 2024: air at 1.5 m in the shade against the forecast, 30 sites, mean of three visits",
+  "intercept_c": 2.800422431906761,
+  "c_per_10pp_canopy": -0.6521561601779065,
+  "lo": -0.7379797168306446,
+  "hi": -0.5695540177442905,
+  "r2": 0.9055304210649167,
+  "no_effect_at_canopy_pct": 42.94097952157369
+ },
+ "break_even_canopy_share": 0.45,
+ "cool_canopy_share": 0.75,
+ "crown": "medium crown, 8 m",
+ "residents_within_m": 300,
+ "green_spaces": 91,
+ "area_ha": 510.64493149302626,
+ "named": 47,
+ "under_break_even": {
+  "green_spaces": 46,
+  "share_of_green_spaces": 0.5054945054945055,
+  "area_ha": 325.7415447236571,
+  "share_of_area": 0.6379022381975913
+ },
+ "at_cool_rule": {
+  "green_spaces": 10,
+  "share_of_area": 0.063056229691201
+ },
+ "trees_to_45pct_canopy": 19578,
+ "trees_to_75pct_canopy": 42915,
+ "by_class": [
+  {
+   "canopy_class": "under 20 %",
+   "green_spaces": 23,
+   "area_ha": 224.11930858034168,
+   "mean_canopy_share": 0.07279585173852043,
+   "mean_shade_13": 0.07738269129993912,
+   "mean_landsat_anomaly_c": -2.914482399396519,
+   "with_landsat": 14,
+   "mean_street_level_anomaly_c": -2.3304298676406474,
+   "mean_field_rule_air_contrast_c": 2.3256798004400245,
+   "trees_to_45pct_canopy": 17610,
+   "trees_to_75pct_canopy": 31059,
+   "area_share": 0.43889461102661
+  },
+  {
+   "canopy_class": "20 to 45 %",
+   "green_spaces": 23,
+   "area_ha": 101.62223614331555,
+   "mean_canopy_share": 0.3331654480357541,
+   "mean_shade_13": 0.36999084365137197,
+   "mean_landsat_anomaly_c": -4.423257989894434,
+   "with_landsat": 11,
+   "mean_street_level_anomaly_c": -4.608964777118665,
+   "mean_field_rule_air_contrast_c": 0.6276634389572691,
+   "trees_to_45pct_canopy": 1968,
+   "trees_to_75pct_canopy": 8064,
+   "area_share": 0.19900762717098144
+  },
+  {
+   "canopy_class": "45 to 75 %",
+   "green_spaces": 35,
+   "area_ha": 152.70404267849722,
+   "mean_canopy_share": 0.6080279405234706,
+   "mean_shade_13": 0.6403629925614442,
+   "mean_landsat_anomaly_c": -5.44327857093679,
+   "with_landsat": 17,
+   "mean_street_level_anomaly_c": -5.284201765950679,
+   "mean_field_rule_air_contrast_c": -1.1648692378199101,
+   "trees_to_45pct_canopy": 0,
+   "trees_to_75pct_canopy": 3792,
+   "area_share": 0.29904153211120754
+  },
+  {
+   "canopy_class": "75 % or more",
+   "green_spaces": 10,
+   "area_ha": 32.199344090871875,
+   "mean_canopy_share": 0.8131231031422314,
+   "mean_shade_13": 0.8283750398832359,
+   "mean_landsat_anomaly_c": -6.884389448999049,
+   "with_landsat": 7,
+   "mean_street_level_anomaly_c": -6.688463158341764,
+   "mean_field_rule_air_contrast_c": -2.502409975065053,
+   "trees_to_45pct_canopy": 0,
+   "trees_to_75pct_canopy": 0,
+   "area_share": 0.06305622969120102
+  }
+ ],
+ "landsat_c_per_10pp_canopy": {
+  "n": 49,
+  "value": -0.545257786362018,
+  "lo": -0.7548452859423487,
+  "hi": -0.3419156144798424,
+  "r2": 0.3799182822810647,
+  "note": "green spaces of 1 ha or more"
+ },
+ "districts": {
+  "norm_m2_per_resident": 17.0,
+  "walk_m": 800,
+  "park_min_ha": 1.0,
+  "table": [
+   {
+    "district": "Bektemir",
+    "residents_2025": 65514.0,
+    "canopy_m2_per_resident": 26.145079677626157,
+    "park_m2_per_resident": 8.738825841947218,
+    "parks_and_gardens": 3,
+    "park_area_under_45pct_canopy_share": 1.0,
+    "published_green_m2_per_resident_2022": 39.945087890625,
+    "residents_within_walk_of_park_share": 0.0242214785505567,
+    "mostly_shaded_walk_share": 0.2737774679004986,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Sergeli",
+    "residents_2025": 173156.0,
+    "canopy_m2_per_resident": 19.951084571138164,
+    "park_m2_per_resident": 0.3974414573761221,
+    "parks_and_gardens": 5,
+    "park_area_under_45pct_canopy_share": 0.9406365538474114,
+    "published_green_m2_per_resident_2022": 18.859847781569968,
+    "residents_within_walk_of_park_share": 0.05345650688126143,
+    "mostly_shaded_walk_share": 0.13080956633069624,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Yashnobod",
+    "residents_2025": 309730.0,
+    "canopy_m2_per_resident": 25.401095308817357,
+    "park_m2_per_resident": 3.2760095214305784,
+    "parks_and_gardens": 10,
+    "park_area_under_45pct_canopy_share": 0.967886807019442,
+    "published_green_m2_per_resident_2022": 24.838498743267508,
+    "residents_within_walk_of_park_share": 0.061996310716722756,
+    "mostly_shaded_walk_share": 0.14425582034191473,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Shayxontohur",
+    "residents_2025": 369635.0,
+    "canopy_m2_per_resident": 9.666038795027527,
+    "park_m2_per_resident": 1.0864494898430883,
+    "parks_and_gardens": 8,
+    "park_area_under_45pct_canopy_share": 0.9694373227834606,
+    "published_green_m2_per_resident_2022": 5.613707193229901,
+    "residents_within_walk_of_park_share": 0.08993390494436039,
+    "mostly_shaded_walk_share": 0.33952496411453703,
+    "meets_norm_on_paper": false
+   },
+   {
+    "district": "Yunusobod",
+    "residents_2025": 385199.0,
+    "canopy_m2_per_resident": 21.47800552441725,
+    "park_m2_per_resident": 2.6989082010982157,
+    "parks_and_gardens": 13,
+    "park_area_under_45pct_canopy_share": 0.17249222385370802,
+    "published_green_m2_per_resident_2022": 13.666076044568245,
+    "residents_within_walk_of_park_share": 0.0975782029378641,
+    "mostly_shaded_walk_share": 0.24447261695098865,
+    "meets_norm_on_paper": false
+   },
+   {
+    "district": "Olmazor",
+    "residents_2025": 412011.03125,
+    "canopy_m2_per_resident": 13.238268119793213,
+    "park_m2_per_resident": 0.7775550109501677,
+    "parks_and_gardens": 4,
+    "park_area_under_45pct_canopy_share": 0.9207686828948781,
+    "published_green_m2_per_resident_2022": 6.5233520103761355,
+    "residents_within_walk_of_park_share": 0.10697897951017503,
+    "mostly_shaded_walk_share": 0.37932519618388255,
+    "meets_norm_on_paper": false
+   },
+   {
+    "district": "Yangihayot",
+    "residents_2025": 188221.0,
+    "canopy_m2_per_resident": 16.736907677676772,
+    "park_m2_per_resident": 1.560959247310798,
+    "parks_and_gardens": 3,
+    "park_area_under_45pct_canopy_share": 0.3974434447169114,
+    "published_green_m2_per_resident_2022": 19.766666666666666,
+    "residents_within_walk_of_park_share": 0.1464116950413521,
+    "mostly_shaded_walk_share": 0.571651923549172,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Uchtepa",
+    "residents_2025": 301653.0,
+    "canopy_m2_per_resident": 17.2919919576467,
+    "park_m2_per_resident": 0.3684484478368432,
+    "parks_and_gardens": 4,
+    "park_area_under_45pct_canopy_share": 0.5109342515172626,
+    "published_green_m2_per_resident_2022": 8.765083245890171,
+    "residents_within_walk_of_park_share": 0.1621142586833663,
+    "mostly_shaded_walk_share": 0.4759086745620553,
+    "meets_norm_on_paper": false
+   },
+   {
+    "district": "Chilonzor",
+    "residents_2025": 276680.0,
+    "canopy_m2_per_resident": 25.868241289576407,
+    "park_m2_per_resident": 1.7384245294504022,
+    "parks_and_gardens": 9,
+    "park_area_under_45pct_canopy_share": 0.7003479282088942,
+    "published_green_m2_per_resident_2022": 20.192229182295574,
+    "residents_within_walk_of_park_share": 0.16544587128832441,
+    "mostly_shaded_walk_share": 0.43516940287239153,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Mirzo Ulug'bek",
+    "residents_2025": 337090.03125,
+    "canopy_m2_per_resident": 30.12312827034988,
+    "park_m2_per_resident": 1.131296979707026,
+    "parks_and_gardens": 14,
+    "park_area_under_45pct_canopy_share": 0.3241044228993433,
+    "published_green_m2_per_resident_2022": 22.283164012738855,
+    "residents_within_walk_of_park_share": 0.16851451030026993,
+    "mostly_shaded_walk_share": 0.5558350304232128,
+    "meets_norm_on_paper": true
+   },
+   {
+    "district": "Yakkasaroy",
+    "residents_2025": 139687.0,
+    "canopy_m2_per_resident": 19.428794375997768,
+    "park_m2_per_resident": 1.5303329071160567,
+    "parks_and_gardens": 10,
+    "park_area_under_45pct_canopy_share": 0.08374172875115375,
+    "published_green_m2_per_resident_2022": 12.111107258064516,
+    "residents_within_walk_of_park_share": 0.2344839964249324,
+    "mostly_shaded_walk_share": 0.3277214734225383,
+    "meets_norm_on_paper": false
+   },
+   {
+    "district": "Mirobod",
+    "residents_2025": 154172.0,
+    "canopy_m2_per_resident": 18.20693770593882,
+    "park_m2_per_resident": 1.347946458735128,
+    "parks_and_gardens": 8,
+    "park_area_under_45pct_canopy_share": 0.58964276939484,
+    "published_green_m2_per_resident_2022": 6.941859589041096,
+    "residents_within_walk_of_park_share": 0.36124806537945087,
+    "mostly_shaded_walk_share": 0.2825152164978541,
+    "meets_norm_on_paper": false
+   }
+  ],
+  "rank_against_walking_access": {
+   "published_green_m2_per_resident_2022": {
+    "rho": -0.2937062937062937,
+    "p": 0.3541476412329215
+   },
+   "canopy_m2_per_resident": {
+    "rho": -0.06993006993006995,
+    "p": 0.8290236405313092
+   },
+   "park_m2_per_resident": {
+    "rho": -0.20979020979020982,
+    "p": 0.512840943181826
+   }
+  },
+  "meet_norm_on_paper_but_under_10pct_can_walk": [
+   "Bektemir",
+   "Sergeli",
+   "Yashnobod"
+  ]
+ },
+ "limitations": [
+  "Parks and gardens come from OpenStreetMap; courtyards and unmapped squares are missing, so counts are lower bounds.",
+  "The field line comes from 30 sites measured in one summer against a weather forecast; applied to other parks it is an estimate.",
+  "Canopy in the paper is outlined by hand on imagery; ours comes from a 1 m canopy-height map. The two are close but not identical.",
+  "Green spaces under 1 ha are smaller than a Landsat thermal pixel: they have a modelled 10 m value only.",
+  "Trees are counted with one crown size and the whole area of the site, ponds and paths included."
+ ]
+}
