@@ -5,6 +5,7 @@
 | **Event** | Uzspace Hackathon 2026, Tashkent, 5-6 December 2026 |
 | **Challenge** | Challenge 3 - Urban Heat Islands: an urban overheating map |
 | **Team** | Centrum Heat |
+| **Demo video** | [Watch the demo on YouTube](https://youtu.be/Hu6OfHVDQe0) |
 | **Members** | Ashirov Asan (ML Engineer), Axmedov Feruzbek (Software Engineer), Axmedov Amirshoh (Product Manager), Baxtiyorov Botirxo'ja (Project Manager) |
 
 An urban overheating map of Tashkent from open satellite data: where the city overheats, whether it
