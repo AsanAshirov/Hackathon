@@ -31,6 +31,8 @@ brief and against a second satellite.
 | 6. Running the prototype and reproducing the results | [Run](#run) |
 | 7. Disclosure of AI-assisted components | [Disclosure of AI-assisted components](#disclosure-of-ai-assisted-components) |
 
+**Technical paper (10 pages, 48 references with DOIs):** [Persistent Urban Overheating in Tashkent from Landsat 8/9: Hotspots, Drivers, Validation and Priorities for Cooling](docs/paper/Centrum_Heat_Tashkent_urban_heat_2026.pdf)
+
 Evidence for the jury's criteria: validation in [Validation](#validation) and
 [`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validation_report.md); limitations in
 [Limitations](#limitations); exportable results (GeoTIFF, GeoJSON, CSV) in [`ml/outputs/`](ml/outputs/).
@@ -56,7 +58,7 @@ The ML outputs contract lives in [`docs/data_contract.md`](docs/data_contract.md
 9. [Method in brief](#method-in-brief)
 10. [Validation](#validation)
 11. [Limitations](#limitations)
-12. [References](#references)
+12. [References](#references) and the [technical paper](docs/paper/Centrum_Heat_Tashkent_urban_heat_2026.pdf)
 13. [Team](#team)
 14. [Disclosure of AI-assisted components](#disclosure-of-ai-assisted-components)
 15. [Data credits](#data-credits)
@@ -426,11 +428,15 @@ The complete list is in [methodology, section 13](docs/methodology.md#13-limitat
 
 ## References
 
+The full numbered reference list, 48 entries with DOIs checked against Crossref and DataCite (data
+products, methods, studies of Tashkent and of other dry cities), is in the
+[technical paper](docs/paper/Centrum_Heat_Tashkent_urban_heat_2026.pdf).
+
 Studies of Tashkent whose figures are repeated or compared in
 [methodology, section 12](docs/methodology.md#12-validation-following-the-organisers-four-stages):
 
 - Shipilova et al. (2026), supplementary district tables of land surface temperature 2024-2026 (Figshare).
-- Muslimbekov et al. (2026). BIO Web of Conferences 257, 01020.
+- Muslimbekov, B., Mukumov, A., Yuldoshev, J., Mirjalalov, N., Egamberdiev, A., Choriyev, A. (2026). Assessment of urban heat island intensity in Tashkent city using Landsat 8/9. BIO Web of Conferences 257, 01020. https://doi.org/10.1051/bioconf/202625701020
 - Hydrometeorology and Environmental Monitoring (2026), issue 2: LST of Tashkent by period.
 - Nurjanah et al. (2026). Korean Journal of Remote Sensing 42(5-2).
 - Fayzullaev, S. (2024). Evaluation of the changes, adequacies and accessibilities of urban green areas: the case study of Tashkent (in Turkish, English title as given in the thesis). MSc thesis, Akdeniz University, Antalya.
@@ -439,9 +445,22 @@ Studies of Tashkent whose figures are repeated or compared in
 - Ruziev, D., Babajanonov, F., Zokirov, I. (2026). Impact of climate change on meteorological trends in the Chirchik River basin: an analysis of 2008-2024. Journal of Hydraulic and Environmental Engineering 4(1).
 - Kreuzberg, E. Characterizing urban changes in post-Soviet Central Asian cities through urban morphology: a case study of Tashkent, Uzbekistan, and Almaty, Kazakhstan. MSc thesis report GIRS-2024-20, Wageningen University.
 
-Other dry cities, for context: Gourfi et al. (2022), Remote Sensing 14, 3935 (Marrakesh); Olgun et al.
-(2025), Land 14, 1274 (Phoenix and Tucson); Grace et al. (2025), Land 14, 1686 (Perth). Methods and
-their sources are listed in [methodology, section 14](docs/methodology.md#14-what-is-ours-what-is-reused-what-was-ai-assisted).
+Other dry cities, for context:
+
+- Gourfi, A., Taïbi, A. N., Salhi, S., El Hannani, M., Boujrouf, S. (2022). The surface urban heat island and key mitigation factors in arid climate cities, case of Marrakesh, Morocco. Remote Sensing 14(16), 3935. https://doi.org/10.3390/rs14163935
+- Olgun, R., Karakuş, N., Selim, S., et al. (2025). Impacts of landscape composition on land surface temperature in expanding desert cities: a case study in Arizona, USA. Land 14(6), 1274. https://doi.org/10.3390/land14061274
+- Grace, B., Bolleter, J., Barghchi, M., Lund, J. (2025). Unpacking park cool island effects using remote-sensed, measured and modelled microclimatic data. Land 14(8), 1686. https://doi.org/10.3390/land14081686
+
+Methods, with the original publications:
+
+- LST product: Cook et al. (2014), https://doi.org/10.3390/rs61111244; Malakar et al. (2018), https://doi.org/10.1109/TGRS.2018.2824828
+- Indices: NDVI, Tucker (1979), https://doi.org/10.1016/0034-4257(79)90013-0; NDBI, Zha et al. (2003), https://doi.org/10.1080/01431160304987; MNDWI, Xu (2006), https://doi.org/10.1080/01431160600589179; albedo, Liang (2001), https://doi.org/10.1016/S0034-4257(00)00205-4
+- Model and attribution: LightGBM, Ke et al. (2017), NeurIPS 30; SHAP, Lundberg and Lee (2017), NeurIPS 30; TreeSHAP, Lundberg et al. (2020), https://doi.org/10.1038/s42256-019-0138-9; spatial cross-validation, Roberts et al. (2017), https://doi.org/10.1111/ecog.02881
+- Trends: Sen (1968), https://doi.org/10.1080/01621459.1968.10480934; Mann (1945), https://doi.org/10.2307/1907187; Benjamini and Hochberg (1995), https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+- Hot-spot statistic for comparison: Getis and Ord (1992), https://doi.org/10.1111/j.1538-4632.1992.tb00261.x
+- Thermal sharpening baseline: Kustas et al. (2003), https://doi.org/10.1016/S0034-4257(03)00036-1; Agam et al. (2007), https://doi.org/10.1016/j.rse.2006.10.006
+
+What is ours, what is reused and what was AI-assisted is listed in [methodology, section 14](docs/methodology.md#14-what-is-ours-what-is-reused-what-was-ai-assisted).
 
 ## Team
 
