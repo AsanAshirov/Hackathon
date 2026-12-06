@@ -5,6 +5,7 @@
 | **Event** | Uzspace Hackathon 2026, Tashkent, 5-6 December 2026 |
 | **Challenge** | Challenge 3 - Urban Heat Islands: an urban overheating map |
 | **Team** | Centrum Heat |
+| **Live demo** | **http://199.247.2.127/** (the interactive map; plain HTTP, no account needed) |
 | **Demo video** | [Watch the demo on YouTube](https://youtu.be/Hu6OfHVDQe0) |
 | **Members** | Ashirov Asan (ML Engineer), Axmedov Feruzbek (Software Engineer), Axmedov Amirshoh (Product Manager), Baxtiyorov Botirxo'ja (Project Manager) |
 
@@ -304,6 +305,12 @@ cd frontend && npm run build && cd ..
 .venv/bin/uvicorn backend.app.main:app --reload --port 8010
 cd frontend && npm run dev                                  # http://localhost:5173  (/api proxied to :8010)
 ```
+
+**Live deployment.** The same build runs at http://199.247.2.127/ on a Vultr cloud server (4 vCPU, 8 GB RAM,
+Frankfurt, Ubuntu 24.04): `uvicorn backend.app.main:app` with 4 workers as a systemd service behind nginx
+(gzip, short cache for the static layers). It was set up with exactly the commands above; the 14 dashboard
+tests pass on the server. The address is plain HTTP; if a browser or security tool blocks it, run the map
+locally with the commands above.
 
 If the API is down the frontend falls back to the static files in `data/` (footer shows "Static
 mode"): everything works except the 30 m pixel statistics of drawn areas. After rebuilding `data/`
