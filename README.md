@@ -1,10 +1,39 @@
 # Centrum Heat: Tashkent urban heat map
 
-**Uzspace Hackathon 2026, Challenge 3 - Urban Heat Islands.** An urban overheating map of Tashkent
-from open satellite data: where the city overheats, whether it is the same place every summer, what
-those places are made of, who lives there, and where cooling helps most people.
+| | |
+|---|---|
+| **Event** | Uzspace Hackathon 2026, Tashkent, 5-6 December 2026 |
+| **Challenge** | Challenge 3 - Urban Heat Islands: an urban overheating map |
+| **Team** | Centrum Heat |
+| **Members** | Ashirov Asan (ML Engineer), Axmedov Feruzbek (Software Engineer), Axmedov Amirshoh (Product Manager), Baxtiyorov Botirxo'ja (Project Manager) |
+
+An urban overheating map of Tashkent from open satellite data: where the city overheats, whether it
+is the same place every summer, what those places are made of, who lives there, and where cooling
+helps most people.
+
+**In one sentence:** Centrum Heat helps the Tashkent hokimiyat and its greening and planning
+departments decide where to plant trees, shade bus stops and lighten roofs first, using Landsat 8/9
+land surface temperature and an explainable model of 51 urban factors, verified on two summer scenes
+kept out of the analysis (92 % of hotspot pixels hot again), on 14 of 14 reference zones of the
+brief and against a second satellite.
 
 `Python 3.12` | `Node 20+` | `101 automated tests (87 ML + 14 dashboard)` | `open data only, no API keys` | `results committed with the code`
+
+**Where each required README item is answered**
+
+| Required item | Section |
+|---|---|
+| 1. Team name and selected challenge | the table above |
+| 2. Team members and their roles | [Team](#team) |
+| 3. Project description and proposed solution | [Key numbers](#key-numbers), [Findings](#findings), [How it works](#how-it-works), [The map](#the-map) |
+| 4. Methodology and data sources | [Method in brief](#method-in-brief), [Data sources](#data-sources), [`docs/methodology.md`](docs/methodology.md) |
+| 5. Dependencies and installation | [Run](#run); [`requirements.txt`](requirements.txt), [`ml/requirements.txt`](ml/requirements.txt), [`frontend/package.json`](frontend/package.json) |
+| 6. Running the prototype and reproducing the results | [Run](#run) |
+| 7. Disclosure of AI-assisted components | [Disclosure of AI-assisted components](#disclosure-of-ai-assisted-components) |
+
+Evidence for the jury's criteria: validation in [Validation](#validation) and
+[`ml/outputs/reports/validation_report.md`](ml/outputs/reports/validation_report.md); limitations in
+[Limitations](#limitations); exportable results (GeoTIFF, GeoJSON, CSV) in [`ml/outputs/`](ml/outputs/).
 
 The repository holds both the data and machine-learning pipeline ([`ml/`](ml/README.md), with
 every result as rasters, vectors, tables, reports and ready-made web layers in
@@ -317,14 +346,14 @@ layer and is skipped until the pipeline has been run).
 
 | Source | What is taken from it | Licence | Access |
 |---|---|---|---|
-| Landsat 8/9 Collection 2 Level-2, path 154 / row 031 | surface temperature, reflectance, cloud mask: 11 scenes for the map, 87 for change | USGS, public domain | Microsoft Planetary Computer STAC, anonymous |
-| MODIS MOD11A1 / MYD11A1 v6.1, 1 km | second sensor, afternoon and night | NASA LP DAAC, no restrictions | Planetary Computer |
-| Sentinel-2 Level-2A, tile 42TWL | 10 m predictors of the street-level map | Copernicus, free and open | Planetary Computer |
-| OpenStreetMap, Geofabrik Uzbekistan extract | districts, buildings, streets, water, green space, stops, schools, car parks | ODbL 1.0 | download.geofabrik.de |
-| ESA WorldCover 2021 v200, 10 m | land-cover shares | CC BY 4.0 | ESA public bucket |
-| GHSL R2023A, 100 m | building height and built surface | CC BY 4.0 | JRC open data |
-| Meta / WRI global canopy height v2, about 1 m | tree canopy, tree height, tree shade | as in the AWS Open Data registry | public bucket |
-| Copernicus DEM GLO-30 | elevation | Copernicus DEM licence | Planetary Computer |
+| [Landsat 8/9 Collection 2 Level-2](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products), path 154 / row 031 | surface temperature, reflectance, cloud mask: 11 scenes for the map, 87 for change | USGS, public domain | [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/) STAC, anonymous |
+| MODIS [MOD11A1](https://lpdaac.usgs.gov/products/mod11a1v061/) / [MYD11A1](https://lpdaac.usgs.gov/products/myd11a1v061/) v6.1, 1 km | second sensor, afternoon and night | NASA LP DAAC, no restrictions | Planetary Computer |
+| [Sentinel-2 Level-2A](https://dataspace.copernicus.eu/), tile 42TWL | 10 m predictors of the street-level map | Copernicus, free and open | Planetary Computer |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright), [Geofabrik Uzbekistan extract](https://download.geofabrik.de/asia/uzbekistan.html) | districts, buildings, streets, water, green space, stops, schools, car parks | ODbL 1.0 | download.geofabrik.de |
+| [ESA WorldCover 2021 v200](https://esa-worldcover.org/), 10 m | land-cover shares | CC BY 4.0 | ESA public bucket |
+| [GHSL R2023A](https://human-settlement.emergence.jrc.ec.europa.eu/), 100 m | building height and built surface | CC BY 4.0 | JRC open data |
+| [Meta / WRI global canopy height](https://registry.opendata.aws/dataforgood-fb-forests/) v2, about 1 m | tree canopy, tree height, tree shade | as in the AWS Open Data registry | public bucket |
+| [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) | elevation | Copernicus DEM licence | Planetary Computer |
 | District population 2025 | population exposure | national statistics, secondary compilation | [`ml/uhi/config.py`](ml/uhi/config.py) |
 | WorldPop R2025A, Meteostat station 38457 | comparison and context only | CC BY 4.0, CC BY-NC 4.0 | worldpop.org, meteostat.net |
 | Published tables | district temperatures, field measurements in 30 green spaces, green area by district | cited, see [References](#references) | [`ml/config/`](ml/config/), [`ml/reference/`](ml/reference/README.md) |
@@ -416,16 +445,20 @@ their sources are listed in [methodology, section 14](docs/methodology.md#14-wha
 
 ## Team
 
-<!-- TODO (team): names and roles -->
+| Member | Role | Part of the project | Where to look |
+|---|---|---|---|
+| Ashirov Asan | ML Engineer | data and machine learning: datasets, processing, hotspot rule, modelling, validation, research papers | [`ml/`](ml/README.md), [`docs/methodology.md`](docs/methodology.md) |
+| Axmedov Feruzbek | Software Engineer | the interactive map: API, frontend, the bridge from the ML results to the map, its tests | `backend/`, `frontend/`, `pipeline/`, `tests/`, [`DATA_CONTRACT.md`](DATA_CONTRACT.md) |
+| Axmedov Amirshoh | Product Manager | product: who the map is for, which questions it answers, user scenarios | [The map](#the-map) |
+| Baxtiyorov Botirxo'ja | Project Manager | project: plan, coordination, submission and presentation | - |
 
-| Member | Role |
-|---|---|
-| _to be filled_ | Data and ML: datasets, processing, hotspot method, modelling, validation |
-| _to be filled_ | Backend and frontend: interactive map, presentation |
+Questions about data, methods and validation go to the ML Engineer; questions about the application
+and the live demo go to the Software Engineer.
 
 ## Disclosure of AI-assisted components
 
-<!-- TODO (team): review this section so that it states exactly what happened -->
+AI tools were used for coding, literature work and drafting, as the rules allow. What was assisted
+and what the team did itself:
 
 | Component | AI assistance |
 |---|---|
@@ -434,7 +467,15 @@ their sources are listed in [methodology, section 14](docs/methodology.md#14-wha
 | `docs/`, this README and the reports in `ml/outputs/reports/` | drafted with the same assistant. The reports are written by the code; the numbers quoted in `docs/` and here are copied from those outputs |
 | Reading of the research papers collected by the team; the two tables in `ml/reference/` | papers summarised and the tables transcribed with the same assistant; the transcription is checked by a test against totals printed in the sources |
 | Analytical results | computed by the code in this repository from open data; no AI model is involved in producing any map or number |
-| Web application (`backend/`, `frontend/`, `pipeline/`, `tests/`) | _to be filled by the team_ |
+| Web application (`backend/`, `frontend/`, `pipeline/`, `tests/`) | written with an AI coding assistant (Claude Code, Anthropic) under the direction of the Software Engineer; the commits carry the assistant as co-author |
+
+**The team's own contribution:** the choice of the challenge, of the users and of the questions the
+map must answer; the collection of the research papers on Tashkent and on urban heat (more than 150
+files) that the results are checked against; the direction of the work: which data to use, what to
+build, how far to take the validation, and how the two halves meet (the data contracts); and the
+product itself, its presentation and demo. The assistant's output is not treated as evidence: every
+number comes from code that runs on open data, and the evidence is the 101 automated tests and the
+validation report.
 
 No third-party code was copied. Open data and libraries are listed with their licences in
 [methodology, sections 2 and 14](docs/methodology.md#2-data).
