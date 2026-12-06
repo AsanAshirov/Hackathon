@@ -266,8 +266,9 @@ interactions are not modelled.
 
 That bare soil is hotter than the sealed ground it replaces is not special to Tashkent. In Marrakesh
 bare ground is the land cover most strongly tied to the daytime surface temperature (r = 0.86, Gourfi
-et al. 2022, Remote Sensing 14, 3935), and in Phoenix and Tucson barren land and impervious surfaces
-are the two classes that raise it (Olgun et al. 2025, Land 14, 1274).
+et al. 2022, Remote Sensing 14, 3935), and in Phoenix and Tucson the strongest positive correlation
+with surface temperature is with barren land, ahead of impervious surfaces (Olgun et al. 2025, Land
+14, 1274).
 
 ![Three levers](../ml/outputs/figures/levers.png)
 
@@ -584,14 +585,15 @@ site gives a line that we use twice:
 | 75 % or more | 10 | 32 ha | -6.9 deg C | -2.5 deg C |
 
 **64 % of the park area is under 45 % canopy** (46 of 91 green spaces), and 10 green spaces reach
-75 %. The table also shows why a surface map alone flatters lawns: a watered park without trees is
-2.9 deg C cooler than the city from orbit, while the field line puts the air in it 2.3 deg C above
-the forecast. Grace et al. (2025, Land 14, 1686) measured the same gap in Perth: parks 10 to 15 deg C
-cooler at the surface, the air in small parks no different from the street. Bringing every mapped
-green space to 45 % canopy takes about 19,600 trees with 8 m crowns, to 75 % about 42,900. The
-ranked list (`green_spaces.csv`, `green_spaces.geojson`) orders the sites under 45 % by canopy gap
-and by residents within 300 m; it is led by Anhor Lokomotiv Bogi (5 % canopy, 9,400 residents nearby)
-and Navruz Park (6 %, 7,500).
+75 %. The table also shows why a surface map alone flatters a park without trees: with under 20 %
+canopy a park still reads 2.9 deg C cooler than the city from orbit, while the field line puts the
+air in it 2.3 deg C above the forecast. Grass and watered ground are the likely reason for the cool
+surface; they were not mapped here. Grace et al. (2025, Land 14, 1686) measured the same gap in
+Perth: parks 10 to 15 deg C cooler at the surface, the air in small parks no different from the
+street. Bringing every mapped green space to 45 % canopy takes about 19,600 trees with 8 m crowns,
+to 75 % about 42,900. The ranked list (`green_spaces.csv`, `green_spaces.geojson`) orders the sites
+under 45 % by canopy gap and by residents within 300 m; it is led by Anhor Lokomotiv Bogi (5 %
+canopy, 9,400 residents nearby) and Navruz Park (6 %, 7,500).
 
 The second table of the step sets a planning norm next to walking access. Fayzullaev (2024) counts
 14.5 m2 of green space per resident in 2022 against a norm of 17 m2, by district. We put next to it
@@ -605,11 +607,12 @@ the share of residents with a park of 1 ha or more within 800 m along the street
 | Mirobod | 6.9 m2 | 36 % |
 | Yakkasaroy | 12.1 m2 | 23 % |
 
-The three districts that meet the norm most comfortably are the three where almost nobody can walk to
-a park, and the two with the best access are below the norm. Across the twelve districts the two
-measures are unrelated (Spearman rho = -0.29; with our own canopy per resident: -0.07). Square metres
-per resident count orchards and field edges at the rim of a district; they do not tell whether a
-resident has a park (`green_by_district.csv`).
+The three districts where the fewest residents can walk to a park (Bektemir, Sergeli, Yashnobod) all
+meet the norm on paper, and the two with the best access (Mirobod, Yakkasaroy) are below it. Across
+the twelve districts the two measures are unrelated (Spearman rho = -0.29; with our own canopy per
+resident: -0.07). A green area counted from a vegetation index includes any vegetated land, wherever
+it lies in the district; it does not tell whether a resident has a park within reach
+(`green_by_district.csv`).
 
 What this step is not: the field line comes from 30 sites, one summer, a thermometer accurate to
 1 deg C and a weather forecast as the reference; the sites are not georeferenced, so the line cannot
@@ -688,21 +691,24 @@ or not, which is why it grows faster.
 OpenStreetMap: 77.4, 57.2 and 41.6 km2, a fall of 46 %. All three scenes are in our archive. The same
 threshold on surface reflectance inside the twelve districts gives 176, 138 and 113 km2 (-36 %); 146,
 114 and 94 km2 without WorldCover cropland (-36 %); 117, 89 and 70 km2 with a threshold of 0.40
-(-40 %). The levels differ by a factor of about two, because the thesis removes more land classes and
-does not use surface reflectance; the decline is of the same order in every variant. The 2022 scene
-is two weeks earlier in June than the other two, when the city is greener, so the calendar does not
-explain the fall. By district the share of green land in the thesis and ours on the same scene rank
-alike (Spearman 0.90), and so does our 1 m tree-canopy share (0.87).
+(-40 %). The levels differ by a factor of about two. The thesis applies its own atmospheric correction
+to the images and removes farmland mapped in OpenStreetMap; we use the USGS surface-reflectance
+product and WorldCover cropland. Which of these accounts for the gap cannot be told from the thesis,
+so only the decline is compared: it is of the same order in every variant. The 2022 scene is two
+weeks earlier in June than the other two, when the city is greener, so the calendar does not explain
+the fall. By district the share of green land in the thesis and ours on the same scene rank alike
+(Spearman 0.90), and so does our 1 m tree-canopy share (0.87).
 
-**Mukhamedjanov, Isamukhamedova and Tang 2024** (IRSPSD International 12(2), 163-180) are the ground
-measurements described in section 11.7. On the ground the air in the shade is 0.65 deg C cooler for
-every 10 points of canopy (-0.74 to -0.57). From orbit the surface is 0.92 deg C cooler per 10 points
-in our green spaces of 5 to 8 ha (-1.17 to -0.66; 41 sites of any green land use), 1.13 in all green
-spaces of 5 ha or more (113), and 0.55 in mapped parks and gardens of 1 ha or more (-0.75 to -0.34;
-49 sites, step 12c), where watered lawns keep treeless parks cool at the surface. Air in the shade
-against a forecast and surface temperature against the city median are different quantities, and
-the sites of the paper are not georeferenced: the comparison is of sign and order of magnitude, not
-of places, and no conversion factor from surface to air is derived from it.
+**Mukhamedjanov, Isamukhamedova and Tang 2024** (International Review for Spatial Planning and
+Sustainable Development C 12(2), 163-180) are the ground measurements described in section 11.7. On
+the ground the air in the shade is 0.65 deg C cooler for every 10 points of canopy (-0.74 to -0.57).
+From orbit the surface is 0.92 deg C cooler per 10 points in our green spaces of 5 to 8 ha (-1.17 to
+-0.66; 41 sites of any green land use), 1.13 in all green spaces of 5 ha or more (113), and 0.55 in
+mapped parks and gardens of 1 ha or more (-0.75 to -0.34; 49 sites, step 12c), where parks with few
+trees still read cool at the surface. Air in the shade against a forecast and surface temperature
+against the city median are different quantities, and the sites of the paper are not georeferenced:
+the comparison is of sign and order of magnitude, not of places, and no conversion factor from
+surface to air is derived from it.
 
 **Three single figures.** Sharipov and Khayitmurodov 2024 (BIO Web of Conferences 105, 06013) put the
 impervious share of the city at 78 %; WorldCover 2021 gives 74 % built-up inside our boundary. They
@@ -736,8 +742,9 @@ scale.
    and the 2018 GHSL height are incomplete for the newest developments. District totals come from a
    secondary compilation of official statistics and should be re-checked against the primary source.
    Global population grids are not a safe substitute here: WorldPop's district totals are off by a
-   factor of 0.3 to 3.7 (`population_check.csv`), and Kreuzberg (2023, MSc thesis, Wageningen
-   University) reports a false concentration of residents around Tashkent airport in GHS-POP and GPW.
+   factor of 0.3 to 3.7 (`population_check.csv`), and Kreuzberg (MSc thesis report GIRS-2024-20,
+   Wageningen University) found unexpectedly high population concentrations around Tashkent airport
+   in GHS-POP and GPW v4.
 8. Canopy height imagery is partly several years old; trees planted recently are missed.
 9. The priority index is a screening tool. It says where to look first, not what to build.
 10. Air temperature for 2026 dates in `scenes.csv` is model output (flagged in the `air_temp_source`

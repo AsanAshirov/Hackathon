@@ -1449,10 +1449,10 @@
           "p": 0.00020071307332423182
         }
       },
-      "reading": "Same scenes and same threshold. The thesis removes farmland and other OpenStreetMap classes and does not use surface reflectance, so its areas are about half of ours; the decline is the comparable part."
+      "reading": "Same scenes and same threshold. The thesis applies its own atmospheric correction and removes farmland mapped in OpenStreetMap; we use the USGS surface-reflectance product and WorldCover cropland. Its areas are about half of ours, and the thesis does not allow us to say which difference accounts for that; the decline is the comparable part."
     },
     "mukhamedjanov_2024": {
-      "source": "Mukhamedjanov, Isamukhamedova and Tang 2024, IRSPSD International 12(2): air temperature in 30 green spaces, summer 2022",
+      "source": "Mukhamedjanov, Isamukhamedova and Tang 2024, International Review for Spatial Planning and Sustainable Development C 12(2): air temperature in 30 green spaces, summer 2022",
       "sites": 30,
       "air_c_per_10pp_canopy": {
         "n": 30,

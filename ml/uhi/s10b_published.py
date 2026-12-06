@@ -11,7 +11,7 @@ independent processing chain lands in the same place and why it differs where it
      acceleration after 2017. Their study area is the Tashkent Region, so only the timing can be compared.
   D. Fayzullaev 2024 (MSc thesis, Akdeniz University): green area of the city on three Landsat scenes
      (2013, 2019, 2022) with an NDVI threshold, and green area by district. All three scenes are in our archive.
-  E. Mukhamedjanov, Isamukhamedova and Tang 2024 (IRSPSD International 12(2)): air temperature measured in the
+  E. Mukhamedjanov, Isamukhamedova and Tang 2024 (International Review for Spatial Planning and Sustainable Development C 12(2)): air temperature measured in the
      shade of 30 green spaces in summer 2022 against their tree canopy. The only ground measurements of the set:
      the slope per 10 points of canopy is set next to the slope of the Landsat surface temperature in our parks.
   F. Three single figures: built share and the canopy effect of Sharipov and Khayitmurodov 2024 (BIO Web of
@@ -274,10 +274,11 @@ def main() -> None:
             source="Fayzullaev 2024, MSc thesis, Akdeniz University: green area of Tashkent on Landsat scenes of 2013, 2019 and 2022",
             published=PUBLISHED_D, ndvi_threshold=GREEN_NDVI, scenes=tbl_d.to_dict("records"), change_first_to_last=change_d,
             districts=tbl_dd.to_dict("records"), district_rank_agreement=rank_d,
-            reading="Same scenes and same threshold. The thesis removes farmland and other OpenStreetMap classes and does not use "
-                    "surface reflectance, so its areas are about half of ours; the decline is the comparable part."),
+            reading="Same scenes and same threshold. The thesis applies its own atmospheric correction and removes farmland mapped in "
+                    "OpenStreetMap; we use the USGS surface-reflectance product and WorldCover cropland. Its areas are about half of "
+                    "ours, and the thesis does not allow us to say which difference accounts for that; the decline is the comparable part."),
         mukhamedjanov_2024=dict(
-            source="Mukhamedjanov, Isamukhamedova and Tang 2024, IRSPSD International 12(2): air temperature in 30 green spaces, summer 2022",
+            source="Mukhamedjanov, Isamukhamedova and Tang 2024, International Review for Spatial Planning and Sustainable Development C 12(2): air temperature in 30 green spaces, summer 2022",
             cool_rule_canopy_pct=FIELD_COOL_CANOPY_PCT, **field_summary, slopes=tbl_e.to_dict("records"),
             reading="Air in the shade against the forecast of the day on the ground, surface from orbit: different quantities, "
                     "so only sign and order of magnitude are compared. The sites are not georeferenced: slopes are compared, not places."),
@@ -327,8 +328,9 @@ def main() -> None:
          md_table(tbl_d[["year", "date", "published_km2", "ours_km2", "ours_without_cropland_km2", "ours_ndvi_above_0_40_km2", "ndvi_city_mean"]]), "",
          f"Change from the first to the last scene: published {change_d['published_km2']:+.0%}, ours {change_d['ours_km2']:+.0%} "
          f"({change_d['ours_without_cropland_km2']:+.0%} without cropland, {change_d['ours_ndvi_above_0_40_km2']:+.0%} with a threshold of 0.40). "
-         "The levels differ by a factor of about two (the thesis removes more land classes and does not use surface reflectance); "
-         "the decline is of the same order. The 2022 scene is two weeks earlier in June than the other two, when the city is greener, "
+         "The levels differ by a factor of about two. The thesis applies its own atmospheric correction to the images and removes farmland "
+         "mapped in OpenStreetMap; we use the USGS surface-reflectance product and WorldCover cropland. Which of these accounts for the gap "
+         "cannot be told from the thesis. The decline is of the same order in every variant. The 2022 scene is two weeks earlier in June than the other two, when the city is greener, "
          "so the calendar does not explain the fall.", "",
          f"By district, the share of green land in the thesis and ours on the same scene: Spearman rho = {rank_d['ours_green_share_same_scene']['rho']:.2f}; "
          f"against our 1 m tree-canopy share: rho = {rank_d['ours_canopy_share']['rho']:.2f}.", "",
@@ -343,7 +345,7 @@ def main() -> None:
          f"({f_mean['lo'] * 10:.2f} to {f_mean['hi'] * 10:.2f}); from orbit the surface of green spaces of similar size is "
          f"{abs(s_like['slope'] * 10):.2f} deg C cooler ({s_like['lo'] * 10:.2f} to {s_like['hi'] * 10:.2f}). "
          "Same sign and same order of magnitude, from two different quantities; the surface slope also depends on which green spaces are "
-         "counted (step 12c repeats it for mapped parks only, where irrigated lawns keep treeless parks cool at the surface). "
+         "counted (step 12c repeats it for mapped parks only, where parks with few trees still read cool at the surface). "
          f"The fitted line crosses zero at {f_mean['zero_at']:.0f} % canopy: below that, a green space was warmer than the forecast. "
          f"The {field_summary['sites_with_canopy_75_or_more']} sites with {FIELD_COOL_CANOPY_PCT:.0f} % canopy or more were "
          f"{field_summary['their_mean_contrast_c']:+.1f} deg C against the forecast, the {field_summary['sites_with_canopy_under_20']} sites under 20 % "

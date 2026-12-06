@@ -73,7 +73,7 @@ The thesis counts pixels with NDVI above 0.33 on the scenes of 2013-06-22, 2019-
 | 2019 | 2019-06-23 | 57.21 | 138.18 | 114.43 | 88.52 | 0.28 |
 | 2022 | 2022-06-07 | 41.57 | 113.45 | 93.83 | 70.09 | 0.26 |
 
-Change from the first to the last scene: published -46%, ours -36% (-36% without cropland, -40% with a threshold of 0.40). The levels differ by a factor of about two (the thesis removes more land classes and does not use surface reflectance); the decline is of the same order. The 2022 scene is two weeks earlier in June than the other two, when the city is greener, so the calendar does not explain the fall.
+Change from the first to the last scene: published -46%, ours -36% (-36% without cropland, -40% with a threshold of 0.40). The levels differ by a factor of about two. The thesis applies its own atmospheric correction to the images and removes farmland mapped in OpenStreetMap; we use the USGS surface-reflectance product and WorldCover cropland. Which of these accounts for the gap cannot be told from the thesis. The decline is of the same order in every variant. The 2022 scene is two weeks earlier in June than the other two, when the city is greener, so the calendar does not explain the fall.
 
 By district, the share of green land in the thesis and ours on the same scene: Spearman rho = 0.90; against our 1 m tree-canopy share: rho = 0.87.
 
@@ -105,7 +105,7 @@ The authors measured the air at 1.5 m on shaded paths of 30 small parks and squa
 | surface at 11:04, Landsat | our green spaces of 5 to 8 ha | 41 | -0.92 | -1.17 | -0.66 | 0.49 | nan |
 | surface at 11:04, Landsat | all our green spaces of 5 ha or more | 113 | -1.13 | -1.35 | -0.89 | 0.42 | nan |
 
-On the ground the air in the shade is 0.65 deg C cooler for every 10 points of canopy (-0.74 to -0.57); from orbit the surface of green spaces of similar size is 0.92 deg C cooler (-1.17 to -0.66). Same sign and same order of magnitude, from two different quantities; the surface slope also depends on which green spaces are counted (step 12c repeats it for mapped parks only, where irrigated lawns keep treeless parks cool at the surface). The fitted line crosses zero at 43 % canopy: below that, a green space was warmer than the forecast. The 4 sites with 75 % canopy or more were -2.1 deg C against the forecast, the 8 sites under 20 % +2.1 deg C.
+On the ground the air in the shade is 0.65 deg C cooler for every 10 points of canopy (-0.74 to -0.57); from orbit the surface of green spaces of similar size is 0.92 deg C cooler (-1.17 to -0.66). Same sign and same order of magnitude, from two different quantities; the surface slope also depends on which green spaces are counted (step 12c repeats it for mapped parks only, where parks with few trees still read cool at the surface). The fitted line crosses zero at 43 % canopy: below that, a green space was warmer than the forecast. The 4 sites with 75 % canopy or more were -2.1 deg C against the forecast, the 8 sites under 20 % +2.1 deg C.
 
 Limits: the reference is a weather forecast, the thermometer is accurate to 1 deg C, each site was visited once a month, and the sites are not georeferenced, so the comparison is between slopes and not between places.
 

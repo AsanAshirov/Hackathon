@@ -4,7 +4,7 @@
 from open satellite data: where the city overheats, whether it is the same place every summer, what
 those places are made of, who lives there, and where cooling helps most people.
 
-`Python 3.12` | `72 automated tests` | `open data only, no API keys` | `results committed: runs on a fresh clone`
+`Python 3.12` | `72 automated tests` | `open data only, no API keys` | `results committed with the code`
 
 The repository holds the data and machine-learning part: a reproducible pipeline of 15 steps, its
 tests, and every result as rasters, vectors, tables, reports and ready-made web layers in
@@ -105,8 +105,9 @@ figures are associations across the city, not forecasts.
 - **Most park area has too little canopy to be cool to stand in.** In the field data a green space
   with less than about 45 % canopy was warmer than the forecast of the day. 46 of the 91 mapped parks
   and gardens, holding 64 % of the park area, are below that line; 10 reach the 75 % the authors
-  recommend. A watered park without trees is 2.9 deg C cooler than the city from orbit and an
-  estimated 2.3 deg C warmer than the forecast in the air: a surface map alone flatters lawns.
+  recommend. Parks with under 20 % canopy still read 2.9 deg C cooler than the city from orbit,
+  while the field line puts the air in them an estimated 2.3 deg C above the forecast: a surface
+  map alone flatters a park without trees.
   About 19,600 trees bring every mapped park to 45 % canopy; the parks are ranked.
 - **Square metres of green per resident do not tell who can walk to a park.** Bektemir has the most
   green space per resident in a 2024 thesis (40 m2, the norm is 17) and 2 % of its residents within a
@@ -251,7 +252,8 @@ No accounts or API keys are needed for the pipeline. The one exception is the op
 `uhi.ecostress` (ECOSTRESS night-time LST at 70 m, NASA Earthdata login): it is outside the pipeline,
 its processing has not been run on real files, and no delivered result depends on it. Python 3.12; dependencies in
 [`ml/requirements.txt`](ml/requirements.txt). The results are committed, so the map and the tests
-work on a fresh clone without running the pipeline.
+work on a fresh clone without running the pipeline (71 of the 72 tests; one needs an intermediate
+layer and is skipped until the pipeline has been run).
 
 ## Data sources
 
@@ -343,11 +345,11 @@ Studies of Tashkent whose figures are repeated or compared in
 - Muslimbekov et al. (2026). BIO Web of Conferences 257, 01020.
 - Hydrometeorology and Environmental Monitoring (2026), issue 2: LST of Tashkent by period.
 - Nurjanah et al. (2026). Korean Journal of Remote Sensing 42(5-2).
-- Fayzullaev, S. (2024). Change, adequacy and accessibility of urban green areas: the case of Tashkent. MSc thesis, Akdeniz University.
-- Mukhamedjanov, A., Isamukhamedova, D., Tang, B.-S. (2024). Green Spaces for Summer Cooling: Case Study of Tashkent, Uzbekistan. IRSPSD International 12(2), 163-180. https://doi.org/10.14246/irspsd.12.2_163
+- Fayzullaev, S. (2024). Evaluation of the changes, adequacies and accessibilities of urban green areas: the case study of Tashkent (in Turkish, English title as given in the thesis). MSc thesis, Akdeniz University, Antalya.
+- Mukhamedjanov, A., Isamukhamedova, D., Tang, B.-S. (2024). Green Spaces for Summer Cooling: Case Study of Tashkent, Uzbekistan. International Review for Spatial Planning and Sustainable Development C 12(2), 163-180. https://doi.org/10.14246/irspsd.12.2_163
 - Sharipov, S., Khayitmurodov, A. (2024). The impacts of green spaces on mitigating the urban hot island effect in the city of Tashkent. BIO Web of Conferences 105, 06013. https://doi.org/10.1051/bioconf/202410506013
 - Ruziev, D., Babajanonov, F., Zokirov, I. (2026). Impact of climate change on meteorological trends in the Chirchik River basin: an analysis of 2008-2024. Journal of Hydraulic and Environmental Engineering 4(1).
-- Kreuzberg, E. (2023). Characterizing urban changes in post-Soviet Central Asian cities through urban morphology: Tashkent and Almaty. MSc thesis GIRS-2024-20, Wageningen University.
+- Kreuzberg, E. Characterizing urban changes in post-Soviet Central Asian cities through urban morphology: a case study of Tashkent, Uzbekistan, and Almaty, Kazakhstan. MSc thesis report GIRS-2024-20, Wageningen University.
 
 Other dry cities, for context: Gourfi et al. (2022), Remote Sensing 14, 3935 (Marrakesh); Olgun et al.
 (2025), Land 14, 1274 (Phoenix and Tucson); Grace et al. (2025), Land 14, 1686 (Perth). Methods and

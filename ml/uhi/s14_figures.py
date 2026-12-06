@@ -582,8 +582,10 @@ def main() -> None:
         ax.scatter(gd["published_green_m2_per_resident_2022"], gd["residents_within_walk_of_park_share"] * 100,
                    s=gd["residents_2025"] / 1500, color=np.where(gd["meets_norm_on_paper"] & (gd["residents_within_walk_of_park_share"] < 0.10), "#d94801", "#6a51a3"), alpha=0.8)
         for r in gd.itertuples():
-            ax.annotate(r.district, (r.published_green_m2_per_resident_2022, r.residents_within_walk_of_park_share * 100), xytext=(6, 3),
-                        textcoords="offset points", fontsize=8)
+            # three neighbours on the plot: the label of one of them goes to the left of its point
+            left = r.district == "Chilonzor"
+            ax.annotate(r.district, (r.published_green_m2_per_resident_2022, r.residents_within_walk_of_park_share * 100),
+                        xytext=(-9, 3) if left else (6, 3), ha="right" if left else "left", textcoords="offset points", fontsize=8)
         ax.set_xlabel("green space per resident in 2022, m2 (Fayzullaev 2024)")
         ax.set_xlim(gd["published_green_m2_per_resident_2022"].min() - 2, gd["published_green_m2_per_resident_2022"].max() + 5)
         ax.set_ylabel(f"residents with a park of 1 ha or more within {gs['districts']['walk_m']} m on foot, %")

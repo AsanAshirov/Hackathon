@@ -26,7 +26,9 @@ python -m pytest                      # 72 tests: formulas, masks, statistics, d
 ```
 
 The repository already contains the results in `outputs/`, so the map and the tests work on a
-fresh clone without running the pipeline.
+fresh clone without running the pipeline. On a fresh clone 71 of the 72 tests run; the check of the
+population raster against the district totals needs an intermediate layer and is skipped until the
+pipeline has been run.
 
 ### Check an unseen scene (the organisers' temporal check)
 
